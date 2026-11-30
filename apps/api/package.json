@@ -1,0 +1,36 @@
+{
+  "name": "@arene/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Serveur Arène : règles métier, temps réel, jetons vidéo, paiements. Source de vérité.",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p .",
+    "migrate": "node --env-file-if-exists=../../.env dist/migrate.js",
+    "start": "node --env-file-if-exists=../../.env dist/migrate.js && node --env-file-if-exists=../../.env dist/main.js",
+    "test": "npm run build && node --env-file-if-exists=../../.env --test \"dist/**/*.test.js\""
+  },
+  "dependencies": {
+    "@arene/contracts": "*",
+    "@nestjs/common": "12.3.2",
+    "@nestjs/core": "12.3.2",
+    "@nestjs/platform-express": "12.3.2",
+    "@nestjs/platform-socket.io": "12.3.2",
+    "@nestjs/websockets": "12.3.2",
+    "@node-rs/argon2": "^2.0.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "jose": "^6.1.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.3.2",
+    "@types/node": "^26.6.5",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.0.2"
+  }
+}

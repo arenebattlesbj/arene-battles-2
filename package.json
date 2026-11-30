@@ -1,0 +1,17 @@
+{
+  "name": "arene",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/regie",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/regie",
+    "build": "npm run build --workspace=apps/regie",
+    "start": "npm run start --workspace=apps/regie",
+    "lint": "npm run typecheck --workspace=apps/regie && npm run typecheck --workspace=apps/api",
+    "contracts": "npm run generate --workspace=packages/contracts",
+    "test": "npm test --workspaces --if-present"
+  }
+}

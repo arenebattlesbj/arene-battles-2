@@ -1,0 +1,392 @@
+<!doctype html>
+<!-- Écran T-007 — Connexion et premier lancement, copié depuis ecrans/_modele.html.
+     Volontairement sans <arene-nav> : on n'a pas encore de compte, donc pas d'onglets.
+     Les sept étapes sont dans ce seul fichier ; « Retour » (barre du haut) et l'action principale
+     (pied du téléphone, toujours visible) les font défiler. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arène · Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="../socle/config.js"></script>
+<link rel="stylesheet" href="../socle/socle.css">
+<script src="../socle/socle.js" defer></script>
+</head>
+<body>
+<main class="telephone">
+  <h1 class="sr-only">Connexion et premier lancement sur Arène</h1>
+
+  <!-- Barre commune des étapes 2 à 7. -->
+  <header id="barre" class="hidden flex flex-col gap-3 px-4 pb-3 pt-5">
+    <div class="flex items-center justify-between gap-3">
+      <button id="bouton-retour" type="button" class="-ml-2 flex min-h-[44px] items-center gap-1 px-2 font-titre text-sm font-semibold uppercase tracking-wide text-gris">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Retour
+      </button>
+      <p id="compteur" class="font-chiffre text-sm text-gris">Étape 1 sur 7</p>
+    </div>
+    <div id="segments" class="flex gap-1" aria-hidden="true">
+      <span class="h-1 flex-1 rounded-full bg-ivoire"></span><span class="h-1 flex-1 rounded-full bg-ligne"></span><span class="h-1 flex-1 rounded-full bg-ligne"></span><span class="h-1 flex-1 rounded-full bg-ligne"></span><span class="h-1 flex-1 rounded-full bg-ligne"></span><span class="h-1 flex-1 rounded-full bg-ligne"></span><span class="h-1 flex-1 rounded-full bg-ligne"></span>
+    </div>
+  </header>
+
+  <div class="contenu px-4 pb-4">
+
+    <!-- 1 — L'accueil -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-7 py-5">
+      <div>
+        <p class="font-titre text-sm font-semibold uppercase tracking-[.3em] text-gris">Le réseau social où le public décide</p>
+        <p class="mt-3 font-titre text-7xl font-extrabold uppercase tracking-wide">ARÈNE</p>
+        <p class="mt-5 text-xl font-bold">Ici, c'est le public qui décide.</p>
+        <p class="mt-2 text-gris">Deux créateurs s'affrontent chaque jour. Tu votes gratuitement, le verdict tombe à 21 h.</p>
+      </div>
+      <a href="fil-des-duels.html" class="min-h-[44px] rounded-full border border-ligne py-3 text-center font-titre text-base font-semibold uppercase tracking-wide text-ivoire">Regarder sans compte</a>
+    </section>
+
+    <!-- 2 — Comment ça marche -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-3 py-5">
+      <h2 class="font-titre text-3xl font-bold uppercase tracking-wide">Comment ça marche</h2>
+      <article class="apparait rounded-carte border border-ligne bg-surface p-4">
+        <div class="flex items-center gap-3">
+          <span class="shrink-0 text-ivoire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-6"/></svg></span>
+          <p class="font-titre text-xl font-bold uppercase tracking-wide">Ta voix est gratuite</p>
+        </div>
+        <p class="mt-2 text-sm text-gris">Une personne, une voix. Et ici, voter change le résultat.</p>
+      </article>
+      <article class="apparait rounded-carte border border-ligne bg-surface p-4">
+        <div class="flex items-center gap-3">
+          <span class="shrink-0 text-ivoire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 8l-3 8h6zM18 8l-3 8h6z"/></svg></span>
+          <p class="font-titre text-xl font-bold uppercase tracking-wide">Deux camps s'affrontent</p>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span class="flex items-center gap-2"><arene-avatar nom="Sèna" camp="a" taille="32"></arene-avatar><span class="text-sm">Sèna · camp orange</span></span>
+          <span class="flex items-center gap-2"><arene-avatar nom="Afi" camp="b" taille="32"></arene-avatar><span class="text-sm">Afi · camp bleu</span></span>
+        </div>
+        <p class="mt-2 text-sm text-gris">Touche ta vidéo préférée. La tendance se montre seulement après ton vote.</p>
+      </article>
+      <article class="apparait rounded-carte border border-ligne bg-surface p-4">
+        <div class="flex items-center gap-3">
+          <span class="shrink-0 text-ivoire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l3 6 6 .8-4.5 4.2 1.2 6L12 18l-5.7 3 1.2-6L3 10.8 9 10z"/></svg></span>
+          <p class="font-titre text-xl font-bold uppercase tracking-wide">Le verdict tombe à 21 h</p>
+        </div>
+        <p class="mt-2 text-sm text-gris">Chaque soir, tous les duels du jour sont révélés d'un coup.</p>
+      </article>
+    </section>
+
+    <!-- 3 — Le numéro de téléphone -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-3 py-5">
+      <div>
+        <h2 class="font-titre text-3xl font-bold uppercase tracking-wide">Ton numéro</h2>
+        <p class="mt-2 text-gris">Arène t'envoie un code par SMS. Le numéro sert à garantir une personne, une voix : il ne se montre à personne.</p>
+      </div>
+      <div class="flex min-h-[56px] items-center gap-3 rounded-carte border border-ligne bg-surface px-4">
+        <span class="font-chiffre text-lg">+229</span>
+        <span class="h-6 w-px bg-ligne" aria-hidden="true"></span>
+        <p id="numero-affiche" class="font-chiffre text-lg tracking-wider text-gris">97 12 34 56</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-touche="1" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">1</button>
+        <button type="button" data-touche="2" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">2</button>
+        <button type="button" data-touche="3" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">3</button>
+        <button type="button" data-touche="4" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">4</button>
+        <button type="button" data-touche="5" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">5</button>
+        <button type="button" data-touche="6" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">6</button>
+        <button type="button" data-touche="7" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">7</button>
+        <button type="button" data-touche="8" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">8</button>
+        <button type="button" data-touche="9" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">9</button>
+        <span aria-hidden="true"></span>
+        <button type="button" data-touche="0" class="min-h-[56px] rounded-carte border border-ligne bg-surface font-chiffre text-2xl active:bg-relief">0</button>
+        <button type="button" data-touche="effacer" aria-label="Effacer un chiffre" class="grid min-h-[56px] place-items-center rounded-carte border border-ligne bg-surface active:bg-relief">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h9a2 2 0 0 1 0 4h-9"/><path d="M9 16h9"/><path d="M4 12l4-4v8z"/></svg>
+        </button>
+      </div>
+      <p id="erreur-numero" class="hidden flex items-start gap-2 text-erreur" role="status">
+        <span class="shrink-0"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></span>
+        <span class="text-sm"></span>
+      </p>
+    </section>
+
+    <!-- 4 — Le code SMS -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-3 py-5">
+      <div>
+        <h2 class="font-titre text-3xl font-bold uppercase tracking-wide">Le code à 6 chiffres</h2>
+        <p class="mt-2 text-gris">Nous venons de l'envoyer au <span id="numero-rappele" class="font-chiffre">+229 97 12 34 56</span>. Recopie-le case par case.</p>
+      </div>
+      <div class="flex gap-2">
+        <input class="code-case h-14 min-w-0 flex-1 rounded-carte border border-ligne bg-surface text-center font-chiffre text-2xl" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Chiffre 1">
+        <input class="code-case h-14 min-w-0 flex-1 rounded-carte border border-ligne bg-surface text-center font-chiffre text-2xl" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 2">
+        <input class="code-case h-14 min-w-0 flex-1 rounded-carte border border-ligne bg-surface text-center font-chiffre text-2xl" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 3">
+        <input class="code-case h-14 min-w-0 flex-1 rounded-carte border border-ligne bg-surface text-center font-chiffre text-2xl" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 4">
+        <input class="code-case h-14 min-w-0 flex-1 rounded-carte border border-ligne bg-surface text-center font-chiffre text-2xl" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 5">
+        <input class="code-case h-14 min-w-0 flex-1 rounded-carte border border-ligne bg-surface text-center font-chiffre text-2xl" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 6">
+      </div>
+      <p id="erreur-code" class="hidden flex items-start gap-2 text-erreur" role="status">
+        <span class="shrink-0"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></span>
+        <span class="text-sm"></span>
+      </p>
+      <p id="info-code" class="hidden flex items-start gap-2 text-succes" role="status">
+        <span class="shrink-0"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg></span>
+        <span class="text-sm"></span>
+      </p>
+      <div class="text-center">
+        <button id="renvoyer" type="button" disabled class="hidden min-h-[44px] rounded-full border border-ligne px-5 font-titre text-sm font-semibold uppercase tracking-wide text-ivoire disabled:opacity-40">Renvoyer le code</button>
+        <p id="attente" class="font-chiffre text-sm text-gris">Renvoyer le code dans <span id="attente-secondes">30</span> secondes</p>
+      </div>
+      <p class="text-sm text-gris">Rien reçu ? Vérifie ton numéro sur l'étape précédente : un SMS met parfois un moment à arriver.</p>
+    </section>
+
+    <!-- 5 — Le prénom ou pseudo, et la photo facultative -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-3 py-5">
+      <div>
+        <h2 class="font-titre text-3xl font-bold uppercase tracking-wide">Qui es-tu dans l'arène ?</h2>
+        <p class="mt-2 text-gris">C'est le nom que tout le monde verra à côté de ta voix.</p>
+      </div>
+      <label for="pseudo" class="mt-2 font-titre text-sm font-semibold uppercase tracking-wide text-gris">Prénom ou pseudo</label>
+      <input id="pseudo" type="text" maxlength="20" autocomplete="given-name" placeholder="Sèna" class="min-h-[56px] w-full rounded-carte border border-ligne bg-surface px-4 py-3 text-lg">
+      <p id="erreur-pseudo" class="hidden flex items-start gap-2 text-erreur" role="status">
+        <span class="shrink-0"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></span>
+        <span class="text-sm"></span>
+      </p>
+      <div class="mt-2 flex items-center gap-4">
+        <div class="relative grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full border border-ligne bg-relief">
+          <arene-avatar id="apercu" nom="?" taille="88"></arene-avatar>
+          <div id="photo" class="scene absolute inset-0 hidden" aria-hidden="true"></div>
+        </div>
+        <div>
+          <button id="bouton-photo" type="button" class="min-h-[44px] rounded-full border border-ligne px-4 font-titre text-sm font-semibold uppercase tracking-wide text-ivoire">Ajouter une photo</button>
+          <p class="mt-2 text-sm text-gris">Facultatif. Tes initiales suffisent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 — Les goûts, puis trois créateurs à suivre -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-3 py-5">
+      <div>
+        <h2 class="font-titre text-3xl font-bold uppercase tracking-wide">Ce que tu veux voir</h2>
+        <p class="mt-2 text-gris">Touche les thèmes qui te plaisent, le fil se remplit aussitôt.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="puce min-h-[44px] rounded-full border border-ligne px-3 py-1 text-sm text-gris" aria-pressed="false">Danse</button>
+        <button type="button" class="puce min-h-[44px] rounded-full border border-ligne px-3 py-1 text-sm text-gris" aria-pressed="false">Chant</button>
+        <button type="button" class="puce min-h-[44px] rounded-full border border-ligne px-3 py-1 text-sm text-gris" aria-pressed="false">Humour</button>
+        <button type="button" class="puce min-h-[44px] rounded-full border border-ligne px-3 py-1 text-sm text-gris" aria-pressed="false">Cuisine</button>
+        <button type="button" class="puce min-h-[44px] rounded-full border border-ligne px-3 py-1 text-sm text-gris" aria-pressed="false">Mode</button>
+        <button type="button" class="puce min-h-[44px] rounded-full border border-ligne px-3 py-1 text-sm text-gris" aria-pressed="false">Photo</button>
+      </div>
+      <p class="mt-2 font-titre text-sm font-semibold uppercase tracking-wide text-gris">Trois créateurs à suivre</p>
+      <article class="flex items-center gap-3 rounded-carte border border-ligne bg-surface p-4">
+        <arene-avatar nom="Sèna" taille="44"></arene-avatar>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-bold">Sèna <arene-emblem rang="createur"></arene-emblem></p>
+          <p class="truncate text-sm text-gris">Danse · Cotonou</p>
+        </div>
+        <button type="button" class="suivre min-h-[44px] shrink-0 rounded-full border border-ligne px-4 font-titre text-sm font-semibold uppercase tracking-wide text-ivoire" aria-pressed="false">Suivre</button>
+      </article>
+      <article class="flex items-center gap-3 rounded-carte border border-ligne bg-surface p-4">
+        <arene-avatar nom="Bio" taille="44"></arene-avatar>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-bold">Bio <arene-emblem rang="createur"></arene-emblem></p>
+          <p class="truncate text-sm text-gris">Humour · Porto-Novo</p>
+        </div>
+        <button type="button" class="suivre min-h-[44px] shrink-0 rounded-full border border-ligne px-4 font-titre text-sm font-semibold uppercase tracking-wide text-ivoire" aria-pressed="false">Suivre</button>
+      </article>
+      <article class="flex items-center gap-3 rounded-carte border border-ligne bg-surface p-4">
+        <arene-avatar nom="Afiavi" taille="44"></arene-avatar>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-bold">Afiavi <arene-emblem rang="createur"></arene-emblem></p>
+          <p class="truncate text-sm text-gris">Cuisine · Abomey-Calavi</p>
+        </div>
+        <button type="button" class="suivre min-h-[44px] shrink-0 rounded-full border border-ligne px-4 font-titre text-sm font-semibold uppercase tracking-wide text-ivoire" aria-pressed="false">Suivre</button>
+      </article>
+    </section>
+
+    <!-- 7 — Entrer dans l'arène -->
+    <section class="etape hidden flex min-h-full flex-col justify-center gap-4 py-5">
+      <div class="scene grid h-28 place-items-center rounded-carte border border-ligne">
+        <p class="font-titre text-sm font-semibold uppercase tracking-[.3em] text-ivoire">L'arène est pleine</p>
+      </div>
+      <h2 class="font-titre text-4xl font-extrabold uppercase tracking-wide">L'arène t'attend</h2>
+      <p class="text-gris">Ton compte est vérifié. Le vote reste gratuit, une voix par duel, comme tout le monde. Ce soir, le verdict tombe à 21 h.</p>
+    </section>
+
+  </div>
+
+  <!-- L'action principale reste au pied du téléphone : on ne la cherche jamais en faisant défiler. -->
+  <footer class="border-t border-ligne bg-nuit px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3">
+    <button id="cta" type="button" class="w-full rounded-full bg-ivoire py-3 font-titre text-lg font-bold uppercase tracking-wide text-nuit">Commencer</button>
+    <a id="cta-entree" href="fil-des-duels.html" class="hidden flex w-full items-center justify-center rounded-full bg-ivoire py-3 text-center font-titre text-lg font-bold uppercase tracking-wide text-nuit">Entrer dans l'arène</a>
+  </footer>
+</main>
+
+<script>
+  const etapes = [...document.querySelectorAll('.etape')];
+  const barre = document.getElementById('barre');
+  const compteur = document.getElementById('compteur');
+  const segments = [...document.querySelectorAll('#segments > span')];
+  const contenu = document.querySelector('.contenu');
+  const cases = [...document.querySelectorAll('.code-case')];
+  const champNumero = document.getElementById('numero-affiche');
+  const champPseudo = document.getElementById('pseudo');
+  const boutonPhoto = document.getElementById('bouton-photo');
+  const boutonRenvoyer = document.getElementById('renvoyer');
+  const cta = document.getElementById('cta');
+  const ctaEntree = document.getElementById('cta-entree');
+  const NUMERO_VIDE = '97 12 34 56';
+  const CHIFFRES_NUMERO = 8;
+  let numeroEtape = 1;
+  let numero = '';
+  let minuteur = null;
+  let secondes = 0;
+  let compteDemarre = false;
+
+  const groupe = (chiffres) => chiffres.replace(/(\d\d)(?=\d)/g, '$1 ');
+  const code = () => cases.map((c) => c.value).join('');
+  const afficheErreur = (id, message) => {
+    const bloc = document.getElementById(id);
+    bloc.querySelector('span:last-child').textContent = message;
+    bloc.classList.toggle('hidden', !message);
+    return !message;
+  };
+
+  // Une étape à la fois. La barre de progression est reprise par le texte « Étape 2 sur 7 ».
+  function va(etape) {
+    numeroEtape = Math.min(Math.max(etape, 1), etapes.length);
+    etapes.forEach((s, i) => s.classList.toggle('hidden', i + 1 !== numeroEtape));
+    barre.classList.toggle('hidden', numeroEtape === 1);
+    segments.forEach((s, i) => {
+      s.classList.toggle('bg-ivoire', i < numeroEtape);
+      s.classList.toggle('bg-ligne', i >= numeroEtape);
+    });
+    compteur.textContent = `Étape ${numeroEtape} sur ${etapes.length}`;
+    contenu.scrollTop = 0;
+    const finie = numeroEtape === etapes.length;
+    cta.textContent = numeroEtape === 1 ? 'Commencer' : 'Suivant';
+    cta.classList.toggle('hidden', finie);
+    ctaEntree.classList.toggle('hidden', !finie);
+    if (numeroEtape === 4) {
+      document.getElementById('numero-rappele').textContent = numero ? `+229 ${groupe(numero)}` : `+229 ${NUMERO_VIDE}`;
+      lanceCompte();
+      cases[0].focus({ preventScroll: true });
+    }
+  }
+
+  // Étape 3 — le numéro, rempli au grand clavier et groupé par deux.
+  document.querySelectorAll('[data-touche]').forEach((touche) => {
+    touche.addEventListener('click', () => {
+      if (touche.dataset.touche === 'effacer') numero = numero.slice(0, -1);
+      else if (numero.length < CHIFFRES_NUMERO) numero += touche.dataset.touche;
+      champNumero.textContent = numero ? groupe(numero) : NUMERO_VIDE;
+      champNumero.classList.toggle('text-gris', !numero);
+      afficheErreur('erreur-numero', '');
+    });
+  });
+
+  // Étape 4 — six cases, le curseur passe à la suivante aussi vite.
+  cases.forEach((case_, i) => {
+    case_.addEventListener('input', () => {
+      case_.value = case_.value.replace(/\D/g, '');
+      if (case_.value && i < cases.length - 1) cases[i + 1].focus({ preventScroll: true });
+      afficheErreur('erreur-code', '');
+      document.getElementById('info-code').classList.add('hidden');
+    });
+    case_.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !case_.value && i > 0) cases[i - 1].focus({ preventScroll: true });
+    });
+    case_.addEventListener('paste', (e) => {
+      const texte = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+      if (!texte) return;
+      e.preventDefault();
+      cases.forEach((c, j) => { c.value = texte[j] || ''; });
+      cases[Math.min(texte.length, 6) - 1].focus({ preventScroll: true });
+      afficheErreur('erreur-code', '');
+    });
+  });
+
+  // « Renvoyer le code » s'ouvre après les 30 secondes d'attente, une seule fois par venue à l'étape.
+  function etatRenvoi() {
+    const pret = secondes <= 0;
+    boutonRenvoyer.disabled = !pret;
+    boutonRenvoyer.classList.toggle('hidden', !pret);
+    document.getElementById('attente').classList.toggle('hidden', pret);
+    document.getElementById('attente-secondes').textContent = Math.max(secondes, 0);
+  }
+  function compteARebours() {
+    clearInterval(minuteur);
+    secondes = 30;
+    etatRenvoi();
+    minuteur = setInterval(() => {
+      secondes -= 1;
+      etatRenvoi();
+      if (secondes <= 0) clearInterval(minuteur);
+    }, 1000);
+  }
+  function lanceCompte() {
+    if (compteDemarre) return;
+    compteDemarre = true;
+    compteARebours();
+  }
+  boutonRenvoyer.addEventListener('click', () => {
+    cases.forEach((c) => { c.value = ''; });
+    cases[0].focus({ preventScroll: true });
+    const info = document.getElementById('info-code');
+    info.querySelector('span:last-child').textContent = 'Un nouveau code part vers ton téléphone.';
+    info.classList.remove('hidden');
+    compteARebours();
+  });
+
+  // Étape 5 — le nom que l'arène verra, l'aperçu en profil et la photo facultative.
+  function rendApercu(nom) {
+    const ancien = document.getElementById('apercu');
+    const suivant = document.createElement('arene-avatar');
+    suivant.id = 'apercu';
+    suivant.setAttribute('nom', nom || '?');
+    suivant.setAttribute('taille', '88');
+    ancien.replaceWith(suivant);
+  }
+  champPseudo.addEventListener('input', () => {
+    rendApercu(champPseudo.value.trim().replace(/\s+/g, ' '));
+    afficheErreur('erreur-pseudo', '');
+  });
+  boutonPhoto.addEventListener('click', () => {
+    const sansPhoto = document.getElementById('photo').classList.toggle('hidden');
+    boutonPhoto.textContent = sansPhoto ? 'Ajouter une photo' : 'Changer la photo';
+  });
+
+  // Étape 6 — les goûts et les trois créateurs proposés.
+  document.querySelectorAll('.puce').forEach((puce) => {
+    puce.addEventListener('click', () => {
+      const choisie = puce.getAttribute('aria-pressed') !== 'true';
+      puce.setAttribute('aria-pressed', choisie);
+      puce.classList.toggle('bg-ivoire', choisie);
+      puce.classList.toggle('text-nuit', choisie);
+      puce.classList.toggle('text-gris', !choisie);
+    });
+  });
+  document.querySelectorAll('.suivre').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      const suivi = bouton.getAttribute('aria-pressed') !== 'true';
+      bouton.setAttribute('aria-pressed', suivi);
+      bouton.classList.toggle('text-succes', suivi);
+      bouton.classList.toggle('text-ivoire', !suivi);
+      bouton.innerHTML = suivi
+        ? '<span class="flex items-center gap-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg>Suivi</span>'
+        : 'Suivre';
+    });
+  });
+
+  // L'action principale valide l'étape en cours : chaque erreur se dit avec des mots.
+  cta.addEventListener('click', () => {
+    if (numeroEtape === 3 && numero.length !== CHIFFRES_NUMERO) return afficheErreur('erreur-numero', 'Il manque des chiffres. Au Bénin, un numéro a 8 chiffres après +229 : tape-les sur le clavier.');
+    if (numeroEtape === 4 && code().length !== 6) return afficheErreur('erreur-code', 'Le code du SMS a 6 chiffres. Reprends-le case par case, sans espaces.');
+    if (numeroEtape === 5 && !champPseudo.value.trim()) return afficheErreur('erreur-pseudo', "Écris un prénom ou un pseudo : c'est le nom que l'arène verra à côté de ta voix.");
+    va(numeroEtape + 1);
+  });
+  document.getElementById('bouton-retour').addEventListener('click', () => va(numeroEtape - 1));
+  va(1);
+</script>
+</body>
+</html>

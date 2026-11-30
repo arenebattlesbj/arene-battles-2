@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fond de l'icône : la nuit bleu marine d'Arène, la même que l'image du A couronné. -->
+    <color name="ic_launcher_background">#010C21</color>
+</resources>

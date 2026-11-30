@@ -1,0 +1,865 @@
+DOSSIER COMPLET DU PROJET
+PLATEFORME D'ARÈNE DE BATTLES EN DIRECT
+Document de vision produit, de conception fonctionnelle et d'architecture technique
+Version : 1.0Statut : Projet en phase de conceptionMarché de lancement envisagé : Bénin, avec une perspective d'expansion en AfriquePlateformes prioritaires : Android, puis iOSCapacité cible initiale : Environ 1 000 spectateurs simultanés par battleOrientation visuelle : Arène 3D spectaculaire dès le MVPModèle économique : Achats intégrés, cadeaux virtuels et fonctionnalités de divertissementNom du projet : À définir
+
+1. RÉSUMÉ EXÉCUTIF
+Le projet consiste à créer une plateforme mobile de divertissement interactif dans laquelle les utilisateurs peuvent regarder des battles en direct, soutenir des participants ou des équipes, voter, envoyer des cadeaux virtuels et influencer l'évolution d'une arène virtuelle en trois dimensions.
+Contrairement à une plateforme de diffusion vidéo classique, l'application ne doit pas se limiter à montrer un spectacle. Elle doit permettre aux spectateurs de participer activement à son déroulement.
+L'idée centrale est de réunir quatre éléments dans une même expérience :
+Une arène virtuelle 3D qui évolue en temps réel.
+Des cadeaux virtuels spectaculaires qui déclenchent des animations.
+Des équipes de supporters dont les actions collectives influencent certains événements de la battle.
+Des mécaniques de jeu originales qui donnent aux spectateurs le sentiment de participer à un événement vivant.
+La plateforme pourra accueillir différents types de compétitions : danse, chant, humour, performances artistiques, défis créatifs, talents numériques et autres formes de divertissement.
+L'ambition est de proposer une expérience accessible à un public très large, y compris aux personnes qui ne maîtrisent pas parfaitement les smartphones. L'application devra donc privilégier les interactions simples, les grands boutons, les icônes compréhensibles, les animations explicatives et une consommation de données maîtrisée.
+ Le projet sera conçu pour fonctionner sur des smartphones Android courants, avec une évolution vers iOS et d'autres marchés après validation du produit.
+La première version commerciale devra démontrer trois choses :
+Les utilisateurs prennent plaisir à regarder et à influencer les battles.
+Les créateurs sont capables d'organiser des spectacles attractifs et réguliers.
+Le modèle économique peut financer les coûts de vidéo, d'infrastructure, de développement et de fonctionnement.
+
+2. VISION, MISSION ET POSITIONNEMENT
+2.1. Vision
+Devenir une plateforme de divertissement interactif où les spectateurs ne sont plus de simples observateurs, mais des acteurs du spectacle.
+À terme, l'arène pourrait accueillir des communautés, des créateurs, des équipes, des compétitions, des événements spéciaux et des tournois à l'échelle africaine et internationale.
+2.2. Mission
+Rendre les compétitions en direct plus immersives, participatives et accessibles grâce à la combinaison de la vidéo en direct, des mécaniques de jeu, des effets 3D et des interactions collectives.
+2.3. Promesse centrale
+« Tu ne regardes pas seulement le spectacle. Tu fais partie du spectacle. »
+Cette promesse signifie que chaque spectateur doit pouvoir contribuer à l'ambiance de la battle, même s'il ne dépense pas d'argent.
+2.4. Positionnement
+La plateforme se situe à l'intersection de plusieurs catégories :
+Le streaming en direct.
+Le divertissement social.
+Les compétitions entre créateurs.
+Les jeux interactifs.
+Les cadeaux virtuels.
+ Les événements numériques immersifs.
+L'objectif n'est pas de reproduire exactement une application existante, mais de créer une identité distinctive autour de l'arène évolutive et de la participation collective.
+La nouveauté réelle de cette combinaison devra être vérifiée par une étude de marché et des tests auprès des utilisateurs. Il ne faut pas considérer l'originalité du concept comme déjà prouvée.
+
+3. PROBLÈME À RÉSOUDRE ET OPPORTUNITÉ
+3.1. Problème
+Sur de nombreuses plateformes de diffusion en direct, le spectateur regarde un créateur, écrit éventuellement un commentaire ou envoie un cadeau.
+L'expérience peut devenir répétitive lorsque les interactions ne modifient pas réellement le spectacle.
+Par ailleurs, les applications complexes peuvent exclure les utilisateurs peu familiers avec la technologie. Une expérience qui exige un smartphone coûteux ou une connexion Internet très rapide peut également limiter le public accessible.
+3.2. Solution proposée
+Créer une arène numérique dans laquelle les actions du public produisent des conséquences visuelles et collectives.
+Exemples :
+Les votes font progresser le score d'une équipe.
+Les actions collectives remplissent une jauge d'énergie.
+La jauge débloque des transformations de l'arène.
+Certains cadeaux déclenchent des animations spéciales.
+Des défis proposés au public modifient une manche future.
+Les victoires donnent des titres, des badges et des souvenirs aux supporters.
+Le système doit rester compréhensible : le spectateur doit rapidement voir ce qu'il peut faire et comprendre l'effet de son action.
+3.3. Public cible
+Le projet vise notamment :
+Les jeunes adultes qui consomment du divertissement sur smartphone.
+ Les amateurs de musique, de danse, d'humour et de performances.
+Les communautés qui aiment soutenir des créateurs.
+Les utilisateurs qui apprécient les compétitions et les défis collectifs.
+Les personnes qui utilisent principalement leur téléphone pour communiquer et regarder des vidéos.
+Les créateurs de contenu qui souhaitent organiser des événements interactifs.
+Les organisateurs d'événements, les animateurs et les communautés culturelles.
+L'application ne doit pas être conçue uniquement pour les personnes intellectuellement formées ou très à l'aise avec la technologie.
+La capacité à utiliser l'application doit dépendre principalement de la simplicité de l'interface, et non du niveau d'études de l'utilisateur.
+
+4. PRINCIPES FONDAMENTAUX DU PRODUIT
+Le développement devra respecter les principes suivants.
+4.1. Simplicité
+L'utilisateur doit comprendre rapidement comment regarder une battle, soutenir une équipe et envoyer un cadeau.
+4.2. Émotion
+Chaque battle doit proposer des moments mémorables : suspense, transformations de l'arène, défis, surprises et célébrations.
+4.3. Participation collective
+Un spectateur qui ne dépense pas d'argent doit quand même pouvoir contribuer au spectacle.
+4.4. Accessibilité
+L'application doit fonctionner sur des smartphones courants et proposer une expérience adaptée aux connexions mobiles variables.
+4.5. Équité
+Les cadeaux payants peuvent enrichir le spectacle, mais le système doit expliquer clairement leur influence éventuelle sur les scores.
+ Si les votes sont censés déterminer le gagnant, les cadeaux ne doivent pas modifier secrètement le résultat officiel.
+4.6. Sécurité
+Les paiements, les votes, les soldes et les résultats doivent être vérifiés par le serveur.
+4.7. Évolutivité
+L'architecture doit permettre d'augmenter progressivement le nombre de spectateurs sans imposer dès le départ une infrastructure démesurée.
+
+5. CONCEPT CENTRAL : L'ARÈNE VIVANTE
+L'arène vivante est l'élément distinctif principal du projet.
+Il s'agit d'un environnement virtuel en trois dimensions qui réagit aux événements de la battle et aux actions autorisées du public.
+5.1. Exemple de fonctionnement
+Au début de la battle, l'arène apparaît dans son état normal.
+Au fur et à mesure des votes et des actions collectives, une jauge d'énergie évolue. Lorsque certains seuils sont atteints, l'arène se transforme.
+Exemples :
+Des lumières s'allument autour de l'équipe dominante.
+Le sol se transforme en surface lumineuse.
+Des portails apparaissent.
+Une tempête d'énergie traverse l'arène.
+Des symboles apparaissent au-dessus des équipes.
+Un dragon de lumière traverse le stade.
+Le décor change de couleur.
+Une animation spéciale accompagne la victoire finale.
+Ces effets doivent être optimisés pour ne pas provoquer de ralentissements sur les appareils modestes.
+5.2. Les événements de l'arène
+Chaque événement doit être défini à l'avance et validé par le serveur.
+ Exemples d'événements :
+BATTLE_STARTED
+VOTE_CONFIRMED
+TEAM_ENERGY_UPDATED
+ARENA_TRANSFORMED
+GIFT_CONFIRMED
+CHALLENGE_SELECTED
+FINAL_COUNTDOWN_STARTED
+BATTLE_ENDED
+WINNER_ANNOUNCED
+Le moteur 3D reçoit ces événements et exécute les animations correspondantes.
+Il ne doit jamais décider lui-même si un vote est valide, si un achat a été payé ou si un participant a gagné.
+5.3. Équilibre entre spectacle et compétition
+L'arène doit rendre les actions visibles sans rendre les règles incompréhensibles.
+Il est recommandé de séparer trois systèmes :
+Le score officiel, qui détermine le résultat selon les règles annoncées.
+L'énergie de l'arène, qui détermine les transformations visuelles.
+Les cadeaux, qui déclenchent des effets et éventuellement des points uniquement si une règle explicite l'autorise.
+Cette séparation limite la fraude et améliore la confiance du public.
+
+6. MÉCANIQUES DE JEU
+6.1. Les votes
+Les spectateurs peuvent voter pour un participant ou une équipe lorsque la manche est ouverte.
+Le système doit préciser :
+Qui peut voter.
+Quand le vote est ouvert.
+Si un seul vote est autorisé par compte ou par manche.
+Si les votes peuvent être gratuits.
+ Si les votes peuvent être payants, sous réserve des règles applicables.
+À quel moment les votes sont clôturés.
+Comment le résultat est calculé.
+Le serveur doit refuser les votes hors période, les répétitions non autorisées et les requêtes manipulées.
+6.2. Les équipes de supporters
+Chaque participant possède une équipe de supporters.
+Les utilisateurs peuvent rejoindre une équipe et contribuer à ses objectifs collectifs.
+Fonctionnalités possibles :
+Compteur de supporters.
+Couleurs distinctives.
+Jauge d'énergie collective.
+Objectifs de groupe.
+Badges de participation.
+Historique des battles.
+Classement des équipes.
+La contribution d'un supporter ne doit pas nécessairement dépendre de ses dépenses.
+6.3. Les défis interactifs
+À certains moments, le public peut choisir entre plusieurs défis équilibrés.
+Exemple : le public choisit le thème visuel de la prochaine manche entre « énergie solaire » et « tempête électrique ».
+Le choix modifie l'ambiance ou le défi, mais ne doit pas permettre à une équipe d'obtenir une victoire injuste.
+Les options doivent être validées avant d'être proposées.
+6.4. La jauge d'énergie
+Les actions collectives remplissent une jauge.
+Lorsque certains seuils sont atteints, l'arène change d'état.
+Exemple :
+25 % : les lumières s'activent.
+50 % : les effets de l'arène deviennent plus intenses.
+75 % : un événement spécial se prépare.
+ 100 % : une transformation spectaculaire est déclenchée.
+Ces seuils sont des paramètres de conception à tester, pas des règles définitives.
+6.5. Les récompenses de participation
+Les utilisateurs peuvent recevoir des récompenses non financières :
+Titres de supporters.
+Badges.
+Souvenirs d'une battle.
+Progression d'équipe.
+Statistiques de participation.
+Éléments cosmétiques débloqués par la participation.
+Les récompenses doivent encourager le plaisir de participer sans pousser à une dépense excessive.
+
+7. LES CADEAUX VIRTUELS
+Les cadeaux sont des objets numériques envoyés pendant une battle.
+Ils doivent avoir une identité visuelle, un prix clairement indiqué lorsqu'ils sont payants et une animation adaptée.
+7.1. Catalogue initial
+Le MVP peut commencer avec six à dix cadeaux.
+Exemples de concepts :
+Étincelle : petit effet lumineux.
+Cœur d'énergie : animation chaleureuse autour d'un participant.
+Couronne : apparition d'un symbole royal.
+Portail : ouverture d'un passage lumineux dans l'arène.
+Dragon céleste : apparition d'un dragon lumineux.
+Éclipse : transformation temporaire de l'ambiance de l'arène.
+Ces noms sont provisoires et doivent être validés par le design et l'étude de marché.
+7.2. Catégories
+Le catalogue peut comprendre :
+Cadeaux gratuits.
+ Petits cadeaux payants.
+Cadeaux premium.
+Cadeaux collectifs.
+Cadeaux événementiels.
+Effets cosmétiques spéciaux.
+7.3. Règles financières
+Un cadeau payant doit suivre un processus sécurisé :
+Le serveur vérifie que l'utilisateur dispose de suffisamment de crédits.
+Le serveur enregistre le débit.
+Le serveur enregistre l'événement du cadeau.
+Le système transmet l'événement à l'arène.
+L'animation est affichée aux spectateurs.
+Si l'animation échoue, cela ne doit pas annuler silencieusement la transaction financière. L'événement doit pouvoir être récupéré ou traité selon une procédure définie.
+Les cadeaux virtuels ne doivent pas être présentés comme des placements financiers ou des promesses de gains.
+
+8. DÉROULEMENT D'UNE BATTLE
+Une battle suit un cycle de vie contrôlé par le serveur.
+Phase 1 : Préparation
+Les participants sont sélectionnés, la battle est programmée et les règles sont définies.
+Phase 2 : Entrée dans l'arène
+Les spectateurs rejoignent la diffusion. Les équipes sont présentées et les scores initiaux sont affichés.
+Phase 3 : Début du direct
+Les deux participants sont diffusés en direct.
+Le serveur publie l'état officiel de la battle.
+Phase 4 : Participation du public
+Les spectateurs peuvent voter, soutenir une équipe et envoyer des cadeaux.
+ Les événements validés mettent à jour les scores et les compteurs.
+Phase 5 : Transformation de l'arène
+Les actions collectives déclenchent les transformations prévues.
+Les animations sont synchronisées à partir d'événements serveur horodatés.
+Phase 6 : Dernière manche
+Le serveur déclenche le compte à rebours final et ferme les votes à l'heure prévue.
+Les requêtes reçues après la clôture sont refusées.
+Phase 7 : Résultat
+Le serveur calcule le résultat selon les règles de la battle et l'enregistre.
+L'arène affiche une animation de victoire.
+Phase 8 : Après la battle
+Les utilisateurs voient les résultats, les statistiques et les possibilités de rejoindre une prochaine battle.
+Un replay pourra être ajouté si le coût de stockage et les droits des participants le permettent.
+
+9. EXPÉRIENCE UTILISATEUR
+L'application doit être accessible à des personnes ayant des niveaux très différents de maîtrise du smartphone.
+9.1. Écran d'accueil
+L'écran d'accueil présente :
+Les battles en direct.
+Les battles programmées.
+Les événements populaires.
+Les équipes à soutenir.
+Les créateurs suivis.
+Un accès rapide aux battles.
+Les informations importantes doivent être visibles sans parcourir plusieurs menus.
+ 9.2. Écran de battle
+Cet écran est le cœur de l'application.
+Il contient :
+Les deux flux vidéo.
+La scène de l'arène 3D.
+Les noms des participants.
+Le score officiel.
+Le compte à rebours.
+Les boutons de vote.
+Les équipes de supporters.
+La jauge d'énergie.
+Le catalogue des cadeaux.
+Les commentaires ou réactions.
+Un bouton de signalement.
+L'interface doit rester lisible même lorsque plusieurs animations se produisent.
+9.3. Boutique
+La boutique présente les packs de crédits et les cadeaux.
+Les prix réels, les quantités de crédits et les conditions d'achat doivent être clairement affichés.
+Les cadeaux gratuits doivent être faciles à trouver.
+9.4. Profil utilisateur
+Le profil comprend :
+Photo ou avatar.
+Nom d'utilisateur.
+Équipe favorite.
+Historique de participation.
+Badges.
+Paramètres de confidentialité.
+Préférences de notifications.
+9.5. Langues et accessibilité
+Le français est recommandé pour la première version.
+ Des langues locales pourront être ajoutées en fonction des utilisateurs ciblés, par exemple le fon, le yoruba ou le dendi au Bénin.
+L'interface doit limiter les textes complexes et privilégier les icônes accompagnées d'explications courtes.
+Des indications audio peuvent être étudiées pour faciliter l'utilisation par les personnes qui lisent difficilement.
+9.6. Mode économique
+Le mode économique doit pouvoir :
+Réduire la qualité vidéo.
+Limiter les animations secondaires.
+Réduire les effets de particules.
+Désactiver les replays automatiques.
+Limiter le préchargement des médias.
+La priorité reste la compréhension du spectacle et la participation au jeu.
+
+10. STACK TECHNIQUE RECOMMANDÉ
+Le stack technique est l'ensemble des technologies utilisées pour construire, déployer et maintenir la plateforme.
+Le choix recommandé repose sur une architecture modulaire, sécurisée et évolutive.
+10.1. Application mobile : Flutter et Dart
+Technologies : Flutter et Dart.
+Rôle : développer l'application Android et iOS.
+Flutter permet de construire des interfaces mobiles cohérentes à partir d'une base de code partagée.
+Il convient notamment aux écrans d'accueil, aux profils, à la boutique, aux paramètres et aux interactions utilisateur.
+Avantages :
+Une base de code pour Android et iOS.
+Une interface personnalisable.
+Une bonne productivité pour une petite équipe.
+Un écosystème mature.
+Limites :
+ Certaines intégrations natives peuvent nécessiter du code spécifique.
+L'intégration avec le moteur 3D et le SDK vidéo doit être validée.
+Les performances doivent être testées sur de vrais appareils.
+Décision : Flutter est recommandé pour l'application principale.
+Documentation : https://docs.flutter.dev/
+10.2. Moteur 3D : Unity
+Technologie : Unity.
+Rôle : créer et afficher l'arène 3D.
+Unity gère les modèles, les matériaux, les lumières, les caméras, les particules et les animations.
+Il reçoit les événements validés par le backend et déclenche les animations correspondantes.
+Avantages :
+Écosystème 3D établi.
+Outils de création d'effets.
+Contrôle de la caméra et des animations.
+Possibilité de construire une arène visuellement spectaculaire.
+Limites :
+Intégration avec Flutter plus complexe.
+Taille de l'application potentiellement plus importante.
+Consommation de mémoire, de batterie et de ressources graphiques.
+Besoin de compétences spécifiques en développement 3D.
+Décision : utiliser Unity dès le MVP, mais commencer par un prototype technique avant de développer toutes les fonctionnalités.
+Une solution de repli devra être prévue si l'intégration hybride se révèle trop coûteuse : une expérience de battle entièrement sous Unity ou une architecture d'écran adaptée à ce moteur.
+Documentation : https://unity.com/
+10.3. Backend : NestJS et TypeScript
+Technologies : Node.js, NestJS et TypeScript.
+Rôle : appliquer les règles métier et sécuriser les opérations.
+Le backend gère notamment :
+Les comptes.
+Les profils.
+ Les battles.
+Les participants.
+Les votes.
+Les équipes.
+Les cadeaux.
+Les achats.
+Les portefeuilles virtuels.
+Les résultats.
+La modération.
+Les événements de l'arène.
+Pourquoi NestJS ?
+NestJS fournit une structure organisée pour développer une API modulaire.
+TypeScript aide à détecter certaines erreurs avant l'exécution.
+Décision : un backend NestJS organisé en modules, déployé initialement comme un monolithe modulaire.
+Documentation : https://docs.nestjs.com/
+10.4. API HTTP et WebSockets
+Deux mécanismes de communication seront utilisés.
+HTTPS : pour les opérations nécessitant une réponse fiable, comme la connexion, la création d'une battle, les achats et les votes.
+WebSockets : pour diffuser rapidement les événements en temps réel, comme les scores, les cadeaux, les compteurs et les transformations de l'arène.
+Les connexions WebSocket doivent être authentifiées et les autorisations vérifiées.
+Un utilisateur ne doit pas pouvoir modifier directement le score en envoyant un message arbitraire.
+10.5. Base de données : PostgreSQL
+PostgreSQL est la base de données principale.
+Elle stocke :
+Les utilisateurs.
+Les profils.
+Les battles.
+Les votes officiels.
+ Les équipes.
+Les cadeaux envoyés.
+Les transactions.
+Les soldes comptables.
+Les résultats.
+Les signalements.
+Les journaux d'audit.
+Les opérations financières doivent utiliser des transactions de base de données pour préserver la cohérence.
+PostgreSQL reste la source de vérité pour les données importantes.
+Documentation : https://www.postgresql.org/docs/
+10.6. Redis
+Redis peut servir au cache, à la limitation de fréquence, à la présence des utilisateurs et à certaines opérations de coordination en temps réel.
+Il ne doit pas remplacer PostgreSQL pour les transactions financières ou les résultats officiels.
+Décision : ne l'ajouter que lorsque les tests ou l'architecture de déploiement démontrent son utilité.
+10.7. Service vidéo : LiveKit ou Agora
+La plateforme ne doit pas développer elle-même toute l'infrastructure de transport vidéo au démarrage.
+Deux options principales doivent être évaluées.
+LiveKit :
+SDK et infrastructure de communication en temps réel.
+Possibilités de déploiement géré ou auto-hébergé selon les besoins.
+Intéressant pour garder de la flexibilité technique.
+Site : https://livekit.io/
+Agora :
+Services de vidéo interactive.
+SDK et infrastructure gérée.
+Intéressant pour accélérer l'intégration de la diffusion.
+Site : https://www.agora.io/
+La sélection doit se faire à partir d'un prototype comparatif.
+ Les critères sont la qualité vidéo, la latence, la stabilité, les appareils compatibles, la qualité des SDK Flutter, la gestion des flux des participants et le coût pour 1 000 spectateurs.
+Décision : aucun fournisseur vidéo ne doit être choisi définitivement avant ce test.
+10.8. Console d'administration : Next.js
+Technologie : Next.js et TypeScript.
+La console d'administration permettra aux personnes autorisées de :
+Créer et programmer des battles.
+Gérer les participants.
+Consulter les statistiques.
+Contrôler les cadeaux.
+Traiter les signalements.
+Suspendre une battle si nécessaire.
+Consulter les incidents techniques.
+Vérifier les transactions et les remboursements.
+La console doit avoir des rôles d'accès différents et un journal des actions administratives.
+Documentation : https://nextjs.org/docs
+10.9. Notifications : Firebase Cloud Messaging
+Le service de notifications pourra informer les utilisateurs :
+Du début d'une battle.
+D'une invitation.
+De la programmation d'un événement.
+De l'activité d'une équipe.
+D'un résultat important.
+Les notifications doivent être contrôlables par l'utilisateur.
+Documentation : https://firebase.google.com/docs/cloud-messaging
+10.10. Stockage et CDN
+Les médias seront stockés dans un service de stockage objet compatible S3 ou une solution équivalente.
+Les fichiers concernés peuvent inclure :
+Les avatars.
+Les affiches.
+ Les ressources de l'arène.
+Les images des cadeaux.
+Les replays éventuels.
+Un CDN distribuera les fichiers aux utilisateurs.
+Les ressources 3D doivent être optimisées et mises en cache afin de limiter le temps de chargement et la consommation de données.
+10.11. Surveillance et observabilité
+Les outils recommandés sont :
+Sentry pour le suivi des erreurs.
+OpenTelemetry pour l'instrumentation.
+Prometheus et Grafana si un suivi métrique personnalisé devient nécessaire.
+Des journaux centralisés pour les incidents et les opérations sensibles.
+Il faudra mesurer les temps de réponse, les erreurs, les déconnexions, les échecs de paiement et les performances de l'arène.
+10.12. Outils de développement et déploiement
+Git pour le versionnement.
+GitHub pour l'hébergement du code.
+GitHub Actions pour les tests et les déploiements.
+Docker pour standardiser les environnements.
+Tests automatisés pour le backend et les règles financières.
+Tests de charge avec k6 ou un outil équivalent.
+Kubernetes, Kafka et les microservices indépendants ne sont pas nécessaires d'office pour le lancement. Ils pourront être introduits si les besoins mesurés le justifient.
+
+11. ARCHITECTURE TECHNIQUE GLOBALE
+L'architecture repose sur plusieurs composants distincts.
+11.1. Couche mobile
+Flutter gère les écrans, les interactions, la navigation et l'affichage des données.
+Unity gère l'arène 3D.
+ Le SDK vidéo gère la réception et l'envoi des flux.
+11.2. Couche API
+NestJS gère l'authentification, les permissions et les règles métier.
+Toutes les opérations importantes passent par le serveur.
+11.3. Couche temps réel
+Les WebSockets diffusent les événements validés vers les clients connectés.
+Un mécanisme de synchronisation doit permettre aux utilisateurs qui se reconnectent de récupérer l'état courant de la battle.
+11.4. Couche de données
+PostgreSQL conserve les données officielles.
+Redis pourra servir de complément pour le cache et la coordination si nécessaire.
+11.5. Couche vidéo
+Le fournisseur vidéo gère les flux entre les participants et les spectateurs.
+Les vidéos ne doivent pas transiter intégralement par le serveur API de la startup.
+11.6. Couche d'administration
+Next.js fournit une interface privée pour les administrateurs et les modérateurs.
+11.7. Schéma simplifié
+Application Flutter
+Interface utilisateur
+Authentification
+Boutique
+Votes
+Cadeaux
+SDK vidéo
+Module Unity
+Communication avec le backend
+HTTPS pour les opérations sécurisées
+WebSockets pour les événements en temps réel
+ Backend NestJS
+Module utilisateurs
+Module battles
+Module votes
+Module équipes
+Module cadeaux
+Module paiements
+Module arène
+Module modération
+Services associés
+PostgreSQL
+Redis si nécessaire
+LiveKit ou Agora
+Stockage objet et CDN
+Notifications
+Surveillance et sauvegardes
+Administration
+Console Next.js
+Gestion des battles
+Modération
+Statistiques
+Contrôle des transactions
+
+12. CONCEPTION DU MODÈLE DE DONNÉES
+Les principales entités de la base de données seront les suivantes.
+12.1. Utilisateur
+Contient l'identifiant, le nom public, les informations de profil, les paramètres et l'état du compte.
+ 12.2. Battle
+Contient l'identifiant, le statut, les participants, les règles, les horaires, les scores et le résultat.
+12.3. Participation
+Relie un utilisateur ou un créateur à une battle et définit son rôle.
+12.4. Équipe
+Contient l'identifiant, le nom, les couleurs, le participant soutenu et les statistiques.
+12.5. Vote
+Contient l'utilisateur, la battle, le choix, la date et les informations nécessaires à la validation.
+Les contraintes de base de données doivent empêcher les doublons interdits par les règles de vote.
+12.6. Cadeau
+Contient l'identifiant du cadeau, son prix en crédits, ses caractéristiques visuelles et son animation.
+12.7. Transaction d'achat
+Contient la référence de la transaction de la boutique, l'utilisateur, le produit, le statut de validation et les informations nécessaires au rapprochement.
+12.8. Écriture comptable
+Enregistre les mouvements de crédits.
+Les écritures historiques ne doivent pas être supprimées pour masquer une erreur. Les corrections sont effectuées par des écritures compensatoires.
+12.9. Événement d'arène
+Contient l'identifiant de la battle, le type d'événement, les paramètres validés et son horodatage.
+12.10. Résultat
+Contient le résultat final calculé par le serveur, les règles appliquées et les références nécessaires à l'audit.
+
+13. SÉCURITÉ ET FIABILITÉ
+La sécurité doit être intégrée dès le MVP.
+ 13.1. Authentification
+L'application doit disposer d'un mécanisme d'authentification sécurisé.
+Les jetons de session doivent être protégés et les autorisations vérifiées par le serveur.
+13.2. Votes
+Le serveur vérifie les règles de vote.
+Les clients ne peuvent pas choisir librement leur score ou déclarer un résultat.
+13.3. Achats
+Les transactions doivent être vérifiées auprès de la plateforme de distribution.
+Le serveur doit empêcher le traitement multiple d'un même achat.
+13.4. Portefeuille virtuel
+Chaque mouvement de crédits doit être traçable.
+Les soldes doivent être calculés ou maintenus à partir d'opérations comptables cohérentes.
+Les opérations concurrentes doivent être protégées contre les doubles dépenses.
+13.5. Modération
+Le MVP doit inclure :
+Le signalement.
+Le blocage.
+La suspension d'un compte.
+L'arrêt d'un direct si nécessaire.
+Un système de traitement des incidents.
+Des règles communautaires visibles.
+13.6. Protection des données
+Les informations personnelles doivent être limitées aux besoins réels du service.
+Les données sensibles doivent être protégées.
+Les accès administratifs doivent être contrôlés et journalisés.
+Une politique de confidentialité et des conditions d'utilisation doivent être préparées avant le lancement.
+ 13.7. Résilience
+Le système doit pouvoir gérer les déconnexions, les répétitions de requêtes, les erreurs temporaires et la reprise de connexion.
+Le résultat d'une battle ne doit pas disparaître en cas de redémarrage du serveur.
+
+14. MONÉTISATION
+La monétisation doit être construite autour des achats intégrés, des cadeaux virtuels et d'éventuelles fonctionnalités premium.
+14.1. Achat de crédits
+L'utilisateur achète des packs de crédits via les systèmes de paiement autorisés par les boutiques d'applications.
+Le serveur valide les transactions et crédite le compte.
+14.2. Cadeaux virtuels
+Les crédits peuvent servir à envoyer des cadeaux.
+Le système doit afficher clairement le prix du cadeau et le nombre de crédits utilisés.
+14.3. Éléments cosmétiques
+Des éléments visuels peuvent être vendus sans modifier le résultat officiel des battles.
+Exemples :
+Apparences d'avatar.
+Effets de profil.
+Cadres.
+Effets visuels.
+Décorations cosmétiques.
+14.4. Récompenses aux créateurs
+Le versement d'argent aux créateurs n'est pas recommandé pour le premier MVP.
+Cette fonction nécessitera une étude spécifique des obligations juridiques, fiscales, financières et de vérification d'identité.
+14.5. Règles de monétisation
+Les achats doivent être volontaires et transparents.
+ Les cadeaux gratuits doivent permettre de participer sans payer.
+Les mécanismes de dépense doivent être particulièrement prudents si des mineurs peuvent utiliser la plateforme.
+Les achats aléatoires payants et les mécanismes assimilables à des jeux d'argent doivent être évités jusqu'à une étude juridique spécialisée.
+
+15. MODÈLE ÉCONOMIQUE ET RENTABILITÉ
+Les revenus potentiels peuvent provenir de plusieurs sources.
+Vente de crédits virtuels.
+Vente de cadeaux virtuels.
+Vente d'éléments cosmétiques.
+Fonctionnalités premium.
+Partenariats commerciaux.
+Sponsoring d'événements.
+Événements spéciaux avec des créateurs.
+Toutes ces sources ne doivent pas être développées dès le lancement.
+Le premier objectif est de mesurer la volonté réelle des utilisateurs de payer pour des expériences virtuelles.
+15.1. Indicateurs financiers
+Le projet doit mesurer :
+Le revenu moyen par utilisateur actif.
+Le taux d'utilisateurs qui effectuent un achat.
+Le panier moyen.
+Les remboursements.
+Les frais des boutiques.
+Le coût vidéo par battle.
+Le coût d'infrastructure par spectateur.
+Le coût d'acquisition d'un utilisateur.
+La marge après coûts variables.
+ 15.2. Principe de rentabilité
+Une battle peut attirer beaucoup de spectateurs sans être rentable.
+Il faut comparer les revenus nets aux coûts vidéo, aux frais de paiement, à la modération et aux autres dépenses.
+La rentabilité doit être calculée à partir des données réelles, pas seulement du nombre de téléchargements.
+
+16. CAPACITÉ DE LANCEMENT : 1 000 SPECTATEURS PAR BATTLE
+La première cible est d'environ 1 000 spectateurs simultanés pour une battle.
+Cela ne signifie pas que le backend doit envoyer 1 000 flux vidéo indépendants depuis ses propres serveurs.
+Le fournisseur vidéo doit gérer la distribution des flux.
+Le backend doit surtout gérer les connexions applicatives, les votes, les cadeaux, les événements et les données.
+16.1. Tests de charge
+Les tests doivent couvrir :
+1 000 spectateurs connectés.
+Des rafales de votes.
+Des cadeaux envoyés simultanément.
+La clôture d'une battle.
+Les reconnexions après une interruption.
+Les pics de notifications.
+Les déconnexions du backend.
+La récupération de l'état courant.
+Une marge de sécurité doit être prévue au-dessus de la charge attendue.
+16.2. Indicateurs de performance
+Les objectifs initiaux doivent être fixés après les premiers tests.
+Ils doivent inclure :
+Temps de réponse de l'API.
+ Délai d'affichage des votes confirmés.
+Délai entre un cadeau confirmé et son animation.
+Taux de reconnexion réussie.
+Taux d'échec de paiement.
+Fluidité de l'arène.
+Consommation mémoire.
+Consommation de batterie.
+Coût moyen par battle.
+16.3. Dimensionnement vidéo
+Le coût vidéo dépend du nombre de spectateurs, de la durée, de la qualité, du modèle de diffusion et des fonctionnalités utilisées.
+Il faut demander un devis ou simuler les coûts chez les fournisseurs retenus.
+Aucun budget mensuel définitif ne doit être fixé sans connaître la durée moyenne des battles, le nombre de battles par jour et le débit moyen réellement observé.
+
+17. COÛTS À MESURER
+Le budget global devra distinguer les coûts de conception, de développement et d'exploitation.
+17.1. Développement
+Développement mobile.
+Développement backend.
+Développement 3D.
+Design UX/UI.
+Design des cadeaux.
+Administration web.
+Tests et assurance qualité.
+Sécurité.
+Gestion du projet.
+17.2. Infrastructure
+Fournisseur vidéo.
+Serveurs API.
+ Base de données.
+Stockage.
+CDN.
+Notifications.
+Surveillance.
+Sauvegardes.
+Environnements de développement et de test.
+17.3. Exploitation
+Modération.
+Support utilisateur.
+Animation de communauté.
+Création de contenu.
+Acquisition d'utilisateurs.
+Gestion des incidents.
+Comptabilité et conformité.
+17.4. Coût de la vidéo
+Pour une hypothèse de 1 000 spectateurs, 30 minutes par battle et 20 battles par mois, le volume représente 600 000 minutes-spectateurs mensuelles.
+À un débit moyen descendant de 1,5 Mbit/s, le trafic vidéo théorique représente environ 6,75 To par mois, hors surcharges et autres médias.
+Cette valeur sert uniquement d'ordre de grandeur. La facturation réelle dépendra du fournisseur et du modèle technique.
+
+18. RISQUES DU PROJET
+18.1. Risque d'intégration 3D
+L'intégration de Unity dans Flutter peut être complexe.
+Réponse : construire une battle fonctionnelle minimale avant de développer toutes les interfaces.
+18.2. Risque de coût vidéo
+La vidéo peut devenir le principal poste de coût variable.
+ Réponse : comparer plusieurs fournisseurs et mesurer le coût par minute-spectateur.
+18.3. Risque de performances
+Les effets 3D peuvent ralentir les appareils modestes.
+Réponse : optimiser les modèles, les textures, les particules et le nombre d'objets.
+18.4. Risque de fraude
+Les votes et les achats peuvent être manipulés.
+Réponse : validations serveur, transactions de base de données, idempotence et journal d'audit.
+18.5. Risque de faible adoption
+Une expérience visuellement impressionnante ne garantit pas que les utilisateurs reviendront.
+Réponse : tester l'expérience auprès de vrais utilisateurs avant d'investir dans un grand catalogue d'effets.
+18.6. Risque de modération
+Les battles peuvent entraîner des comportements abusifs.
+Réponse : prévoir les outils de signalement, les règles et les procédures de modération dès le MVP.
+18.7. Risque de monétisation
+Les utilisateurs peuvent aimer l'application sans effectuer d'achat.
+Réponse : tester les cadeaux et les prix, tout en maintenant une expérience satisfaisante pour les utilisateurs gratuits.
+
+19. FEUILLE DE ROUTE DE DÉVELOPPEMENT
+Les durées sont indicatives et dépendent de la taille de l'équipe, de son expérience et des résultats des prototypes.
+Phase 1 : Cadrage produit
+Durée indicative : 1 à 2 semaines.
+Travaux :
+Définition des règles de battle.
+Définition des équipes.
+ Définition des votes.
+Définition des cadeaux.
+Définition du modèle économique.
+Identification des publics prioritaires.
+Livrable : cahier des charges fonctionnel.
+Phase 2 : Prototype visuel et vidéo
+Durée indicative : 2 à 4 semaines.
+Travaux :
+Création d'une arène 3D simple.
+Intégration vidéo.
+Premier événement de cadeau.
+Première transformation de l'arène.
+Tests sur appareils réels.
+Livrable : prototype de battle jouable.
+Phase 3 : Backend et administration
+Durée indicative : 2 à 4 semaines.
+Travaux :
+API NestJS.
+Base PostgreSQL.
+Authentification.
+Gestion des battles.
+Gestion des participants.
+Console d'administration.
+Livrable : backend fonctionnel et administrable.
+Phase 4 : Votes et achats
+Durée indicative : 3 à 5 semaines.
+Travaux :
+Système de vote.
+Équipes de supporters.
+Cadeaux virtuels.
+ Portefeuille de crédits.
+Achats intégrés.
+Vérification serveur.
+Journal comptable.
+Livrable : MVP avec interactions et monétisation.
+Phase 5 : Tests et pilote
+Durée indicative : 2 à 3 semaines ou davantage selon les résultats.
+Travaux :
+Tests de charge.
+Tests de sécurité.
+Tests de paiement.
+Tests sur téléphones modestes.
+Tests de connexion instable.
+Pilote avec de vrais utilisateurs.
+Livrable : version prête pour un lancement contrôlé si les critères de qualité sont atteints.
+Ces phases peuvent se chevaucher. La durée totale réelle devra être réévaluée après le prototype 3D et le choix du fournisseur vidéo.
+
+20. FONCTIONNALITÉS DU MVP
+La première version doit rester concentrée sur les éléments nécessaires à la validation du produit.
+Inclus dans le MVP
+Application mobile.
+Authentification.
+Profils.
+Liste des battles.
+Diffusion vidéo en direct.
+Arène 3D.
+Deux participants par battle.
+Votes sécurisés.
+Équipes de supporters.
+ Jauge d'énergie.
+Quelques transformations de l'arène.
+Catalogue initial de cadeaux.
+Achats intégrés.
+Portefeuille virtuel sécurisé.
+Résultat officiel.
+Notifications essentielles.
+Signalement et blocage.
+Console d'administration.
+Journalisation.
+Surveillance et sauvegardes.
+À reporter après le MVP
+Plusieurs arènes complexes.
+Tournois internationaux.
+Système avancé de ligues.
+Récompenses financières aux créateurs.
+Replays à grande échelle.
+Système de microservices.
+Infrastructure multi-région complexe.
+Recommandation algorithmique avancée.
+Intelligence artificielle sophistiquée.
+Événements 3D très coûteux à produire.
+
+21. INDICATEURS DE SUCCÈS
+Le lancement ne doit pas être évalué uniquement par le nombre de téléchargements.
+Les indicateurs principaux seront :
+Engagement :
+Nombre de spectateurs par battle.
+Durée moyenne de visionnage.
+Taux de participation aux votes.
+ Nombre de cadeaux envoyés.
+Taux de retour des utilisateurs.
+Expérience :
+Taux de crash.
+Fluidité de l'arène.
+Qualité vidéo.
+Taux de reconnexion.
+Facilité d'utilisation mesurée auprès de différents profils.
+Économie :
+Coût par battle.
+Coût par spectateur-minute.
+Taux de conversion vers un premier achat.
+Revenu net après frais.
+Marge par battle.
+Sécurité :
+Nombre de votes invalides détectés.
+Nombre d'échecs de validation d'achat.
+Incidents de modération.
+Délai de résolution des signalements.
+Des objectifs chiffrés doivent être fixés après les premiers tests et les premières observations du public.
+
+22. ÉVOLUTION FUTURE
+Après validation du MVP, la plateforme pourra évoluer vers :
+Plusieurs styles d'arènes.
+Des événements spéciaux.
+Des compétitions intercommunautaires.
+Des ligues et championnats.
+Des profils de créateurs enrichis.
+Des outils professionnels pour les organisateurs.
+Des fonctionnalités sociales supplémentaires.
+ Des campagnes sponsorisées.
+Des expériences 3D plus avancées.
+Une expansion progressive vers d'autres pays.
+La montée en charge devra être progressive.
+Redis, des services indépendants, un bus d'événements ou une infrastructure multi-région ne seront introduits que lorsque les volumes, la fiabilité ou l'organisation de l'équipe les justifieront.
+
+23. ÉQUIPE NÉCESSAIRE
+Les rôles suivants sont nécessaires, même si une même personne peut en couvrir plusieurs au départ.
+Responsable produit
+Définit la vision, les règles, les priorités et les critères de réussite.
+Développeur mobile
+Construit l'application Flutter et intègre les SDK natifs.
+Développeur backend
+Construit l'API, les règles métier, les paiements et les mécanismes de sécurité.
+Développeur 3D
+Crée l'arène, les animations et les effets visuels.
+Designer UX/UI
+Conçoit une expérience accessible et cohérente.
+Responsable qualité et exploitation
+Teste les appareils, les performances, la sécurité et les déploiements.
+Modération et communauté
+Prépare les règles de fonctionnement, les outils et les procédures de traitement des incidents.
+Au tout début, certaines fonctions peuvent être assurées par des prestataires ou des membres polyvalents de l'équipe. Il ne faut toutefois pas négliger les compétences 3D, vidéo et paiement, car elles présentent des risques techniques spécifiques.
+
+ 24. DÉCISIONS À VALIDER AVANT LE DÉVELOPPEMENT COMPLET
+Les points suivants doivent être résolus avant de figer l'architecture et le budget.
+Nom officiel de la plateforme.
+Public prioritaire du lancement.
+Types de battles proposés au départ.
+Règles officielles de victoire.
+Influence exacte des cadeaux sur le jeu.
+Durée moyenne d'une battle.
+Nombre de battles par jour.
+Choix définitif entre LiveKit et Agora.
+Stratégie d'intégration de Unity avec Flutter.
+Prix des packs de crédits.
+Conditions d'achat et de remboursement.
+Langues proposées au lancement.
+Conditions de participation des mineurs.
+Politique de modération.
+Budget initial disponible.
+Organisation de l'équipe technique.
+Conditions juridiques et commerciales des marchés visés.
+
+25. CONCLUSION
+Ce projet vise à créer une plateforme de divertissement où le spectacle, la technologie et la participation collective sont réunis dans une même expérience.
+Son élément distinctif est l'arène vivante : un environnement 3D qui évolue en fonction des événements validés et des actions collectives du public.
+La réussite ne dépendra pas uniquement de la qualité des graphismes. Elle dépendra de la capacité à rendre l'expérience accessible, fluide, compréhensible et suffisamment captivante pour que les utilisateurs reviennent.
+L'architecture proposée combine Flutter, Unity, NestJS, PostgreSQL, WebSockets et un fournisseur vidéo spécialisé. Les achats intégrés seront sécurisés côté serveur. La capacité initiale visée est d'environ 1 000 spectateurs simultanés par battle.
+ La priorité technique est de valider l'intégration 3D et vidéo, de sécuriser les votes et les achats, puis de mesurer les coûts réels sur un pilote.
+Le MVP doit être ambitieux dans son expérience, mais raisonnable dans son infrastructure. Il doit permettre de démontrer que les utilisateurs aiment le concept et que son modèle économique peut fonctionner avant d'investir dans des systèmes plus complexes.
+Objectif final : construire une arène numérique où chacun peut participer au spectacle, vivre des moments mémorables et soutenir une communauté, même sans être un expert du smartphone et même sans dépenser d'argent.
+
+Fin du dossier — Version 1.0

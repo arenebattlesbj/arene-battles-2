@@ -1,0 +1,634 @@
+<title>Le Réseau du Vote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Proposition produit : un récit qui descend (constat → formats à toucher dans un téléphone → règles → argent → étapes → décisions).
+   Palette « nuit de stade » d'Arène (D-017), un seul thème sombre assumé : la couleur appartient aux deux côtés d'un vote, l'or au verdict. */
+:root {
+  color-scheme: dark;
+  --night: #10121B;
+  --surface: #1A1D2A;
+  --raised: #232739;
+  --line: #2C3042;
+  --ivory: #F5F0E6;
+  --muted: #A3A6B5;
+  --side-a: #F29A38;
+  --side-b: #4BA3F2;
+  --gold: #F2C14E;
+  --ok: #3FBF8F;
+  --err: #FF6B5E;
+  --bezel: #07080D;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+body { background: var(--night); color: var(--ivory); font: 16px/1.55 var(--body); }
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 72px; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1; letter-spacing: .01em; }
+h3 { font-size: 22px; line-height: 1.05; letter-spacing: .02em; }
+p { margin: 0; }
+.eyebrow { font: 600 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); max-width: 64ch; }
+.lede b, .note b { color: var(--ivory); }
+section { display: grid; gap: 24px; }
+.head { display: grid; gap: 10px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+a { color: var(--ivory); }
+
+/* En-tête */
+.hero { display: grid; gap: 18px; padding-top: 8px; }
+.hero h1 { font-size: clamp(44px, 8vw, 92px); line-height: .88; letter-spacing: -.005em; font-weight: 800; }
+.hero h1 .split { display: block; }
+.hero h1 .a { color: var(--side-a); }
+.hero h1 .b { color: var(--side-b); }
+.hero .lede { font-size: 19px; color: var(--ivory); opacity: .88; }
+.verdict-line { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 500 13px var(--mono); color: var(--muted); }
+.verdict-line span::before { content: "▪ "; color: var(--gold); }
+
+/* Constats */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fact { background: var(--surface); padding: 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.fact .num { font: 800 clamp(40px, 5vw, 56px)/.9 var(--display); }
+.fact .what { font-weight: 700; }
+.fact .so { color: var(--muted); font-size: 15px; }
+.fact .but { font-size: 15px; border-top: 1px solid var(--line); padding-top: 10px; }
+.fact .but b { color: var(--gold); font-weight: 700; }
+.fact cite { font: 400 12px var(--mono); color: var(--muted); font-style: normal; }
+.gap-box { border: 1px solid var(--gold); border-radius: 12px; padding: 20px 22px; display: grid; gap: 8px; }
+.gap-box p { font: 700 clamp(22px, 3vw, 28px)/1.15 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+
+/* Formats + téléphone */
+.formats { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.tabs { display: grid; gap: 8px; }
+.tab { text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; transition: background .15s, border-color .15s; }
+.tab:hover { background: var(--surface); }
+.tab[aria-selected="true"] { background: var(--surface); border-color: var(--ivory); }
+.tab .t-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.tab .t-name { font: 700 22px/1 var(--display); text-transform: uppercase; }
+.tab .t-when { font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.tab .t-desc { color: var(--muted); font-size: 15px; }
+.tab[aria-selected="true"] .t-desc { color: var(--ivory); }
+.phone-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; justify-items: center; gap: 8px; }
+.phone { width: min(340px, 100%); border: 10px solid var(--bezel); border-radius: 40px; box-shadow: 0 0 0 1px var(--line); overflow: hidden; position: relative; }
+.phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 72px; height: 19px; margin-left: -36px; border-radius: 10px; background: var(--bezel); z-index: 5; }
+.screen { height: 660px; position: relative; background: var(--night); overflow: hidden; }
+.view { position: absolute; inset: 0; padding: 38px 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.phone-cap { font-size: 13px; color: var(--muted); text-align: center; max-width: 34ch; }
+.s-top { display: flex; justify-content: space-between; align-items: center; font: 600 12px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.s-top b { color: var(--ivory); }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.a { background: var(--side-a); } .dot.b { background: var(--side-b); }
+
+/* Vidéo factice : le cadre d'une vraie vidéo, sans prétendre en être une */
+.clip { position: relative; border-radius: 12px; overflow: hidden; background: var(--surface); display: grid; place-items: center; min-height: 0; }
+.clip::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 10%, transparent 40%, var(--night) 100%); pointer-events: none; }
+.clip .rec { position: absolute; top: 8px; left: 8px; font: 500 10px var(--mono); background: var(--night); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; z-index: 2; }
+.clip .label { position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 2; font-size: 12px; line-height: 1.3; }
+.clip .label b { font: 700 16px/1 var(--display); text-transform: uppercase; display: block; }
+.clip.a { box-shadow: inset 0 0 0 2px var(--side-a); }
+.clip.b { box-shadow: inset 0 0 0 2px var(--side-b); }
+.clip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Duels */
+.duel-q { font: 700 24px/1.05 var(--display); text-transform: uppercase; }
+.duel-by { font-size: 12px; color: var(--muted); }
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; min-height: 0; }
+.duel .clip { cursor: pointer; border: 0; padding: 0; color: inherit; text-align: left; }
+.duel .clip:disabled { cursor: default; }
+.result { display: grid; gap: 6px; }
+.bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); }
+.bar i { display: block; height: 100%; transition: width .9s cubic-bezier(.2,.8,.2,1); width: 0; }
+.bar .ia { background: var(--side-a); } .bar .ib { background: var(--side-b); }
+.legend { display: flex; justify-content: space-between; font: 500 13px var(--mono); }
+.feedback { font-size: 13px; min-height: 38px; }
+.feedback .ok { color: var(--ok); } .feedback .gold { color: var(--gold); }
+.cta { background: var(--ivory); color: var(--night); border: 0; border-radius: 10px; padding: 11px; font: 700 15px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.cta.ghost { background: transparent; color: var(--ivory); border: 1px solid var(--line); }
+.hint { font-size: 12px; color: var(--muted); text-align: center; }
+
+/* Grand direct */
+.live .clip { flex: 1; }
+.live-over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 38px 12px 14px; z-index: 3; pointer-events: none; }
+.live-over > * { pointer-events: auto; }
+.scoreline { display: flex; justify-content: space-between; align-items: center; background: color-mix(in srgb, var(--night) 80%, transparent); border-radius: 10px; padding: 8px 10px; font: 700 18px/1 var(--display); text-transform: uppercase; }
+.scoreline .n { font-size: 24px; }
+.stands { height: 54px; border-radius: 10px; position: relative; overflow: hidden; background: color-mix(in srgb, var(--night) 75%, transparent); }
+.energy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.energy-row .bar { height: 7px; }
+.live-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.truth { position: absolute; inset: 0; z-index: 6; background: color-mix(in srgb, var(--night) 92%, transparent); display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 20px; }
+.truth .g { font: 700 14px/1 var(--display); letter-spacing: .24em; color: var(--gold); text-transform: uppercase; }
+.truth .w { font: 800 34px/1 var(--display); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.truth small { color: var(--muted); }
+
+/* Flair */
+.profile { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--ivory); display: grid; place-items: center; font: 800 26px/1 var(--display); background: var(--surface); }
+.flair-num { font: 800 64px/.85 var(--display); }
+.flair-sub { color: var(--muted); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 12px; }
+.badge.gold { border-color: var(--gold); }
+.list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.list li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.list { margin: 0; padding: 0; }
+.list .y { color: var(--ok); font-family: var(--mono); }
+.list .nn { color: var(--err); font-family: var(--mono); }
+
+/* Concours */
+.contest-title { font: 800 26px/1 var(--display); text-transform: uppercase; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.cand { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cand .rk { font: 700 18px var(--display); color: var(--muted); }
+.cand .nm { font-weight: 700; font-size: 14px; }
+.cand .sub { font-size: 12px; color: var(--muted); }
+.cand .mini { height: 5px; border-radius: 3px; background: var(--line); margin-top: 4px; overflow: hidden; }
+.cand .mini i { display: block; height: 100%; background: var(--ivory); }
+.vote-s { background: var(--ivory); color: var(--night); border: 0; border-radius: 8px; padding: 7px 10px; font: 700 13px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.vote-s:disabled { background: transparent; color: var(--ok); border: 1px solid var(--ok); cursor: default; }
+.masked { border: 1px dashed var(--gold); border-radius: 10px; padding: 10px; font-size: 12px; }
+
+/* Vote officiel */
+.ballot { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: transparent; text-align: left; }
+.opt[aria-pressed="true"] { border-color: var(--ivory); background: var(--surface); }
+.opt .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); }
+.opt[aria-pressed="true"] .radio { border-color: var(--ivory); background: radial-gradient(var(--ivory) 45%, transparent 50%); }
+.receipt { border: 1px solid var(--ok); border-radius: 10px; padding: 12px; display: grid; gap: 4px; font-size: 13px; }
+.receipt code { font: 500 18px var(--mono); letter-spacing: .06em; }
+
+/* Règles d'or */
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.rule { border-top: 2px solid var(--ivory); padding-top: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rule p { color: var(--muted); font-size: 15px; }
+
+/* Argent */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+th { font: 600 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+tr:last-child td { border-bottom: 0; }
+td .when { font: 500 12px var(--mono); white-space: nowrap; }
+.never { color: var(--muted); font-size: 14px; }
+
+/* Étapes */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.step { padding: 20px; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--line); min-width: 0; }
+.step:last-child { border-right: 0; }
+.step .date { font: 500 13px var(--mono); color: var(--muted); }
+.step ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+.step.now { background: var(--surface); }
+
+/* Décisions */
+.changes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.changes ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.decisions { display: grid; gap: 10px; counter-reset: d; }
+.decision { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
+.decision h3 { font-size: 20px; }
+.decision p { color: var(--muted); font-size: 15px; }
+.decision .rec { color: var(--ivory); }
+.sources { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+.sources ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.sources a { color: var(--muted); overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .formats { grid-template-columns: minmax(0, 1fr); }
+  .phone-col { position: static; order: -1; }
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step { border-right: 0; border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: 0; }
+  .changes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .facts, .rules { grid-template-columns: minmax(0, 1fr); }
+  .tabs { grid-auto-flow: column; grid-auto-columns: minmax(180px, 70%); overflow-x: auto; padding-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Proposition pour le fondateur d'Arène · 29 octobre 2026</p>
+    <h1><span class="split">Le réseau social</span> <span class="split">où le public <span class="a">dé</span><span class="b">cide</span>.</span></h1>
+    <p class="lede">TikTok te fait regarder. Ici, chaque vidéo pose une question et ta réponse compte : une voix par personne, un reçu pour chaque voix, un verdict révélé en direct. La personne qui danse prend tout l'écran ; l'arène 3D n'est pas le contenu, c'est la foule rendue visible.</p>
+    <div class="verdict-line"><span>Duels au quotidien</span><span>Grands directs chaque semaine</span><span>Flair : ta réputation</span><span>Concours</span><span>Votes officiels</span></div>
+  </header>
+
+  <section aria-labelledby="t-constat">
+    <div class="head">
+      <p class="eyebrow">Ce que le marché nous dit</p>
+      <h2 id="t-constat">Quatre faits, quatre manques</h2>
+    </div>
+    <div class="facts">
+      <article class="fact">
+        <div class="num">58 %</div>
+        <p class="what">des cadeaux TikTok LIVE sont offerts pendant les batailles en tête-à-tête.</p>
+        <p class="so">La rivalité fait payer : c'est le moteur économique du direct.</p>
+        <p class="but"><b>Le manque :</b> chez TikTok, l'argent décide du vainqueur. Le public ne choisit rien.</p>
+        <cite>Sensor Tower, cité par Voxbooster [1]</cite>
+      </article>
+      <article class="fact">
+        <div class="num">1,53 Md</div>
+        <p class="what">de votes en une seule saison de Big Brother Naija.</p>
+        <p class="so">L'Afrique de l'Ouest adore voter pour ses favoris, en masse.</p>
+        <p class="but"><b>Le manque :</b> les totaux ne sont ni publiés à chaque saison, ni vérifiés de façon indépendante. La confiance est un problème.</p>
+        <cite>MarketingEdge, Techeconomy [2] [3]</cite>
+      </article>
+      <article class="fact">
+        <div class="num">32 %</div>
+        <p class="what">des comptes de Kalshi, le géant des pronostics, appartiennent à la génération Z.</p>
+        <p class="so">Les jeunes veulent un avis qui compte, et avoir raison avant tout le monde.</p>
+        <p class="but"><b>Le manque :</b> au Bénin, parier de l'argent est interdit hors Loterie nationale. Il faut le frisson sans la mise.</p>
+        <cite>Sigma, The Block, loi béninoise sur les jeux [4] [5] [6]</cite>
+      </article>
+      <article class="fact">
+        <div class="num">Aucune</div>
+        <p class="what">application de sondage « à la TikTok » n'a encore percé à grande échelle (Zoplo, Polly, Loop…).</p>
+        <p class="so">Un vote sans spectacle ni enjeu ne retient personne.</p>
+        <p class="but"><b>Le manque :</b> personne n'a mis le vote au centre d'un vrai divertissement.</p>
+        <cite>Welcome to the Jungle, Y Combinator, TechCrunch [7] [8] [9]</cite>
+      </article>
+    </div>
+    <div class="gap-box">
+      <p class="eyebrow">Ce qui n'existe nulle part</p>
+      <p>La vidéo courte, les grands directs, le vote infalsifiable et le Mobile Money, dans une seule application.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-formats">
+    <div class="head">
+      <p class="eyebrow">L'application, format par format</p>
+      <h2 id="t-formats">Touche, vote, regarde le verdict</h2>
+      <p class="lede">Choisis un format à gauche ; le téléphone montre l'écran correspondant. Les noms, titres et chiffres sont des exemples.</p>
+    </div>
+    <div class="formats">
+      <div class="tabs" role="tablist" aria-label="Formats">
+        <button class="tab" role="tab" id="tab-duels" aria-selected="true" aria-controls="v-duels"><span class="t-top"><span class="t-name">Duels</span><span class="t-when">tous les jours</span></span><span class="t-desc">Le fil, comme TikTok, mais chaque publication est un duel : deux vidéos, une question. Tu touches ton choix et tu vois aussitôt ce que pense le public. Les créateurs se défient entre eux.</span></button>
+        <button class="tab" role="tab" id="tab-live" aria-selected="false" aria-controls="v-live"><span class="t-top"><span class="t-name">Grands directs</span><span class="t-when">chaque semaine</span></span><span class="t-desc">La bataille en direct, déjà en construction : le créateur en plein écran, l'arène autour. Vote caché, jury, moment de vérité. Les cadeaux font vibrer les tribunes, jamais le score.</span></button>
+        <button class="tab" role="tab" id="tab-flair" aria-selected="false" aria-controls="v-flair"><span class="t-top"><span class="t-name">Flair</span><span class="t-when">ta réputation</span></span><span class="t-desc">Avant chaque verdict, tu donnes ton pronostic. Quand tu vois juste, ton flair monte : badges, classement entre amis, invitations à être juré. Le frisson du pari, sans argent en jeu.</span></button>
+        <button class="tab" role="tab" id="tab-contest" aria-selected="false" aria-controls="v-contest"><span class="t-top"><span class="t-name">Concours</span><span class="t-when">sur plusieurs jours</span></span><span class="t-desc">Miss, meilleur artiste, meilleur maquis, meilleure école : les organisateurs créent leur concours dans l'application. Vote gratuit chaque jour, classement masqué à la fin, finale en direct dans l'arène.</span></button>
+        <button class="tab" role="tab" id="tab-org" aria-selected="false" aria-controls="v-org"><span class="t-top"><span class="t-name">Votes officiels</span><span class="t-when">pour les organisations</span></span><span class="t-desc">Associations, écoles, entreprises : vote secret, liste de votants vérifiée, un reçu pour chaque voix, un résultat que chacun peut vérifier.</span></button>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+
+            <div class="view" id="v-duels" role="tabpanel" aria-labelledby="tab-duels">
+              <div class="s-top"><b>Duels</b><span class="pill" id="duel-count">Duel 1 / 4</span></div>
+              <div>
+                <p class="duel-q" id="duel-q"></p>
+                <p class="duel-by" id="duel-by"></p>
+              </div>
+              <div class="duel">
+                <button class="clip a" id="duel-a" type="button"><span class="rec">▶ 0:15</span><canvas data-side="a"></canvas><span class="label" id="duel-a-label"></span></button>
+                <button class="clip b" id="duel-b" type="button"><span class="rec">▶ 0:15</span><canvas data-side="b"></canvas><span class="label" id="duel-b-label"></span></button>
+              </div>
+              <div class="result">
+                <div class="bar"><i class="ia" id="duel-ba"></i><i class="ib" id="duel-bb"></i></div>
+                <div class="legend"><span id="duel-pa">?</span><span id="duel-pb">?</span></div>
+              </div>
+              <p class="feedback" id="duel-fb">Touche la vidéo que tu préfères. Le résultat s'affiche après ton vote.</p>
+              <button class="cta ghost" id="duel-next" type="button">Duel suivant</button>
+            </div>
+
+            <div class="view live" id="v-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+              <div class="clip a" style="position:absolute;inset:0;border-radius:0"><canvas data-side="a" data-big="1"></canvas><span class="label" style="bottom:auto;top:110px;text-align:center"><b>Vidéo réelle de Sèna</b>en direct, plein écran</span></div>
+              <div class="live-over">
+                <div style="display:grid;gap:8px">
+                  <div class="s-top"><b>● En direct · Manche 2</b><span class="pill">Passage · 1:12</span></div>
+                  <div class="scoreline"><span style="display:flex;gap:8px;align-items:center"><span class="dot a"></span>Sèna <span class="n">1</span></span><span style="color:var(--muted);font-size:14px">vote caché</span><span style="display:flex;gap:8px;align-items:center"><span class="n">0</span> Bio <span class="dot b"></span></span></div>
+                </div>
+                <div style="display:grid;gap:8px">
+                  <div class="stands"><canvas id="stands"></canvas></div>
+                  <div class="energy-row"><div class="bar"><i class="ia" style="width:64%"></i></div><div class="bar"><i class="ib" style="width:47%"></i></div></div>
+                  <div class="live-btns"><button class="cta ghost" type="button" id="live-drum">Tambour</button><button class="cta ghost" type="button" style="border-color:var(--gold)">Lion royal</button></div>
+                  <button class="cta" type="button" id="live-truth">Voir le moment de vérité</button>
+                </div>
+              </div>
+              <div class="truth" id="truth" hidden>
+                <span class="g">Moment de vérité</span>
+                <span class="w"><span class="dot a"></span>Sèna gagne</span>
+                <small>Public 56 % · Jury 61 % · la manche 2 vaut 1 point</small>
+                <small>Les tribunes de Sèna s'embrasent dans l'arène 3D.</small>
+              </div>
+            </div>
+
+            <div class="view" id="v-flair" role="tabpanel" aria-labelledby="tab-flair" hidden>
+              <div class="s-top"><b>Mon flair</b><span class="pill">Cotonou</span></div>
+              <div class="profile"><div class="avatar">A</div><div><b>Afiavi</b><p class="flair-sub">Membre depuis mars 2027 · tribune de Sèna</p></div></div>
+              <div><div class="flair-num">1 240</div><p class="flair-sub">points de flair · top 3 % de Cotonou · 9 bons pronostics de suite</p></div>
+              <div class="badges"><span class="badge gold">Oracle des batailles</span><span class="badge">Oreille d'or</span><span class="badge">Juré invité</span><span class="badge">Supporter fidèle</span></div>
+              <p class="eyebrow">Mes derniers pronostics</p>
+              <ul class="list">
+                <li><span>Sèna gagne la manche 2</span><span class="y">✓ +40</span></li>
+                <li><span>Le refrain acoustique gagne le duel</span><span class="y">✓ +12</span></li>
+                <li><span>Miss Campus : Nadia dans le top 3</span><span class="y">✓ +25</span></li>
+                <li><span>Bio gagne la manche 1</span><span class="nn">✗ 0</span></li>
+              </ul>
+              <p class="hint">Aucun argent en jeu : le flair se gagne en voyant juste.</p>
+            </div>
+
+            <div class="view" id="v-contest" role="tabpanel" aria-labelledby="tab-contest" hidden>
+              <div class="s-top"><b>Concours</b><span class="pill">organisé par un partenaire</span></div>
+              <p class="contest-title">Miss Campus Cotonou 2027</p>
+              <div class="meta"><span class="pill" style="font-size:12px">Vote gratuit : 1 par jour</span><span class="pill" style="font-size:12px" id="contest-left">Fin dans 4 j 06 h</span></div>
+              <div id="cands"></div>
+              <div class="masked">Les 48 dernières heures, le classement est masqué. Il est révélé à la finale, en direct dans l'arène, samedi 12 juin.</div>
+              <p class="feedback" id="contest-fb"></p>
+            </div>
+
+            <div class="view" id="v-org" role="tabpanel" aria-labelledby="tab-org" hidden>
+              <div class="s-top"><b>Vote officiel</b><span class="pill">secret</span></div>
+              <p class="contest-title" style="font-size:22px">Élection du bureau 2027 · Club des étudiants en informatique</p>
+              <p class="flair-sub">Liste vérifiée : 412 membres · participation 61 % · clôture vendredi 18 h</p>
+              <p class="eyebrow">Président ou présidente</p>
+              <div class="ballot" id="ballot">
+                <button class="opt" type="button" aria-pressed="false" data-name="Mariam K."><span class="radio"></span><span><b>Mariam K.</b><br><span class="flair-sub">Programme : un hackathon par trimestre</span></span></button>
+                <button class="opt" type="button" aria-pressed="false" data-name="Jules A."><span class="radio"></span><span><b>Jules A.</b><br><span class="flair-sub">Programme : stages dans les entreprises locales</span></span></button>
+              </div>
+              <button class="cta" type="button" id="ballot-send">Voter</button>
+              <div class="receipt" id="receipt" hidden><span style="color:var(--ok)">✓ Ta voix est enregistrée.</span><span>Ton reçu :</span><code id="receipt-code"></code><span class="flair-sub">Après la clôture, entre ce code pour vérifier que ta voix a été comptée, sans que personne ne sache pour qui tu as voté.</span></div>
+            </div>
+
+          </div>
+        </div>
+        <p class="phone-cap" id="phone-cap">Le fil des duels, au quotidien.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-regles">
+    <div class="head">
+      <p class="eyebrow">L'ADN</p>
+      <h2 id="t-regles">Quatre règles d'or</h2>
+      <p class="lede">Ce sont elles qui rendent la plateforme digne de confiance, donc différente de tout ce qui existe.</p>
+    </div>
+    <div class="rules">
+      <div class="rule"><h3>Une personne, une voix</h3><p>Compte vérifié par SMS, un vote par téléphone, présence pendant le passage. Ni robots, ni achats de voix.</p></div>
+      <div class="rule"><h3>L'argent fait vibrer, jamais gagner</h3><p>Cadeaux et soutiens allument les tribunes et remportent la Coupe des supporters. Le résultat, lui, reste au vote et au jury.</p></div>
+      <div class="rule"><h3>Chaque voix a son reçu</h3><p>Un journal qu'on ne peut pas modifier, et un reçu pour vérifier que sa voix a compté. Le serveur d'Arène le fait déjà pour les batailles.</p></div>
+      <div class="rule"><h3>L'humain d'abord</h3><p>Le créateur en plein écran. La 3D n'arrive que pour les grands moments : entrée, moment de vérité, cadeau légendaire.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-argent">
+    <div class="head">
+      <p class="eyebrow">Le modèle économique</p>
+      <h2 id="t-argent">Six façons de gagner de l'argent</h2>
+      <p class="lede">Aucune ne permet d'acheter un résultat. C'est ce qui protège la confiance, et donc la valeur de la plateforme.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>Qui paie</th><th>À partir de</th></tr></thead>
+        <tbody>
+          <tr><td>Cadeaux et soutiens pendant les grands directs</td><td>Le public</td><td><span class="when">Saison 1</span></td></tr>
+          <tr><td>Sponsor des grands directs, cadeau gratuit aux couleurs de la marque</td><td>Les marques</td><td><span class="when">Saison 1</span></td></tr>
+          <tr><td>Concours clés en main : page, vote, finale en direct</td><td>Organisateurs (Miss, festivals, médias)</td><td><span class="when">Phase 2</span></td></tr>
+          <tr><td>Duels et sondages de marque, avec le tableau des résultats (« Quel nouveau goût ? »)</td><td>Les marques, pour comprendre les jeunes</td><td><span class="when">Phase 2</span></td></tr>
+          <tr><td>Votes officiels sécurisés</td><td>Associations, écoles, entreprises</td><td><span class="when">Phase 3</span></td></tr>
+          <tr><td>Abonnement super-fan : badges, coulisses, accès anticipé</td><td>Le public</td><td><span class="when">Phase 3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="never">Jamais : voix supplémentaires à acheter, paris d'argent sur les pronostics, publicité qui coupe un moment décisif.</p>
+  </section>
+
+  <section aria-labelledby="t-etapes">
+    <div class="head">
+      <p class="eyebrow">Par étapes</p>
+      <h2 id="t-etapes">Commencer petit, devenir géant</h2>
+    </div>
+    <div class="steps">
+      <div class="step now"><span class="date">Saison 1 · printemps 2027 · Bénin</span><h3>Le noyau</h3><ul><li>Grands directs (déjà en construction)</li><li>Duels lancés par les créateurs invités</li><li>Flair et pronostics</li><li>Sondages pendant les directs</li></ul></div>
+      <div class="step"><span class="date">Phase 2 · été 2027</span><h3>On ouvre</h3><ul><li>Duels ouverts à tous, avec modération</li><li>Concours pour les premiers organisateurs</li><li>Duels et sondages de marque</li></ul></div>
+      <div class="step"><span class="date">Phase 3 · fin 2027</span><h3>On s'étend</h3><ul><li>Votes officiels pour les organisations</li><li>Togo, Côte d'Ivoire, Nigeria</li><li>Abonnement super-fan</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-plan">
+    <div class="head">
+      <p class="eyebrow">Ce que ça change pour nous</p>
+      <h2 id="t-plan">Rien n'est perdu, tout s'agrandit</h2>
+    </div>
+    <div class="changes">
+      <div class="note"><h3 style="margin-bottom:10px">Ce qu'on garde</h3><ul>
+        <li><b>Le moteur de vote</b> (horloge du serveur, une voix par compte et par téléphone, journal infalsifiable) sert à tous les formats.</li>
+        <li><b>Le serveur temps réel, la régie et l'arène Unity</b> deviennent le format Grands directs.</li>
+        <li><b>Déjà décidé aujourd'hui :</b> le créateur en plein écran, l'arène en cadre.</li>
+      </ul></div>
+      <div class="note"><h3 style="margin-bottom:10px">Ce qu'on ajoute</h3><ul>
+        <li><b>Le fil des Duels</b> (vidéos courtes, réservé aux créateurs invités au début) et le <b>Flair</b> : environ deux sprints de plus.</li>
+        <li><b>Des garde-fous</b> : jamais de duel sur le physique d'une personne, jamais d'argent dans les pronostics, jamais de politique (D-013). Les votes officiels sont réservés aux organisations, pas aux élections publiques.</li>
+        <li><b>Un avis juridique</b> sur les concours avec prix et sur les données d'opinion (APDP).</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-decisions">
+    <div class="head">
+      <p class="eyebrow">À toi de décider</p>
+      <h2 id="t-decisions">Trois décisions</h2>
+    </div>
+    <div class="decisions">
+      <div class="decision"><h3>1. On part sur « le réseau social où le public décide » ?</h3><p>Arène devient l'application des votes qui comptent, et les batailles en direct en sont le spectacle phare.</p></div>
+      <div class="decision"><h3>2. Les Duels dès la Saison 1, ou à l'été ?</h3><p class="rec">Ma recommandation : dès la Saison 1, réservés aux créateurs invités. Le public a un rendez-vous chaque jour, pas seulement le samedi. Prix : la Saison 1 commence début avril 2027 au lieu du 6 mars.</p></div>
+      <div class="decision"><h3>3. Les votes payants ?</h3><p class="rec">Ma recommandation : jamais pour décider d'un résultat. On paie pour soutenir, vibrer et organiser, pas pour gagner. C'est notre différence avec les concours où le plus riche l'emporte. Les organisateurs pourront demander une exception, après avis juridique.</p></div>
+    </div>
+  </section>
+
+  <footer class="sources" aria-label="Sources">
+    <p class="eyebrow">Sources</p>
+    <ol>
+      <li><a href="https://voxbooster.com/de/blog/virtual-gifting-statistics-2026/">Voxbooster, statistiques des cadeaux virtuels 2026 (données Sensor Tower)</a></li>
+      <li><a href="https://marketingedge.com.ng/multichoice-invests-n5-5bn-gets-1-53bn-votes-in-bbn-allstars-season-8/">MarketingEdge, 1,53 milliard de votes pour BBNaija All-Stars</a></li>
+      <li><a href="https://techeconomy.ng/bbnaija-153-billion-votes-160m-prize-and-a-reputation-question-that-remains-unanswered">Techeconomy, BBNaija : 1,53 milliard de votes et une question de réputation</a></li>
+      <li><a href="https://sigma.world/news/young-adults-trade-5b-kalshi/">Sigma, les jeunes adultes et Kalshi</a></li>
+      <li><a href="https://www.theblock.co/post/383733/prediction-markets-kalshi-polymarket-duopoly-2025">The Block, l'essor des marchés de pronostics</a></li>
+      <li><a href="https://sgg.gouv.bj/doc/loi-2002-28/download">Secrétariat général du gouvernement du Bénin, loi sur les jeux de hasard</a></li>
+      <li><a href="https://app.welcometothejungle.com/companies/Zoplo">Welcome to the Jungle, Zoplo</a></li>
+      <li><a href="https://www.ycombinator.com/companies/polly">Y Combinator, Polly (inactive)</a></li>
+      <li><a href="https://techcrunch.com/?p=854469">TechCrunch, Loop</a></li>
+    </ol>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// ---------------------------------------------------------------- onglets
+const captions = {
+  duels: "Le fil des duels, au quotidien.",
+  live: "Le grand direct : la personne en plein écran, l'arène en cadre.",
+  flair: "Le profil : ta réputation se gagne en voyant juste.",
+  contest: "Un concours sur plusieurs jours, organisé par un partenaire.",
+  org: "Un vote officiel, secret et vérifiable.",
+};
+const tabs = [...document.querySelectorAll(".tab")];
+function select(tab) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  }
+  $("phone-cap").textContent = captions[tab.id.slice(4)];
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => select(t));
+  t.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = tabs[(i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); select(next);
+  });
+});
+
+// ---------------------------------------------------------------- vidéos factices : un grain de caméra qui bouge, pas un dessin
+function film(canvas) {
+  const big = canvas.dataset.big === "1";
+  const color = css(canvas.dataset.side === "a" ? "--side-a" : "--side-b");
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0;
+  function size() { const r = canvas.getBoundingClientRect(); w = canvas.width = Math.max(1, Math.round(r.width / 2)); h = canvas.height = Math.max(1, Math.round(r.height / 2)); }
+  size(); new ResizeObserver(size).observe(canvas);
+  function frame(t) {
+    if (!canvas.offsetParent) { requestAnimationFrame(frame); return; }
+    const s = t / 1000;
+    ctx.fillStyle = css("--surface"); ctx.fillRect(0, 0, w, h);
+    const g = ctx.createRadialGradient(w * (0.5 + 0.15 * Math.sin(s * 0.7)), h * 0.35, 4, w / 2, h * 0.45, Math.max(w, h) * 0.8);
+    g.addColorStop(0, color + "66"); g.addColorStop(1, "transparent");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    // silhouette qui bouge en rythme : la personne filmée
+    const sway = reduce ? 0 : Math.sin(s * 3.2) * w * 0.04, bob = reduce ? 0 : Math.abs(Math.sin(s * 3.2)) * h * 0.02;
+    ctx.fillStyle = css("--night");
+    ctx.beginPath(); ctx.arc(w / 2 + sway, h * (big ? 0.42 : 0.4) - bob, Math.min(w, h) * (big ? 0.09 : 0.13), 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(w / 2 + sway * 0.6, h * (big ? 0.72 : 0.78) - bob, Math.min(w, h) * (big ? 0.22 : 0.28), h * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+    // grain
+    for (let i = 0; i < 60; i++) { ctx.fillStyle = `rgba(245,240,230,${Math.random() * 0.05})`; ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+document.querySelectorAll("canvas[data-side]").forEach(film);
+
+// ---------------------------------------------------------------- duels
+const duels = [
+  { q: "Quel refrain va tourner tout l'été ?", by: "Défi lancé par Sèna à Bio · se termine dans 18 h", a: ["Sèna", "Refrain acoustique"], b: ["Bio", "Version afrobeats"], pa: 58 },
+  { q: "Meilleur pas sur le défi #Zinli ?", by: "Défi ouvert · 2 412 votes", a: ["Afi", "Pas de danse traditionnel"], b: ["Koffi", "Pas de danse urbain"], pa: 41 },
+  { q: "Quelle chanson pour le grand direct de samedi ?", by: "Sondage de la régie · le résultat décide du programme", a: ["Choix A", "Ballade en fon"], b: ["Choix B", "Afrobeats en français"], pa: 47 },
+  { q: "Le meilleur plat de maquis de la semaine ?", by: "Duel de marque · exemple de sponsor", a: ["Maquis A", "Riz au gras"], b: ["Maquis B", "Pâte rouge et poisson"], pa: 66 },
+];
+let di = 0, flair = 0;
+function showDuel() {
+  const d = duels[di];
+  $("duel-count").textContent = `Duel ${di + 1} / ${duels.length}`;
+  $("duel-q").textContent = d.q; $("duel-by").textContent = d.by;
+  $("duel-a-label").innerHTML = `<b>${d.a[0]}</b>${d.a[1]}`;
+  $("duel-b-label").innerHTML = `<b>${d.b[0]}</b>${d.b[1]}`;
+  $("duel-ba").style.width = "0"; $("duel-bb").style.width = "0";
+  $("duel-pa").textContent = "?"; $("duel-pb").textContent = "?";
+  $("duel-a").disabled = $("duel-b").disabled = false;
+  $("duel-fb").textContent = "Touche la vidéo que tu préfères. Le résultat s'affiche après ton vote.";
+}
+function vote(side) {
+  const d = duels[di];
+  $("duel-a").disabled = $("duel-b").disabled = true;
+  $("duel-ba").style.width = d.pa + "%"; $("duel-bb").style.width = (100 - d.pa) + "%";
+  $("duel-pa").textContent = `${d.a[0]} ${d.pa} %`; $("duel-pb").textContent = `${100 - d.pa} % ${d.b[0]}`;
+  const mine = side === "a" ? d.pa : 100 - d.pa;
+  const gain = mine >= 50 ? 12 : 5;
+  flair += gain;
+  $("duel-fb").innerHTML = mine >= 50
+    ? `<span class="ok">✓ Voix enregistrée.</span> Tu es avec ${mine} % du public. <span class="gold">Flair +${gain}</span>`
+    : `<span class="ok">✓ Voix enregistrée.</span> Tu fais partie des ${mine} % : goût rare. <span class="gold">Flair +${gain}</span>`;
+}
+$("duel-a").addEventListener("click", () => vote("a"));
+$("duel-b").addEventListener("click", () => vote("b"));
+$("duel-next").addEventListener("click", () => { di = (di + 1) % duels.length; showDuel(); });
+showDuel();
+
+// ---------------------------------------------------------------- grand direct : tribunes lumineuses et moment de vérité
+(() => {
+  const c = $("stands"), ctx = c.getContext("2d");
+  let w = 0, h = 0, pulse = 0;
+  const dots = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random(), f: 1 + Math.random() * 3 }));
+  function size() { const r = c.getBoundingClientRect(); w = c.width = Math.max(1, Math.round(r.width)); h = c.height = Math.max(1, Math.round(r.height)); }
+  size(); new ResizeObserver(size).observe(c);
+  $("live-drum").addEventListener("click", () => { pulse = 1; });
+  const ca = css("--side-a"), cb = css("--side-b");
+  function frame(t) {
+    if (c.offsetParent) {
+      ctx.clearRect(0, 0, w, h);
+      const s = t / 1000, wave = (s * 0.35) % 1.4 - 0.2;
+      for (const d of dots) {
+        const tw = 0.5 + 0.5 * Math.sin(s * d.f + d.s * 40);
+        const near = Math.exp(-Math.pow((d.x - wave) * 7, 2));
+        const a = Math.min(1, 0.25 + 0.4 * tw + near * 0.8 + pulse * 0.6);
+        ctx.globalAlpha = a; ctx.fillStyle = d.x < 0.5 ? ca : cb;
+        ctx.beginPath(); ctx.arc(d.x * w, 6 + d.y * (h - 12) - near * 4, 1.6 + near * 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1; pulse *= 0.92;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+let truthTimer = 0;
+$("live-truth").addEventListener("click", () => {
+  $("truth").hidden = false; clearTimeout(truthTimer);
+  truthTimer = setTimeout(() => { $("truth").hidden = true; }, 3200);
+});
+$("truth").addEventListener("click", () => { $("truth").hidden = true; });
+
+// ---------------------------------------------------------------- concours
+const cands = [
+  { n: "Nadia H.", s: "Faculté de droit", v: 38 },
+  { n: "Grâce A.", s: "École de commerce", v: 31 },
+  { n: "Ines D.", s: "Faculté des sciences", v: 19 },
+  { n: "Ruth Z.", s: "Lettres et langues", v: 12 },
+];
+let votedToday = false;
+function renderCands() {
+  $("cands").innerHTML = cands.map((c, i) => `<div class="cand"><span class="rk">${i + 1}</span><span><span class="nm">${c.n}</span><br><span class="sub">${c.s}</span><div class="mini"><i style="width:${c.v * 2.4}%"></i></div></span><button class="vote-s" type="button" data-i="${i}" ${votedToday ? "disabled" : ""}>${votedToday ? (c.mine ? "✓ Votée" : "Demain") : "Voter"}</button></div>`).join("");
+}
+$("cands").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b || votedToday) return;
+  const c = cands[+b.dataset.i]; c.mine = true; votedToday = true;
+  $("contest-fb").innerHTML = `<span class="ok">✓ Ta voix du jour pour ${c.n} est enregistrée.</span> Reviens demain pour voter encore.`;
+  renderCands();
+});
+renderCands();
+(() => {
+  let left = (4 * 24 + 6) * 3600 - 1;
+  setInterval(() => {
+    left = Math.max(0, left - 1);
+    const d = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
+    $("contest-left").textContent = `Fin dans ${d} j ${String(hh).padStart(2, "0")} h ${String(mm).padStart(2, "0")} min ${String(ss).padStart(2, "0")} s`;
+  }, 1000);
+})();
+
+// ---------------------------------------------------------------- vote officiel
+let choice = null;
+$("ballot").addEventListener("click", (e) => {
+  const b = e.target.closest(".opt"); if (!b || !$("receipt").hidden) return;
+  document.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  choice = b.dataset.name;
+});
+$("ballot-send").addEventListener("click", () => {
+  if (!choice) { $("ballot-send").textContent = "Choisis d'abord une personne"; return; }
+  const alpha = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const code = Array.from({ length: 8 }, () => alpha[Math.floor(Math.random() * alpha.length)]).join("");
+  $("receipt-code").textContent = code.slice(0, 4) + "-" + code.slice(4);
+  $("receipt").hidden = false; $("ballot-send").hidden = true;
+  document.querySelectorAll(".opt").forEach((o) => { o.disabled = true; });
+});
+</script>

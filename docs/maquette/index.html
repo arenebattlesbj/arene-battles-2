@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Page d'accueil de la maquette : la liste de tous les écrans. Tenue par Claude. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette Arène</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="socle/config.js"></script>
+<link rel="stylesheet" href="socle/socle.css">
+</head>
+<body class="!block bg-nuit">
+<main class="mx-auto max-w-3xl px-4 py-10">
+  <p class="font-titre text-sm font-semibold uppercase tracking-[.2em] text-gris">Le réseau social où le public décide</p>
+  <h1 class="mt-2 font-titre text-5xl font-extrabold uppercase">Maquette Arène</h1>
+  <p class="mt-3 max-w-xl text-gris">Toute l'application, écran par écran, avant d'écrire le code. Touche un écran pour l'ouvrir ; sur un ordinateur, il s'affiche dans un cadre de téléphone.</p>
+
+  <ul id="ecrans" class="mt-8 grid gap-3 sm:grid-cols-2"></ul>
+</main>
+
+<script>
+  // Un écran par fiche de taches/INDEX.md.
+  const ECRANS = [
+    ["fil-des-duels", "Fil des duels", "T-001", "L'accueil : chaque carte finit en vote"],
+    ["defis", "Défis", "T-002", "Défi flash, quêtes, série, choisis ton camp"],
+    ["grand-direct", "Grand direct", "T-003", "Le créateur en plein écran, l'arène en cadre"],
+    ["profil", "Profil", "T-004", "Emblème, vitrine des coupes, badges"],
+    ["saisons", "Saisons", "T-005", "Le tableau et le classement des tribus"],
+    ["publier", "Publier", "T-006", "Lancer un duel en moins d'une minute"],
+    ["connexion", "Connexion", "T-007", "Premier lancement et code SMS"],
+    ["notifications", "Notifications", "T-008", "Utiles, jamais envahissantes"],
+    ["boutique", "Boutique", "T-009", "Cadeaux et portefeuille, en toute transparence"],
+    ["reglages", "Réglages", "T-010", "Compte, confidentialité, sécurité"],
+    ["regie", "Régie", "T-011", "Le pilotage d'un direct, sur ordinateur"],
+    ["ceremonie", "Cérémonie du verdict", "T-012", "Le moment où tout le monde crie"],
+  ];
+  document.getElementById("ecrans").innerHTML = ECRANS.map(([fichier, nom, fiche, resume]) => `
+    <li><a href="ecrans/${fichier}.html" class="block rounded-carte border border-ligne bg-surface p-4 transition hover:border-gris">
+      <span class="font-chiffre text-xs text-gris">${fiche}</span>
+      <span class="mt-1 block font-titre text-2xl font-bold uppercase tracking-wide">${nom}</span>
+      <span class="mt-1 block text-sm text-gris">${resume}</span>
+    </a></li>`).join("");
+</script>
+</body>
+</html>

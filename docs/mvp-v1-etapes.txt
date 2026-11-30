@@ -1,0 +1,241 @@
+ARÈNE — PREMIÈRE VERSION (MVP) : TOUTES LES ÉTAPES À COCHER
+État au 29 octobre 2026. Ce qui est décidé : docs/ce-qui-est-decide.md
+
+COMMENT COCHER
+  [ ] à faire     [~] en cours     [x] fait ET vérifié
+  - On ne coche [x] qu'après la vérification indiquée par « Vérif ».
+  - Un assistant de code ne coche jamais lui-même : il le propose dans le compte rendu de sa fiche.
+    Claude vérifie, le fondateur valide.
+  - Hypothèse de cette liste : les Duels sont lancés dès la Saison 1 (choix encore ouvert, voir 0.6).
+
+
+DÉJÀ FAIT
+[x] Moteur de bataille : manches, vote caché, moment de vérité, énergie, Coupe des supporters,
+    pause, manche rejouée, manche décisive (règlement v0.2, D-019)
+    Vérif : 29 tests du moteur réussis le 28 octobre
+[x] Votes uniques garantis par la base (un par compte et par téléphone et par manche),
+    journal officiel en ajout seul
+    Vérif : tests de bout en bout contre PostgreSQL
+[x] Serveur temps réel : régie en HTTP, spectateurs en Socket.IO, enregistrer puis diffuser (D-020)
+    Vérif : 4 tests de bout en bout réussis
+[x] Contrats d'événements générés en TypeScript, Dart et C#
+    Vérif : 12 tests et le vérificateur réussis
+[x] Squelette de la régie (Next.js 16) branché aux contrats
+    Vérif : construction réussie
+[~] Studio Arène : caméra, détourage, scène virtuelle, liseré du camp, coach
+    Fait sur l'émulateur (détourage environ 6 i/s, affichage 30 i/s).
+    Reste : mesure sur un vrai téléphone, fantômes lors des mouvements rapides.
+
+
+PHASE 0 — ORGANISATION ET SAUVEGARDE
+[~] 0.1 Règles communes des assistants : AGENTS.md, .github/copilot-instructions.md
+        Vérif : relues et acceptées par le fondateur
+[~] 0.2 Description de tout ce qui est décidé : docs/ce-qui-est-decide.md
+        Vérif : relue et acceptée par le fondateur
+[x] 0.3 Décisions D-025 (le public décide, jury pour les événements spéciaux)
+        et D-026 (emblème, badges, coupes) inscrites dans docs/decisions.md
+        Vérif : présentes dans decisions.md
+[ ] 0.4 Mettre tout le travail à l'abri sur GitHub (branches poussées)
+        Vérif : branches visibles sur GitHub, rien en attente sur le PC
+[ ] 0.5 Ramener le travail validé sur main, qui doit rester toujours fonctionnel
+        Vérif : main contient le serveur, les contrats et la régie ; tous les tests passent sur main
+[ ] 0.6 Choisir : Duels dès la Saison 1, ou à l'été 2027 (D-023)
+        Vérif : décision inscrite dans decisions.md
+[ ] 0.7 Refaire le calendrier du MVP (D-021) à partir de cette liste
+        Vérif : plan-mvp.md et roadmap.md à jour, validés par le fondateur
+
+
+PHASE 1 — MAQUETTES COMPLÈTES (FAITES PAR LE FONDATEUR AVEC GPT), AVANT TOUT CODE
+[x] 1.1  Palette « néon de Cotonou » choisie et appliquée (D-027) : socle de la maquette et thème Flutter
+         Vérif : thème Flutter analysé sans erreur ; captures de la maquette au nouveau thème
+[~] 1.2  Règles de correction des maquettes et du vote (docs/maquette/GUIDE.md) ; prompts GPT
+         (docs/maquette/prompt-gpt.md)
+         Vérif : relus par le fondateur
+[~] 1.3  Planche 1 : les écrans existants corrigés (connexion, accueil, duel, profil, portefeuille…)
+[~] 1.4  Planche 2 : le vote étape par étape (avant, choix, voix enregistrée, pronostic, direct,
+         Heure du Verdict, voix décisive, mes votes, concours)
+[~] 1.5  Planche 3 : défis, cérémonie du verdict, profil et vitrine des coupes, badges, saisons, boutique
+         Vérif de chaque planche : relue par Claude par rapport aux règles (aucun pourcentage avant le vote,
+         bouton de vote neutre, emblème d'Arène, cadeaux originaux, rien sur le physique), validée
+         par le fondateur
+[ ] 1.6  Emblèmes, badges et coupes dessinés pour l'application (SVG ; coupes rendues avec Blender)
+[ ] 1.7  Catalogue de cadeaux originaux validé (proposition : thème du stade, dans prompt-gpt.md)
+[x] 1.8  Décidé (D-033) : « Camp Orange » et « Camp Bleu » sont-ils des communautés permanentes (comme dans
+         les maquettes) ou les deux côtés de chaque duel (modèle actuel) ?
+(La maquette HTML de docs/maquette/ et les fiches T-001 à T-012 sont arrêtées : remplacées par les planches GPT.)
+
+
+PHASE 2 — SERVEUR : COMPTES, CONFIANCE ET FONDATIONS
+[~] 2.1  Connexion par e-mail vérifié, Facebook ou Google (téléphone facultatif, D-028) ; comptes,
+         appareils, rôles (spectateur, créateur, régie, admin ; juré seulement sur invitation)
+         Vérif : tests de bout en bout ; une vraie connexion par chacun des trois moyens
+[~] 2.2  Plafond de comptes par appareil ; ancienneté de 3 jours avant de voter ; e-mails jetables refusés
+         Vérif : tests
+[ ] 2.3  Google Play Integrity vérifié par le serveur
+         Vérif : un émulateur ou une application modifiée est refusé, un vrai téléphone est accepté
+[~] 2.4  Fin de l'identité de développement et du jeton partagé de la régie (D-020)
+         Vérif : test, sans compte vérifié, aucun vote n'est accepté
+[~] 2.5  Jury facultatif dans le moteur (D-025) : aucun juré, ou 2 à 3 ; nouvelle migration ;
+         champ « le jury a compté » dans le résultat de manche
+         Vérif : tests du moteur et de bout en bout ; la table jury_scores est conservée
+[ ] 2.6  Profils, abonnements, tribus
+         Vérif : tests
+[ ] 2.7  Reprise d'une bataille après un redémarrage du serveur (relire le journal)
+         Vérif : test, on coupe le serveur au milieu d'une manche, elle reprend à l'identique
+[ ] 2.8  Modération : analyse automatique des vidéos et photos avant publication, signalements
+         Vérif : tests ; une image interdite est bloquée
+[ ] 2.9  Notifications (Firebase Cloud Messaging) : rappels, défis flash, verdicts, réglables
+         Vérif : reçues sur un vrai téléphone, et coupées quand on les désactive
+[ ] 2.11 Faire venir ses amis : carnet d'adresses comparé de façon chiffrée, avec l'accord de la personne
+         (écran d'explication, APDP, règles Google Play, aucun numéro de non-inscrit gardé) ; invitation
+         WhatsApp avec lien personnel et flair pour l'invitant ; lien de profil arene.app/<pseudo>.
+         Facebook et TikTok ne donnent pas la liste des contacts (seulement les amis déjà inscrits, pour Facebook).
+         Vérif : tests ; une invitation réelle reçue sur WhatsApp ouvre le bon profil
+[ ] 2.10 Mesures et rapports de plantage
+         Vérif : un plantage provoqué apparaît dans le tableau de suivi
+
+
+PHASE 3 — APPLICATION FLUTTER : LE SOCLE
+[~] 3.1  Architecture par fonctionnalité (app/, core/, features/) et système de design
+         « nuit de stade » (couleurs, textes, composants)
+         Vérif : « flutter analyze » sans erreur ; revue de Claude
+[~] 3.2  Navigation à 5 onglets (go_router), état avec Riverpod
+         Vérif : tests de widgets ; sur téléphone
+[~] 3.3  Connexion (e-mail, Facebook, Google) et premier lancement (comprendre les camps et le vote en quelques écrans)
+         Vérif : un nouveau compte créé sur un vrai téléphone en moins de 2 minutes
+[ ] 3.4  Client réseau (HTTP et Socket.IO) avec resynchronisation quand un numéro manque
+         Vérif : tests
+[ ] 3.5  Mode léger pour les données mobiles
+         Vérif : moins de 5 Mo pour une minute de fil
+[ ] 3.6  Le test Studio Arène rangé dans features/studio
+         Vérif : il fonctionne comme avant
+
+
+PHASE 4 — DUELS ET VOTE (LE CŒUR)
+[ ] 4.1  Publier un duel vidéo ou photo (créateurs invités en Saison 1) : filmer ou importer,
+         question, adversaire, durée
+         Vérif : sur un vrai téléphone
+[ ] 4.2  Vidéos recompressées par le serveur (360p ou 540p), photos compressées
+         avec un aperçu flou instantané
+         Vérif : poids mesurés
+[~] 4.3  Fil vertical plein écran, deux cartes préchargées
+         Vérif : 60 i/s (30 au minimum) mesurés sur un téléphone de 3 Go
+[~] 4.4  Vote en touchant ou en glissant ; confirmé seulement une fois écrit par le serveur ;
+         tendance visible seulement après son vote
+         Vérif : tests et sur téléphone ; un double vote est refusé
+[~] 4.5  Heure du Verdict à 21 h : tous les duels du jour révélés d'un coup, à la même seconde
+         (verdict chiffré, clé envoyée à l'heure)
+         Vérif : trois téléphones révèlent à la même seconde ; personne ne lit le résultat avant
+[~] 4.6  Voix décisive calculée par le serveur et affichée
+         Vérif : tests
+[ ] 4.7  Partage au format Statut WhatsApp
+         Vérif : partagé depuis un vrai téléphone, le lien ouvre l'application
+
+
+PHASE 5 — DÉFIS ET FLAIR
+[~] 5.1  Défi flash : dix minutes, les trois meilleures réponses passent au vote du grand direct
+[~] 5.2  Défi photo à quatre ; rendez-vous photo du dimanche
+[~] 5.3  Quêtes du jour, série, gel de série
+[~] 5.4  Choisis ton camp (rivalité de la semaine ; jamais pays, ethnie ni religion)
+[ ] 5.5  Flair : pronostics avant chaque verdict, points, classement ; jamais d'argent
+         Vérif de chaque défi : règles appliquées par le serveur (tests), puis essai sur téléphone
+
+
+PHASE 6 — PROFIL ET RECONNAISSANCE (D-026)
+[~] 6.1  Profil : photo, présentation, publications, historique des duels, statistiques utiles
+[~] 6.2  Emblème à côté du nom, partout dans l'application
+[~] 6.3  Titre choisi parmi ceux qu'on a gagnés
+[~] 6.4  Une vingtaine de badges attribués par le serveur, rareté affichée
+         Vérif : tests ; impossible de les acheter
+[~] 6.5  Vitrine éclairée des coupes
+[~] 6.6  Le moment où l'on gagne un badge (ombre, lumière, vibration)
+[~] 6.7  S'abonner à un créateur et être prévenu de ses publications
+[~] 6.8  Commentaires libres ou réactions prédéfinies (selon la décision à prendre)
+         Vérif de la phase : parcourue sur téléphone, validée par le fondateur
+
+
+PHASE 7 — GRANDS DIRECTS
+[ ] 7.1  Choisir le fournisseur vidéo (Agora ou LiveKit) par un test dans Flutter (D-004)
+         Vérif : coût par minute et qualité mesurés au Bénin
+[ ] 7.2  Mode créateur : caméra, coach studio, scène virtuelle, passage en direct au signal de la régie
+[~] 7.3  Écran du spectateur : créateur en plein écran, arène en cadre (D-022)
+[~] 7.4  Vote caché (seulement le nombre de votants) et moment de vérité
+[~] 7.5  Énergie, tambour, paliers, Coupe des supporters (D-012)
+[~] 7.6  Cérémonie du verdict complète : lumière dans l'ombre, silence, boum, doigt posé sur
+         son favori, vibration, même seconde partout, verdict chiffré
+[ ] 7.7  Jury du Peuple : 7 spectateurs tirés au sort parmi les meilleurs flairs
+[ ] 7.11 Chaque cadeau a son cri, et une annonce avec le nom de celui qui l'a offert (idée du
+         fondateur) ; sons courts et légers, coupables dans les réglages
+[ ] 7.8  Gage du perdant, cartes « J'y étais », « Crie avec l'arène »
+[ ] 7.9  Régie réelle : créer une bataille, inviter, piloter les manches, les votes et les moments,
+         couper un direct
+[ ] 7.10 Mode juré (seulement si la finale de la Saison 1 a un jury, D-025)
+         Vérif de la phase : une vraie bataille, 2 créateurs sur leurs téléphones, 10 spectateurs
+
+
+PHASE 8 — SAISONS
+[~] 8.1  Tableau à élimination directe, une élimination par semaine
+[~] 8.2  Classement des tribus
+[~] 8.3  Générique de fin de saison avec le nom de chaque votant
+
+
+PHASE 9 — L'ARGENT
+[~] 9.1  Catalogue de cadeaux originaux en FCFA, effet sur l'énergie affiché avant l'achat
+[~] 9.2  Portefeuille et journal comptable en ajout seul, montants en entiers
+         Vérif : tests ; une opération rejouée n'est jamais comptée deux fois
+[ ] 9.3  Achat par Google Play, vérifié par le serveur
+         Vérif : un vrai achat depuis le Bénin
+[ ] 9.4  Recharge Mobile Money sur le web (FedaPay ou KkiaPay), idempotente (D-009)
+         Vérif : une vraie recharge MTN et une vraie recharge Moov
+[~] 9.5  Plafond de dépense par jour, reçus, commission annoncée (D-013)
+
+
+PHASE 10 — CONFIANCE ET SÉCURITÉ
+[~] 10.1 Signaler, bloquer, masquer
+[ ] 10.2 Détection des votes anormaux et quarantaine, selon des règles publiées
+[ ] 10.3 Bilan publié après chaque bataille ; reçu de vote pour chaque votant
+[ ] 10.4 Journal d'audit de la régie
+[ ] 10.5 Âge minimum et protection des mineurs (avis du juriste)
+[ ] 10.6 Conditions d'utilisation et politique de confidentialité (APDP) validées par le juriste
+
+
+PHASE 11 — PRÊT POUR LE PUBLIC
+[ ] 11.1 Mesures sur le téléphone de 3 Go : moins de 40 Mo, ouverture en moins de 3 s,
+         60 i/s (30 au minimum), moins de 300 Mo de mémoire
+[ ] 11.2 Test de charge à 10 000 connexions (cérémonie et Heure du Verdict)
+[ ] 11.3 Réseau instable : les actions reprennent sans perte ni double vote
+[ ] 11.4 Serveur de production : HTTPS, sauvegardes quotidiennes, alertes
+[ ] 11.5 Fiche Play Store ; test fermé (12 testeurs pendant 14 jours si le compte est personnel)
+[ ] 11.6 Répétition générale : 2 batailles et une semaine de duels avec les fans de la Saison 0
+[ ] 11.7 Publication sur le Play Store
+
+
+PHASE 12 — SAISON 1 ET BILAN
+[ ] 12.1 Saison 1 : 7 batailles le samedi soir et des duels chaque jour
+[ ] 12.2 Bilan de chaque semaine. Cibles : 50 % du public reste jusqu'au résultat ; 60 % participent
+         gratuitement ; 30 % reviennent la semaine suivante ; 3 % paient au moins une fois ;
+         aucune panne pendant un direct ; moins de 1 % de sessions qui plantent
+[ ] 12.3 Bilan de fin de saison et décision pour la suite
+
+
+PISTE DU FONDATEUR (en parallèle)
+[ ] F.1  Acheter un téléphone Android de 3 Go de RAM
+[ ] F.2  Créer la société et demander le numéro D-U-N-S (compte Google Play « organisation »)
+[ ] F.3  Créer l'application Facebook (connexion) et le projet Google (connexion, Play Integrity)
+[ ] F.4  Faire un achat test Google Play avec la MoMo Card (*880#)
+[ ] F.5  Obtenir les grilles de FedaPay et KkiaPay, ouvrir le compte marchand
+[ ] F.6  Saison 0 hors de l'application (direct sur TikTok ou Facebook, vote par WhatsApp)
+[ ] F.7  Choisir le nom définitif
+[ ] F.8  Trouver le sponsor principal
+[ ] F.9  Recruter les 8 créateurs (et les jurés si la finale a un jury), signer les contrats
+[ ] F.10 Consultation juridique avant le lancement public
+[ ] F.11 Acheter une banque de sons ; kits lampe et trépied pour les créateurs de saison
+
+
+PAS DANS LA PREMIÈRE VERSION
+- Duels ouverts à tout le monde (été 2027, avec une modération renforcée)
+- Concours d'organisateurs, votes officiels
+- Messages privés, discussion libre pendant les directs
+- Promoteurs externes, part des cadeaux reversée aux créateurs (après l'avis du juriste)
+- Boutique de style (cadres, couleurs de profil), abonnement supporter (D-015)
+- iPhone, mode 3D avec Unity

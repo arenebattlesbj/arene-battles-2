@@ -1,0 +1,1077 @@
+CAHIER DES CHARGES GÉNÉRAL — PROJET D’APPLICATION DE BATAILLES LIVE 3D
+Version : 1.0 — Document de cadrage initial
+Date : 28 octobre 2026
+Nom du produit : À définir
+Marché initial envisagé : Bénin, puis expansion progressive en Afrique et à l'international
+Plateforme prioritaire : Android
+Plateformes futures : iOS et éventuellement Web
+Statut : Vision produit définie, architecture proposée, décisions techniques et conformité à valider
+
+1. RÉSUMÉ EXÉCUTIF
+Le projet consiste à créer une plateforme mobile de divertissement en direct centrée sur des batailles interactives entre créateurs de contenu.
+Contrairement à une application de diffusion vidéo classique, la plateforme combine quatre expériences :
+    1. Des batailles en direct entre deux créateurs ou deux équipes.
+    2. Une arène 3D interactive qui évolue selon les actions de la communauté.
+    3. Des cadeaux virtuels gratuits et payants, accompagnés d'animations spectaculaires visibles par tous les spectateurs.
+    4. Des mécaniques communautaires : votes, équipes de supporters, objectifs collectifs, défis et classements.
+L'identité visuelle mélangera des univers africains contemporains et futuristes : architectures imaginaires, motifs artistiques, lumières, technologies holographiques et décors évolutifs.
+Le produit devra rester accessible aux utilisateurs disposant de téléphones modestes ou de connexions Internet limitées. Il proposera donc plusieurs niveaux de qualité graphique sans modifier les règles fondamentales des batailles.
+L'objectif initial est de développer un MVP — produit minimum viable — suffisamment complet pour organiser des batailles réelles, attirer des créateurs, accueillir un public pilote et vérifier la faisabilité technique et économique du concept.
+Principe central : chaque spectateur doit pouvoir participer au spectacle, même sans effectuer d'achat.
+2. VISION, MISSION ET OBJECTIFS
+2.1 Vision
+Créer une plateforme de divertissement interactif dans laquelle les créateurs s'affrontent, les spectateurs deviennent acteurs et les batailles se transforment en expériences visuelles et communautaires mémorables.
+2.2 Mission
+Donner aux créateurs et aux communautés un espace pour organiser des compétitions en direct, mobiliser leurs supporters, inventer des défis et produire des événements partageables.
+2.3 Objectifs du produit
+    • Permettre à un promoteur de créer et publier une bataille sans difficulté.
+    • Permettre à deux participants de rejoindre une salle de préparation et de démarrer le direct.
+    • Permettre aux spectateurs de regarder, voter, soutenir une équipe et envoyer des cadeaux.
+    • Synchroniser les événements entre tous les spectateurs.
+    • Créer une identité visuelle reconnaissable, associant univers africains contemporains et science-fiction.
+    • Maintenir une expérience utilisable sur des téléphones modestes.
+    • Préparer une architecture capable d'évoluer vers environ 1 000 spectateurs simultanés par bataille, après validation par des tests.
+    • Mettre en place un modèle économique durable, transparent et conforme aux règles applicables.
+    • Garantir la sécurité des comptes, des paiements, des données et des utilisateurs.
+2.4 Positionnement
+Le produit se situe à l'intersection de :
+    • la diffusion vidéo en direct ;
+    • la compétition entre créateurs ;
+    • les jeux communautaires ;
+    • les cadeaux virtuels ;
+    • les expériences 3D interactives ;
+    • le divertissement social.
+La différenciation recherchée ne repose pas uniquement sur les cadeaux animés, qui existent déjà dans certaines plateformes. Elle repose sur leur combinaison avec une arène évolutive, des objectifs collectifs, des défis sélectionnés par le public et une identité visuelle originale.
+Aucune affirmation d'absence de concurrence mondiale ne doit être faite avant une étude concurrentielle documentée.
+3. PUBLICS CIBLES
+3.1 Spectateurs
+Personnes souhaitant regarder des événements, soutenir des créateurs et participer à des interactions en direct.
+Besoins principaux :
+    • trouver facilement une bataille ;
+    • regarder sans devoir parcourir un processus d'inscription compliqué ;
+    • comprendre les règles ;
+    • voter et rejoindre une équipe ;
+    • envoyer des cadeaux gratuits ou payants ;
+    • contrôler leur consommation de données ;
+    • signaler les abus.
+3.2 Créateurs et participants
+Chanteurs, danseurs, humoristes, artistes, créateurs de vidéos, animateurs et autres profils compatibles avec les règles de la plateforme.
+Besoins :
+    • disposer d'un profil ;
+    • accepter une invitation ;
+    • tester leur caméra et leur microphone ;
+    • participer à une bataille ;
+    • consulter leurs résultats ;
+    • développer leur communauté.
+3.3 Promoteurs
+Organisateurs qui créent, publient et gèrent les batailles.
+Besoins :
+    • créer un événement ;
+    • définir les règles, la catégorie et les horaires ;
+    • inviter les participants ;
+    • choisir une arène et des défis ;
+    • suivre le déroulement ;
+    • consulter les statistiques ;
+    • reporter ou annuler l'événement selon les règles.
+3.4 Administrateurs et modérateurs
+Équipe chargée de la sécurité, de la conformité et du fonctionnement de la plateforme.
+Responsabilités :
+    • vérifier certains comptes et événements ;
+    • gérer les signalements ;
+    • modérer les directs ;
+    • traiter les incidents de sécurité ;
+    • examiner les transactions selon des permissions contrôlées ;
+    • superviser la qualité du service.
+4. TYPES DE BATAILLES
+Le produit doit pouvoir accueillir plusieurs catégories, avec des règles adaptées à chacune.
+4.1 Batailles entre créateurs
+Exemples :
+    • chant contre chant ;
+    • danse contre danse ;
+    • humour et improvisation ;
+    • performance artistique ;
+    • expression créative ;
+    • culture générale, si les règles et le contenu sont adaptés.
+4.2 Défis interactifs
+Le promoteur prépare plusieurs défis autorisés. Les spectateurs votent pour choisir celui qui sera joué.
+Exemple :
+    1. Le promoteur propose trois défis.
+    2. Un vote s'ouvre pendant une durée définie.
+    3. Le serveur clôture le vote.
+    4. Le défi qui obtient le plus de votes est sélectionné.
+    5. Le résultat est diffusé à tous les spectateurs.
+En cas d'égalité, une règle préétablie doit déterminer la suite : défi supplémentaire, nouveau vote ou décision prévue dans le règlement.
+4.3 Batailles communautaires
+À terme, les événements pourront opposer des équipes, des communautés de créateurs, des villes ou des groupes de supporters.
+Ces événements devront respecter les règles de non-discrimination et de prévention des conflits entre communautés.
+5. MÉCANIQUES DIFFÉRENCIANTES
+5.1 Le cœur de l'arène
+Une jauge collective représente l'énergie du spectacle.
+Elle peut progresser selon des actions définies à l'avance :
+    • votes valides ;
+    • encouragements gratuits ;
+    • objectifs de participation ;
+    • cadeaux, selon une règle explicitement annoncée.
+Exemple de progression :
+    • 25 % : éclairage de l'arène ;
+    • 50 % : transformation des tribunes ;
+    • 75 % : apparition d'un effet spectaculaire ;
+    • 100 % : transformation majeure temporaire.
+Ces seuils sont des exemples à tester, pas des valeurs définitives.
+La jauge doit être distincte du score officiel. Une hausse d'énergie ne doit pas modifier secrètement le résultat de la compétition.
+5.2 Les cadeaux qui deviennent des événements
+Lorsqu'un spectateur envoie un cadeau, les autres spectateurs doivent pouvoir voir :
+    • le nom ou pseudonyme du donateur ;
+    • le cadeau envoyé ;
+    • le participant ou l'équipe soutenue ;
+    • l'animation correspondante.
+Exemples de cadeaux :
+    • cœur lumineux ;
+    • lion royal ;
+    • phénix doré ;
+    • dragon d'or ;
+    • couronne royale ;
+    • portail futuriste ;
+    • transformation temporaire de l'arène.
+Les prix et effets des cadeaux doivent être compréhensibles avant l'achat.
+Les animations peuvent avoir plusieurs niveaux :
+    • cadeau courant : effet court ;
+    • cadeau rare : animation plus visible ;
+    • cadeau légendaire : transformation temporaire du décor.
+La rareté doit correspondre à des caractéristiques définies, et non à une promesse trompeuse.
+Les animations ne doivent pas masquer excessivement les participants, gêner la vidéo ou rendre le direct inutilisable sur un téléphone modeste.
+5.3 Les équipes de supporters
+Chaque participant peut avoir une équipe de supporters.
+Les utilisateurs peuvent :
+    • rejoindre une équipe ;
+    • voter pour elle ou son représentant selon les règles ;
+    • accomplir des missions gratuites ;
+    • participer à des objectifs collectifs ;
+    • gagner des distinctions non financières.
+Les récompenses doivent être transparentes. Une dépense ne doit pas être présentée comme obligatoire pour appartenir à une équipe.
+5.4 Les défis choisis par les spectateurs
+Les spectateurs choisissent parmi des défis préconfigurés par le promoteur.
+Le système doit garantir :
+    • une durée de vote précise ;
+    • une règle de calcul connue ;
+    • une protection contre les votes automatisés ;
+    • un résultat identique pour tous ;
+    • une solution définie en cas d'égalité ou d'interruption.
+5.5 Le mur des légendes
+Après une bataille, une fiche récapitulative peut présenter :
+    • le résultat officiel ;
+    • les participants ;
+    • les statistiques de participation ;
+    • les distinctions attribuées selon des critères publics ;
+    • les moments forts disponibles ;
+    • un visuel partageable.
+La plateforme devra vérifier les droits d'utilisation des vidéos et des extraits avant d'autoriser leur partage.
+5.6 Événements surprise
+Des événements visuels prédéfinis peuvent être déclenchés pendant la bataille : apparition d'un portail, pluie d'étoiles ou transformation du décor.
+Ces surprises doivent être conçues pour le spectacle. Elles ne doivent pas introduire de tirages payants opaques ou de mécanismes assimilables à des jeux d'argent sans examen juridique préalable.
+6. MODES GRAPHIQUES ET ACCESSIBILITÉ
+Le produit doit prendre en charge trois niveaux d'expérience.
+6.1 Mode accessible
+Pour les téléphones modestes et les connexions limitées.
+Caractéristiques :
+    • géométrie 3D simplifiée ;
+    • effets visuels légers ;
+    • limitation des particules ;
+    • résolution et qualité vidéo adaptatives ;
+    • interface lisible ;
+    • consommation de données maîtrisée ;
+    • commandes simples.
+6.2 Mode immersif
+Pour les appareils compatibles.
+Caractéristiques :
+    • arène plus détaillée ;
+    • éclairage dynamique maîtrisé ;
+    • transformations visuelles ;
+    • animations plus riches ;
+    • effets sonores facultatifs.
+6.3 Mode 3D avancé
+Pour les appareils suffisamment puissants.
+Caractéristiques :
+    • décor détaillé ;
+    • effets de particules plus complexes ;
+    • animations légendaires ;
+    • options graphiques supplémentaires.
+6.4 Règle d'équité
+Les trois modes doivent partager les mêmes données et les mêmes règles métier.
+Un utilisateur en mode accessible doit voir les mêmes votes, les mêmes transactions, le même résultat et les mêmes événements essentiels qu'un utilisateur en mode avancé.
+La différence porte sur la qualité visuelle, pas sur les droits ou les chances de gagner.
+7. PARCOURS UTILISATEURS
+7.1 Parcours du promoteur
+    1. Créer un compte.
+    2. Demander ou activer le rôle promoteur.
+    3. Ouvrir le formulaire de création de bataille.
+    4. Saisir le titre, la catégorie, la description, la date, l'heure et la durée.
+    5. Choisir les règles et les défis.
+    6. Inviter les participants.
+    7. Choisir l'arène disponible.
+    8. Prévisualiser l'événement.
+    9. Publier la bataille.
+    10. Suivre son statut : programmée, préparation, en direct, terminée.
+    11. Ouvrir la salle de préparation.
+    12. Vérifier les participants et lancer le direct.
+    13. Consulter les résultats et statistiques.
+    14. Clôturer l'événement.
+Le promoteur ne doit pas pouvoir modifier librement les votes, les transactions ou le résultat après coup.
+7.2 Parcours du participant
+    1. Créer son compte et son profil.
+    2. Recevoir une invitation.
+    3. Accepter ou refuser.
+    4. Consulter les règles.
+    5. Rejoindre la salle de préparation.
+    6. Tester caméra, microphone et réseau.
+    7. Confirmer sa disponibilité.
+    8. Participer à la bataille.
+    9. Consulter le résultat.
+    10. Accéder aux statistiques autorisées.
+7.3 Parcours du spectateur
+    1. Ouvrir l'application.
+    2. Parcourir les batailles à venir et en direct.
+    3. Ouvrir une bataille.
+    4. Regarder le direct si les règles d'accès le permettent.
+    5. Créer un compte pour les actions nécessitant une identité, par exemple voter ou envoyer un cadeau.
+    6. Choisir une équipe.
+    7. Voter et participer aux objectifs collectifs.
+    8. Envoyer un cadeau gratuit ou payant.
+    9. Voir le nom du donateur et l'animation.
+    10. Consulter les résultats et partager les contenus autorisés.
+7.4 Parcours de l'administrateur
+    1. Se connecter avec un compte privilégié.
+    2. Consulter les alertes.
+    3. Examiner les signalements.
+    4. Modérer les contenus et comptes.
+    5. Gérer les événements problématiques.
+    6. Examiner les incidents de paiement.
+    7. Accéder aux journaux d'audit selon ses permissions.
+    8. Suivre les indicateurs de disponibilité et de sécurité.
+8. CYCLE DE VIE D'UNE BATAILLE
+États normaux :
+    1. Brouillon.
+    2. En attente de validation, si nécessaire.
+    3. Programmée.
+    4. Préparation.
+    5. En direct.
+    6. Terminée.
+    7. Archivée.
+États exceptionnels :
+    • reportée ;
+    • annulée ;
+    • interrompue ;
+    • suspendue par la modération.
+Chaque changement de statut doit être validé par le backend. Le téléphone ne doit pas pouvoir déclarer seul qu'une bataille a commencé ou qu'elle est terminée.
+Les règles de gestion doivent prévoir :
+    • participant absent ;
+    • connexion interrompue ;
+    • échec du service vidéo ;
+    • panne du serveur ;
+    • vote encore ouvert lors d'une interruption ;
+    • transaction en attente ;
+    • contestation du résultat.
+9. PÉRIMÈTRE DU MVP
+Le MVP doit valider une bataille complète de bout en bout.
+9.1 Fonctionnalités indispensables
+Comptes et profils
+    • inscription et connexion ;
+    • récupération de compte ;
+    • profils publics ;
+    • rôles et permissions ;
+    • blocage et signalement.
+Gestion des batailles
+    • création ;
+    • invitations ;
+    • publication ;
+    • calendrier ;
+    • liste des événements ;
+    • préparation ;
+    • démarrage et clôture ;
+    • report et annulation.
+Vidéo en direct
+    • deux participants ;
+    • diffusion aux spectateurs ;
+    • contrôle caméra et microphone ;
+    • reconnexion ;
+    • gestion des interruptions.
+Arène 3D
+    • une arène originale ;
+    • deux participants représentés ;
+    • jauge collective ;
+    • quelques transformations ;
+    • trois à cinq animations optimisées.
+Interactions
+    • votes ;
+    • équipes de supporters ;
+    • sélection d'un défi ;
+    • annonces synchronisées ;
+    • résultat officiel.
+Cadeaux
+    • quelques cadeaux gratuits ;
+    • petit catalogue payant ;
+    • nom du donateur visible ;
+    • destinataire clairement indiqué ;
+    • animation visible par tous ;
+    • historique des transactions.
+Paiements
+    • système de facturation compatible avec les plateformes ;
+    • validation côté serveur ;
+    • gestion des échecs ;
+    • prévention des doublons ;
+    • historique ;
+    • mécanisme de remboursement approprié.
+Administration
+    • tableau de bord ;
+    • gestion des signalements ;
+    • suspension des événements ;
+    • journaux d'audit ;
+    • suivi des incidents.
+Exploitation
+    • sauvegardes ;
+    • surveillance ;
+    • gestion des erreurs ;
+    • tests de charge ;
+    • alertes de sécurité.
+9.2 Fonctionnalités reportées après le MVP
+    • plusieurs arènes très complexes ;
+    • personnalisation illimitée des animations ;
+    • championnats complets ;
+    • tournois inter-villes ;
+    • paiements et retraits des revenus des créateurs ;
+    • recommandations avancées par intelligence artificielle ;
+    • systèmes de fidélité complexes ;
+    • diffusion multi-région ;
+    • architecture distribuée très avancée.
+Les paiements aux créateurs nécessitent une étude spécifique des obligations financières, fiscales, contractuelles et de vérification d'identité. Ils ne doivent pas être activés simplement parce que les cadeaux payants fonctionnent.
+10. STACK TECHNIQUE RECOMMANDÉ
+Les choix ci-dessous constituent une proposition de départ. Ils doivent être confirmés par un prototype technique et une analyse de coûts.
+10.1 Application mobile : Flutter et Dart
+Rôle :
+    • interface mobile ;
+    • navigation ;
+    • profils ;
+    • création de batailles ;
+    • listes d'événements ;
+    • votes ;
+    • équipes ;
+    • cadeaux ;
+    • achats intégrés ;
+    • notifications.
+Avantages :
+    • base de code partagée entre Android et iOS ;
+    • outils adaptés aux interfaces mobiles ;
+    • possibilité de construire une interface accessible ;
+    • bonne intégration aux services mobiles.
+Point de vigilance :
+l'intégration de Unity dans Flutter doit être testée très tôt. Il faut vérifier le comportement sur des appareils modestes, les transitions entre vidéo et 3D, la mémoire, la batterie et la taille de l'application.
+10.2 Moteur 3D : Unity
+Rôle :
+    • rendu de l'arène ;
+    • éclairage ;
+    • personnages ou avatars ;
+    • effets de cadeaux ;
+    • transformations du décor ;
+    • animations.
+Principes :
+    • créer des effets préconçus et optimisés ;
+    • éviter de télécharger de grandes ressources pendant un moment critique ;
+    • charger les animations nécessaires avant le direct ;
+    • prévoir un mode graphique réduit ;
+    • synchroniser la scène par événements, sans transmettre toute la scène en continu.
+Unity n'est pas le moteur de vérité de la bataille. Il affiche les événements validés par le backend.
+10.3 Backend : NestJS et TypeScript
+Rôle :
+    • authentification ;
+    • autorisations ;
+    • gestion des batailles ;
+    • participants ;
+    • votes ;
+    • cadeaux ;
+    • transactions ;
+    • modération ;
+    • notifications ;
+    • statistiques.
+Recommandation :
+commencer par un backend modulaire unique, plutôt que par de nombreux microservices indépendants.
+10.4 Base de données : PostgreSQL
+Données principales :
+    • comptes et profils ;
+    • rôles ;
+    • événements ;
+    • invitations ;
+    • votes ;
+    • catalogues de cadeaux ;
+    • commandes et transactions ;
+    • historique des résultats ;
+    • signalements ;
+    • journaux métier.
+Les transactions financières doivent utiliser des opérations atomiques et des contraintes d'intégrité.
+10.5 Temps réel : WebSockets
+Utilisation :
+    • annonces de début et de fin ;
+    • votes ;
+    • progression de la jauge ;
+    • cadeaux ;
+    • changements de statut ;
+    • événements de l'arène.
+Les messages temps réel doivent être authentifiés, validés et associés à un identifiant d'événement. Des numéros de séquence ou des versions permettent aux clients de détecter les messages manquants.
+10.6 Vidéo : fournisseur spécialisé
+Le projet doit comparer au moins deux solutions de diffusion interactive, par exemple LiveKit et Agora.
+Le choix dépendra :
+    • de la qualité vidéo ;
+    • de la latence ;
+    • de la prise en charge Android ;
+    • de la distribution à un grand public ;
+    • de la stabilité sur les réseaux mobiles ;
+    • de la disponibilité régionale ;
+    • du coût réel par participant et par minute ;
+    • des possibilités de supervision ;
+    • des conditions de traitement des données.
+La vidéo ne doit pas être relayée naïvement par le serveur applicatif principal.
+10.7 Cache et présence : Redis, si nécessaire
+Utilisations possibles :
+    • présence des utilisateurs ;
+    • limitation de débit ;
+    • cache temporaire ;
+    • coordination de certains événements.
+Redis ne doit pas devenir la source officielle des soldes financiers ou des transactions.
+10.8 Stockage et diffusion de médias
+Utiliser un stockage objet compatible S3 et un CDN pour les images, les miniatures et les ressources autorisées.
+Les ressources 3D doivent être versionnées, compressées et distribuées avec contrôle de cache.
+10.9 Tableau de bord : Next.js
+Le tableau de bord Web servira à :
+    • administrer les utilisateurs ;
+    • gérer les événements ;
+    • traiter les signalements ;
+    • consulter les statistiques ;
+    • suivre les incidents.
+Il doit appliquer un contrôle d'accès strict et ne pas exposer de données financières ou personnelles inutiles.
+10.10 Notifications
+Firebase Cloud Messaging peut être évalué pour les notifications Android, avec les mécanismes nécessaires à iOS.
+Exemples :
+    • rappel de bataille ;
+    • invitation reçue ;
+    • événement démarré ;
+    • résultat disponible.
+Les notifications ne doivent pas contenir de données personnelles sensibles.
+10.11 Qualité et exploitation
+Outils à évaluer :
+    • Git et GitHub ;
+    • GitHub Actions ;
+    • Docker pour les environnements et déploiements compatibles ;
+    • Sentry pour les erreurs ;
+    • OpenTelemetry pour la télémétrie ;
+    • Prometheus et Grafana pour les métriques, selon les besoins ;
+    • k6 pour les tests de charge.
+Kubernetes, Kafka et les microservices ne sont pas nécessaires par défaut pour le premier MVP.
+11. ARCHITECTURE FONCTIONNELLE
+Les principaux composants sont :
+    1. Application Flutter.
+    2. Module Unity intégré.
+    3. Backend NestJS.
+    4. Base PostgreSQL.
+    5. Service temps réel.
+    6. Fournisseur vidéo.
+    7. Service de stockage et CDN.
+    8. Service de notifications.
+    9. Système de facturation.
+    10. Tableau de bord d'administration.
+    11. Système de supervision et de sauvegarde.
+11.1 Séparation des responsabilités
+Le fournisseur vidéo transporte les flux audiovisuels.
+Le backend valide les opérations métier.
+PostgreSQL conserve les données persistantes.
+Le service temps réel diffuse les événements aux clients autorisés.
+Unity présente l'arène et exécute les animations.
+Cette séparation permet de remplacer un fournisseur vidéo ou de faire évoluer le moteur graphique sans réécrire toute l'application.
+12. MODÈLE DE DONNÉES INITIAL
+Entités principales à prévoir :
+    • User : compte utilisateur ;
+    • Profile : informations publiques ;
+    • Role : rôle et permissions ;
+    • Battle : événement ;
+    • BattleParticipant : participants ;
+    • Invitation : invitations ;
+    • BattleRule : règles de la bataille ;
+    • Challenge : défi ;
+    • ChallengeVote : votes sur les défis ;
+    • ParticipantVote : votes officiels, selon les règles ;
+    • SupporterTeam : équipe de supporters ;
+    • TeamMembership : appartenance à une équipe ;
+    • GiftCatalogItem : cadeau disponible ;
+    • GiftOrder : intention ou commande d'achat ;
+    • GiftTransaction : transaction vérifiée ;
+    • GiftEvent : événement visuel à diffuser ;
+    • WalletLedger : journal financier, si un solde interne est utilisé ;
+    • Report : signalement ;
+    • ModerationAction : action de modération ;
+    • Notification : notification ;
+    • AuditLog : journal d'audit.
+Les montants doivent être conservés dans une représentation précise, jamais en nombres flottants imprécis. La devise, les frais, les remboursements et les conversions éventuelles doivent être documentés.
+13. RÈGLES MÉTIER ET INTÉGRITÉ
+13.1 Votes
+    • Un vote est accepté uniquement si l'utilisateur et la bataille remplissent les conditions.
+    • Le serveur vérifie la période de vote.
+    • Les votes multiples sont bloqués ou gérés selon une règle explicite.
+    • Les tentatives suspectes sont limitées et enregistrées.
+    • Le résultat final est calculé côté serveur.
+    • Les modifications administratives doivent être auditées.
+13.2 Cadeaux
+    • Un cadeau doit être lié à un donateur, un destinataire et une bataille.
+    • Le serveur vérifie l'achat avant d'enregistrer la livraison définitive.
+    • Chaque commande possède un identifiant unique.
+    • Les requêtes répétées ne doivent pas provoquer plusieurs débits.
+    • Les animations ne doivent pas servir de preuve de paiement.
+    • Les événements de cadeau peuvent être rejoués visuellement sans recréer la transaction.
+13.3 Résultat officiel
+Les règles doivent être visibles avant le début de la bataille.
+Il faut distinguer :
+    • score officiel ;
+    • jauge d'énergie ;
+    • popularité ;
+    • cadeaux reçus ;
+    • statistiques de communauté.
+Le système ne doit pas mélanger ces valeurs sans explication claire.
+13.4 Gestion des pannes
+Si une bataille est interrompue, le système doit conserver :
+    • son état ;
+    • les votes valides ;
+    • les transactions déjà confirmées ;
+    • les cadeaux livrés ;
+    • l'heure de l'incident.
+Une reprise ou une annulation doit suivre une règle prévue, et non une décision improvisée du client mobile.
+14. SÉCURITÉ INFORMATIQUE
+14.1 Authentification
+    • mécanismes modernes de gestion de session ;
+    • stockage sécurisé des jetons sur le téléphone ;
+    • renouvellement et révocation des sessions ;
+    • récupération de compte sécurisée ;
+    • protections contre les attaques par force brute ;
+    • authentification renforcée pour les administrateurs.
+14.2 Autorisations
+Chaque opération doit vérifier les permissions côté serveur.
+Le fait de masquer un bouton dans l'application ne suffit pas à protéger une opération.
+14.3 Protection contre la fraude
+Menaces à anticiper :
+    • votes automatisés ;
+    • comptes multiples abusifs ;
+    • cadeaux frauduleux ;
+    • faux événements de paiement ;
+    • usurpation de compte ;
+    • manipulation des résultats ;
+    • abus des API ;
+    • spam et harcèlement.
+Mesures :
+    • limitation de débit ;
+    • vérification serveur ;
+    • identifiants idempotents ;
+    • surveillance des comportements anormaux ;
+    • journalisation ;
+    • mécanismes de suspension et de recours.
+14.4 Protection des transactions
+Le serveur doit vérifier les reçus d'achat et les notifications de facturation provenant des plateformes.
+Les événements de paiement peuvent arriver plusieurs fois ou dans un ordre inattendu. Le système doit donc être conçu pour être idempotent.
+Un journal comptable append-only est recommandé pour les mouvements de valeur. Les corrections se font par écritures compensatrices, sans effacer l'historique.
+14.5 Sécurité de l'infrastructure
+    • chiffrement des communications ;
+    • gestion sécurisée des secrets ;
+    • mises à jour des dépendances ;
+    • sauvegardes protégées ;
+    • contrôle des accès ;
+    • séparation des environnements de test et de production ;
+    • tests de sécurité ;
+    • plan de réponse aux incidents.
+15. CONFORMITÉ JURIDIQUE ET RÉGLEMENTAIRE
+Cette section est un registre de sujets à vérifier, pas une certification juridique. La qualification exacte dépendra des fonctions effectivement lancées, des pays ciblés et du modèle financier. Un juriste compétent au Bénin et, si nécessaire, dans les marchés visés devra confirmer les obligations.
+15.1 Protection des données personnelles
+Au Bénin, le Code du numérique, notamment la loi n° 2017-20, constitue un texte de référence à examiner. L'APDP est l'autorité compétente en matière de protection des données personnelles.
+Actions nécessaires :
+    • identifier les données collectées ;
+    • définir la finalité de chaque traitement ;
+    • limiter les données à ce qui est nécessaire ;
+    • définir des durées de conservation ;
+    • sécuriser les accès ;
+    • documenter les transferts vers des prestataires ;
+    • définir une procédure de demande d'accès, de rectification et de suppression ;
+    • examiner les formalités applicables auprès de l'APDP ;
+    • déterminer si certains traitements exigent une autorisation ou une formalité préalable.
+Sources de départ :
+    • APDP, Code du numérique : https://archive.apdp.bj/lois/
+    • APDP, protection des données : https://archive.apdp.bj/proteger/
+15.2 Politique de confidentialité
+Elle doit expliquer clairement :
+    • les données collectées ;
+    • les usages ;
+    • les destinataires ;
+    • les prestataires tiers ;
+    • les transferts internationaux éventuels ;
+    • les durées de conservation ;
+    • les droits des utilisateurs ;
+    • la procédure de contact ;
+    • les modalités de suppression du compte.
+La politique doit correspondre aux pratiques réelles de l'application.
+15.3 Achats intégrés et cadeaux numériques
+Les cadeaux sont des biens numériques consommés dans l'application. Les règles de facturation des boutiques doivent être examinées avant l'implémentation.
+Google Play :
+https://support.google.com/googleplay/android-developer/answer/9858738?hl=fr
+Apple :
+https://developer.apple.com/app-store/review/guidelines/fr/
+Points à valider :
+    • système de paiement requis sur chaque plateforme ;
+    • produits numériques et monnaie virtuelle ;
+    • affichage du prix et de la devise ;
+    • restauration des achats si applicable ;
+    • gestion des remboursements ;
+    • traitement des achats annulés ou contestés ;
+    • règles sur les achats de cadeaux pour autrui ;
+    • frais des boutiques ;
+    • disponibilité des méthodes de paiement par pays.
+Ne pas supposer qu'un paiement Mobile Money peut remplacer librement les achats intégrés pour les biens numériques dans les versions distribuées par les boutiques.
+15.4 Solde interne et paiements aux créateurs
+Un solde virtuel destiné à acheter des cadeaux n'est pas nécessairement équivalent à un portefeuille permettant de conserver, transférer ou retirer de l'argent.
+Si la plateforme permet :
+    • de convertir les cadeaux en argent ;
+    • de conserver des fonds pour les utilisateurs ;
+    • de transférer de la valeur entre utilisateurs ;
+    • d'effectuer des retraits ;
+    • de verser des revenus aux créateurs ;
+une analyse réglementaire spécifique est indispensable avant le développement de ces fonctions.
+Il faudra déterminer si des règles de services de paiement, de monnaie électronique, de vérification d'identité, de lutte contre le blanchiment, de fiscalité ou de protection des consommateurs s'appliquent.
+Recommandation pour le MVP : ne pas lancer les retraits de fonds ni les transferts d'argent entre utilisateurs tant que le cadre applicable n'a pas été validé.
+15.5 Jeux d'argent, concours et récompenses
+Les votes et défis doivent être conçus pour ne pas créer involontairement un système de jeu d'argent.
+À examiner avec un juriste :
+    • paiement pour participer ;
+    • mise financière ;
+    • récompense en argent ;
+    • hasard ;
+    • objets payants aléatoires ;
+    • compétitions avec prix ;
+    • critères de victoire ;
+    • âge des participants.
+Le MVP devrait privilégier des compétitions de divertissement aux règles transparentes, sans mise payante et sans hasard payant.
+15.6 Mineurs et protection des utilisateurs
+Il faut déterminer l'âge minimum d'utilisation et les restrictions applicables selon les pays.
+Mesures à définir :
+    • politique d'âge ;
+    • restrictions des achats ;
+    • contrôle parental si nécessaire ;
+    • prévention de l'exploitation des mineurs ;
+    • signalement des contenus dangereux ;
+    • procédures de réponse aux incidents ;
+    • protection des informations personnelles ;
+    • règles spécifiques aux comptes de créateurs mineurs.
+Ne pas supposer qu'une simple case « J'ai plus de 18 ans » satisfait toutes les obligations applicables.
+15.7 Contenus générés par les utilisateurs
+Les vidéos, commentaires, noms de profil, images et autres contenus nécessitent une politique de modération.
+Fonctions à prévoir :
+    • signalement accessible ;
+    • blocage d'utilisateurs ;
+    • filtrage de contenus interdits ;
+    • traitement des signalements ;
+    • coordonnées de contact ;
+    • règles communautaires ;
+    • sanctions graduées ;
+    • procédure d'appel ;
+    • procédure d'urgence.
+Apple décrit des exigences spécifiques pour les applications contenant du contenu généré par les utilisateurs :
+https://developer.apple.com/app-store/review/guidelines/fr/
+15.8 Droit d'auteur et propriété intellectuelle
+Les créateurs peuvent diffuser des musiques, vidéos, images ou performances protégées.
+La plateforme devra :
+    • publier une politique de propriété intellectuelle ;
+    • définir une procédure de retrait des contenus signalés ;
+    • vérifier les licences nécessaires à la diffusion musicale ;
+    • encadrer l'utilisation des extraits dans les fiches de résultats ;
+    • obtenir les droits nécessaires pour les animations, polices, sons et modèles 3D ;
+    • conserver les preuves de licences et autorisations.
+Ne pas considérer qu'une musique disponible sur un réseau social peut automatiquement être réutilisée dans une autre application.
+15.9 Droit à l'image et enregistrements
+Les conditions de participation doivent préciser les règles relatives :
+    • à la diffusion en direct ;
+    • à l'enregistrement éventuel ;
+    • aux extraits ;
+    • aux rediffusions ;
+    • aux captures et partages ;
+    • aux autorisations nécessaires.
+Il faut distinguer l'autorisation de participer à un direct de l'autorisation d'exploiter durablement l'image d'une personne à des fins commerciales.
+15.10 Publicité et partenariats
+Si la plateforme propose des événements sponsorisés ou des placements de produits :
+    • les partenariats doivent être identifiables ;
+    • les promesses commerciales doivent être vérifiables ;
+    • les contenus sponsorisés doivent respecter les règles applicables ;
+    • les publicités destinées aux mineurs doivent faire l'objet d'une attention particulière.
+15.11 Contrats et informations légales
+Documents à préparer :
+    • conditions générales d'utilisation ;
+    • politique de confidentialité ;
+    • règles communautaires ;
+    • politique de cadeaux et achats ;
+    • politique de remboursement ;
+    • conditions des créateurs et promoteurs ;
+    • politique de propriété intellectuelle ;
+    • mentions légales ;
+    • procédure de réclamation ;
+    • procédure de suspension et d'appel.
+Ces documents doivent être adaptés aux pays réellement ciblés.
+16. RISQUES PRINCIPAUX ET MESURES DE RÉDUCTION
+16.1 Intégration Unity–Flutter
+Risque :
+    • conflits de cycle de vie ;
+    • mémoire excessive ;
+    • démarrage lent ;
+    • problèmes de rendu ;
+    • taille de l'application.
+Mesures :
+    • réaliser un prototype très tôt ;
+    • tester sur plusieurs téléphones ;
+    • limiter les ressources chargées ;
+    • prévoir un mode graphique simplifié ;
+    • mesurer la consommation mémoire et la batterie.
+16.2 Coût du direct vidéo
+Risque :
+la diffusion à un grand public peut devenir le principal poste de coût variable.
+Mesures :
+    • comparer les fournisseurs ;
+    • mesurer le coût par minute-spectateur ;
+    • tester plusieurs qualités vidéo ;
+    • vérifier les conditions de diffusion et de distribution ;
+    • établir un budget par bataille ;
+    • prévoir des limites et alertes de consommation.
+16.3 Performances 3D
+Risque :
+les téléphones modestes peuvent chauffer, ralentir ou fermer l'application.
+Mesures :
+    • niveau de détail adaptatif ;
+    • limitation des particules ;
+    • textures compressées ;
+    • animations préchargées ;
+    • fréquence d'images adaptable ;
+    • mode accessible ;
+    • tests sur appareils réels.
+16.4 Synchronisation
+Risque :
+les cadeaux, votes et animations peuvent apparaître dans un ordre différent selon les utilisateurs.
+Mesures :
+    • événements identifiés de manière unique ;
+    • horodatage serveur ;
+    • numéros de séquence ;
+    • détection des messages manquants ;
+    • mécanisme de resynchronisation ;
+    • animations indépendantes de la logique financière.
+16.5 Fraude
+Risque :
+votes artificiels, faux paiements, abus de promotions, comptes multiples et manipulation des résultats.
+Mesures :
+    • validation côté serveur ;
+    • limitation de débit ;
+    • idempotence ;
+    • surveillance ;
+    • journaux d'audit ;
+    • mécanismes de suspension ;
+    • procédures de contestation.
+16.6 Modération
+Risque :
+harcèlement, contenus illégaux, atteintes à la vie privée, propos discriminatoires et usurpation d'identité.
+Mesures :
+    • signalement et blocage ;
+    • règles claires ;
+    • outils de modération ;
+    • procédures d'escalade ;
+    • équipe responsable ;
+    • conservation limitée et sécurisée des preuves nécessaires.
+16.7 Dépendance aux plateformes et fournisseurs
+Risque :
+modification des politiques, hausse des prix ou interruption d'un fournisseur.
+Mesures :
+    • abstraction des services ;
+    • contrats vérifiés ;
+    • suivi des changements de politiques ;
+    • stratégie de migration ;
+    • exportabilité des données ;
+    • limitation des dépendances non indispensables.
+16.8 Adoption du marché
+Risque :
+difficulté à recruter les premiers créateurs et à maintenir un public actif.
+Mesures :
+    • pilote avec un petit groupe ;
+    • partenariats avec créateurs locaux ;
+    • calendrier régulier ;
+    • événements thématiques ;
+    • partage social ;
+    • mesure du retour des spectateurs.
+16.9 Dépenses et monétisation
+Risque :
+les coûts vidéo, les commissions, la modération et l'infrastructure peuvent dépasser les revenus.
+Mesures :
+    • suivi du coût par bataille ;
+    • suivi du coût par spectateur-minute ;
+    • tests de prix ;
+    • contrôle des dépenses cloud ;
+    • seuils d'alerte ;
+    • aucun investissement massif avant validation du modèle économique.
+16.10 Risque de conformité
+Risque :
+refus de publication, suspension du compte développeur, litige ou sanction.
+Mesures :
+    • registre des obligations ;
+    • revue juridique avant lancement ;
+    • vérification des politiques des boutiques ;
+    • documentation des paiements ;
+    • procédures de protection des données ;
+    • révision périodique des règles.
+17. CAPACITÉ ET TESTS DE CHARGE
+L'objectif initial est d'étudier la prise en charge d'environ 1 000 spectateurs simultanés par bataille.
+Cette capacité doit être définie précisément :
+    • 1 000 spectateurs vidéo ;
+    • 1 000 connexions temps réel ;
+    • nombre de votes par seconde ;
+    • nombre de cadeaux par seconde ;
+    • nombre de batailles simultanées ;
+    • qualité vidéo moyenne ;
+    • nombre de participants vidéo.
+Ces chiffres ne sont pas interchangeables.
+La vidéo doit être distribuée par le fournisseur spécialisé. Le backend doit surtout gérer les événements métier et les autorisations.
+Les tests doivent simuler :
+    • arrivée soudaine des spectateurs ;
+    • pic de votes ;
+    • pic de cadeaux ;
+    • reconnexions ;
+    • perte de réseau ;
+    • interruption d'un fournisseur ;
+    • messages répétés ;
+    • événements hors ordre ;
+    • charge prolongée.
+Les résultats doivent documenter latence, erreurs, consommation CPU, mémoire, trafic, disponibilité et coût estimé.
+18. MODÈLE ÉCONOMIQUE
+Pistes de revenus à évaluer :
+    1. Vente de cadeaux virtuels.
+    2. Abonnements premium apportant des avantages clairement définis.
+    3. Événements sponsorisés.
+    4. Partenariats commerciaux.
+    5. Services d'organisation d'événements pour les promoteurs, si le marché les justifie.
+Les revenus doivent être distingués du montant brut des achats.
+Le calcul financier doit inclure :
+    • commissions des boutiques ;
+    • taxes applicables ;
+    • frais des fournisseurs de paiement ;
+    • remboursements ;
+    • fraude ;
+    • coût vidéo ;
+    • hébergement ;
+    • stockage et CDN ;
+    • modération ;
+    • support ;
+    • développement et maintenance.
+Aucun partage de revenus avec les créateurs ne doit être promis avant validation des obligations légales, des conditions de la boutique et de la capacité financière du produit.
+19. BUDGET : POSTES À ESTIMER
+Le budget exact ne peut pas être établi sans connaître la taille de l'équipe, le niveau de qualité attendu, les fournisseurs retenus et le volume de diffusion.
+Les postes à chiffrer sont :
+Développement
+    • application Flutter ;
+    • intégration Unity ;
+    • backend ;
+    • tableau de bord ;
+    • système de paiements ;
+    • tests et assurance qualité.
+Création visuelle
+    • identité de marque ;
+    • design UX/UI ;
+    • modélisation 3D ;
+    • animations ;
+    • sons ;
+    • optimisation des ressources.
+Infrastructure
+    • vidéo ;
+    • serveurs ;
+    • base de données ;
+    • stockage ;
+    • CDN ;
+    • supervision ;
+    • sauvegardes.
+Exploitation
+    • modération ;
+    • support utilisateur ;
+    • maintenance ;
+    • sécurité ;
+    • frais juridiques ;
+    • frais administratifs ;
+    • frais de publication des applications.
+Méthode de calcul
+Le coût mensuel doit être estimé selon plusieurs scénarios :
+    • pilote privé ;
+    • 100 spectateurs simultanés ;
+    • 1 000 spectateurs simultanés ;
+    • croissance vers plusieurs batailles simultanées.
+Pour chaque scénario, calculer le coût par bataille et le coût par spectateur-minute. Les tarifs doivent être vérifiés auprès des fournisseurs au moment de la sélection.
+20. PLAN DE DÉVELOPPEMENT
+Les durées ci-dessous sont indicatives et dépendent de l'équipe.
+Phase 1 — Cadrage
+Durée indicative : 1 à 2 semaines.
+Livrables :
+    • cahier des charges validé ;
+    • règles des batailles ;
+    • parcours utilisateur ;
+    • maquettes ;
+    • premières décisions juridiques ;
+    • critères de réussite.
+Phase 2 — Prototype technique
+Durée indicative : 2 à 4 semaines.
+Livrables :
+    • prototype Unity ;
+    • test d'intégration Flutter–Unity ;
+    • test du fournisseur vidéo ;
+    • test sur téléphone modeste ;
+    • mesure de performance et de consommation.
+Cette phase doit précéder les investissements importants dans les effets visuels.
+Phase 3 — Comptes et événements
+Durée indicative : 2 à 4 semaines.
+Livrables :
+    • inscription ;
+    • profils ;
+    • rôles ;
+    • création et publication ;
+    • invitations ;
+    • états des batailles.
+Phase 4 — Direct et interactions
+Durée indicative : 3 à 5 semaines.
+Livrables :
+    • diffusion vidéo ;
+    • votes ;
+    • équipes ;
+    • défis ;
+    • synchronisation ;
+    • résultat officiel.
+Phase 5 — Cadeaux et facturation
+Durée indicative : 3 à 5 semaines.
+Livrables :
+    • catalogue ;
+    • cadeaux gratuits ;
+    • achats de test ;
+    • validation serveur ;
+    • historique ;
+    • animations synchronisées.
+Phase 6 — Pilote
+Durée indicative : 2 à 3 semaines ou davantage.
+Livrables :
+    • tests avec de vrais utilisateurs ;
+    • mesure de la qualité vidéo ;
+    • vérification des paiements ;
+    • traitement des signalements ;
+    • corrections prioritaires.
+Phase 7 — Lancement progressif
+Durée variable.
+Conditions :
+    • revue juridique ;
+    • validation des boutiques ;
+    • tests de charge ;
+    • procédure de support ;
+    • surveillance ;
+    • budget opérationnel ;
+    • plan de réponse aux incidents.
+21. INDICATEURS DE RÉUSSITE
+Produit
+    • nombre de batailles créées ;
+    • proportion de batailles réellement lancées ;
+    • nombre de spectateurs par bataille ;
+    • durée moyenne de visionnage ;
+    • taux de retour des spectateurs ;
+    • taux de participation aux votes ;
+    • nombre d'équipes actives.
+Technique
+    • taux de crash ;
+    • délai de démarrage ;
+    • latence des événements ;
+    • taux de reconnexion réussie ;
+    • qualité vidéo ;
+    • consommation mémoire ;
+    • consommation de données ;
+    • taux de succès des achats.
+Économie
+    • achats par spectateur ;
+    • conversion vers les achats ;
+    • revenu net après frais ;
+    • coût vidéo par bataille ;
+    • coût par spectateur-minute ;
+    • marge après coûts variables ;
+    • taux de remboursement.
+Sécurité et confiance
+    • signalements par heure de direct ;
+    • délai de traitement ;
+    • incidents de paiement ;
+    • tentatives de fraude ;
+    • demandes de suppression ;
+    • incidents de données ;
+    • actions de modération contestées.
+22. CRITÈRES D'ACCEPTATION DU MVP
+Le MVP ne sera pas considéré comme prêt simplement parce que l'application démarre.
+Il devra démontrer que :
+    1. Un promoteur peut créer et publier une bataille.
+    2. Les deux participants peuvent rejoindre la préparation.
+    3. Le direct peut démarrer et se terminer proprement.
+    4. Un spectateur peut regarder sur un appareil compatible.
+    5. Les votes sont calculés côté serveur.
+    6. Les événements d'arène sont synchronisés.
+    7. Un cadeau est enregistré une seule fois.
+    8. Le nom du donateur et le destinataire sont visibles.
+    9. Un achat n'est crédité qu'après validation.
+    10. Les pannes réseau sont traitées de manière contrôlée.
+    11. Les utilisateurs peuvent signaler et bloquer des comptes.
+    12. Les administrateurs disposent des outils nécessaires.
+    13. Les téléphones modestes ont un mode utilisable.
+    14. Les tests de charge correspondent aux objectifs documentés.
+    15. Les politiques de confidentialité, de modération et de paiement sont prêtes.
+    16. Les points juridiques bloquants ont été examinés avant le lancement public.
+23. DÉCISIONS QUI RESTENT À PRENDRE
+Les points suivants doivent être validés avant le démarrage du développement complet :
+    • nom et identité de marque ;
+    • âge minimum et règles applicables aux mineurs ;
+    • catégories de batailles autorisées ;
+    • règles officielles de victoire ;
+    • durée et format des manches ;
+    • rôle exact des cadeaux dans l'arène ;
+    • catalogue et prix des cadeaux ;
+    • règles de remboursement ;
+    • politique relative aux enregistrements ;
+    • fournisseur vidéo ;
+    • architecture finale d'intégration Unity–Flutter ;
+    • hébergement et localisation des données ;
+    • méthode de paiement par plateforme et par pays ;
+    • éventuel modèle de revenus des créateurs ;
+    • pays de lancement ;
+    • budget disponible ;
+    • taille de l'équipe ;
+    • calendrier de lancement.
+24. PLAN D'ACTION IMMÉDIAT
+L'ordre de travail recommandé est le suivant :
+Étape 1 : valider les règles métier et les parcours utilisateurs.
+Étape 2 : produire les maquettes des écrans essentiels.
+Étape 3 : construire une arène Unity simple mais représentative de l'identité visuelle.
+Étape 4 : tester l'intégration Flutter–Unity sur plusieurs téléphones.
+Étape 5 : comparer les fournisseurs vidéo et estimer les coûts réels.
+Étape 6 : construire le backend, les comptes et la gestion des batailles.
+Étape 7 : intégrer les votes, les équipes et les cadeaux.
+Étape 8 : intégrer les achats dans le respect des règles de facturation.
+Étape 9 : réaliser un pilote fermé.
+Étape 10 : effectuer les tests de sécurité, de conformité, de charge et de rentabilité avant le lancement public.
+25. SOURCES OFFICIELLES À CONSULTER POUR LA CONFORMITÉ
+Les politiques peuvent évoluer. Elles devront être vérifiées à nouveau avant chaque publication importante.
+    • APDP du Bénin — textes et protection des données : https://archive.apdp.bj/lois/
+    • APDP — droits des personnes : https://archive.apdp.bj/proteger/
+    • Google Play — politique de paiement : https://support.google.com/googleplay/android-developer/answer/9858738?hl=fr
+    • Apple — directives de vérification des applications : https://developer.apple.com/app-store/review/guidelines/fr/
+    • Apple — préparation à la vérification : https://developer.apple.com/app-store/review/
+La consultation de ces sources ne remplace pas une revue juridique de l'application et de ses flux financiers réels.
+
+CONCLUSION
+Le projet vise à construire une plateforme de batailles live 3D combinant diffusion vidéo, compétition entre créateurs, cadeaux spectaculaires, votes et participation communautaire.
+Sa réussite dépendra de cinq conditions :
+    1. Une expérience immédiatement compréhensible.
+    2. Une identité visuelle originale et cohérente.
+    3. Une vidéo stable et une 3D adaptée aux téléphones disponibles.
+    4. Une gestion rigoureuse des votes, des transactions et de la modération.
+    5. Un modèle économique compatible avec les coûts réels et les obligations applicables.
+Le MVP doit d'abord prouver qu'une bataille complète fonctionne : deux créateurs, un public, une arène évolutive, des votes, des cadeaux et un résultat fiable.
+Les fonctionnalités avancées seront ajoutées progressivement, après validation des performances, des coûts, de l'adoption et de la conformité.
+Ce document constitue la base de travail du projet. Il devra être complété par des maquettes, un modèle de données détaillé, des spécifications d'API, un budget chiffré et une revue juridique avant le lancement.

@@ -1,0 +1,54 @@
+Crée une seule image au format paysage 3:2 (1536 × 1024) : une planche de présentation d'interface d'application mobile, comme celles qu'on montre sur Dribbble ou Behance. Uniquement l'image, pas de code.
+
+LE PROJET
+ARÈNE est une application mobile de réseau social où le public vote gratuitement pour départager des créateurs de talent (chant, danse, humour, mode, cuisine). Marché : le Bénin, en Afrique de l'Ouest. Ambiance : une soirée de gala dans un stade, la nuit.
+
+LA COMPOSITION
+- 10 écrans de smartphone Android vus de face, de même taille, côte à côte en 2 rangées de 5. Cadres de téléphone fins, aux bords légèrement lumineux en bleu.
+- Sous chaque téléphone, un titre court en blanc, numéroté (« 1. Défis », « 2. Défis, suite »…).
+- En haut à gauche de la planche : le logo « ARÈNE » en grandes lettres blanches épaisses, avec une petite couronne orange au-dessus du A, et le slogan « Le réseau social où le public décide ».
+- Fond de la planche : bleu nuit profond, avec un léger halo bleu.
+
+LE STYLE DES ÉCRANS
+- Thème sombre néon. Fond des écrans bleu nuit presque noir (#020C18). Cartes aux coins arrondis, bleu marine (#071A2C), avec des contours fins (#173352). Texte blanc (#F5F7FA) et gris-bleu (#93A4B8).
+- Orange vif (#F25F14) pour les boutons d'action et le bouton + central. Bleu électrique (#2489E8) pour le « camp Bleu ». Or (#FFC23D) seulement pour les trophées, les coupes et le gagnant.
+- Lueurs néon douces, icônes 3D brillantes, photos réalistes de jeunes créateurs béninois (hommes et femmes) en action : au micro, en train de danser. Typographie moderne sans empattement, titres en gras.
+- Chaque écran a une barre d'état (9:41) et, en bas, une barre de navigation de 5 icônes avec leur nom : Accueil, Duels, + (dans un cercle orange), Défis, Profil. Seuls les écrans 3, 4 et 5 (la cérémonie) sont en plein écran, sans barre du bas.
+- À côté du nom d'un créateur, un petit bouclier orange. Jamais de coche bleue « vérifié ».
+
+LES 10 ÉCRANS (textes exacts, en français, courts)
+1. Défis :
+   - une carte « Défi flash · 7 min », « Ta meilleure danse sur Gbê », bouton orange « Relever le défi » ;
+   - « Quêtes du jour » : 3 lignes avec des barres de progression (« Voter 3/3 », « Pronostiquer 1/2 », « Partager 0/1 ») ;
+   - « Série : 12 jours », avec une icône de flamme, et « 2 gels ».
+2. Défis, suite :
+   - une carte photo « Rendez-vous du dimanche · 18 h », thème « Ton plus beau coucher de soleil » ;
+   - une carte « Choisis ton camp » coupée en deux : moitié orange « Team Afrobeats », moitié bleue « Team Zinli », avec « VS » au centre.
+3. Cérémonie, les nominés :
+   - « Le verdict, présenté par », puis un rectangle « VOTRE MARQUE » ;
+   - les photos des deux finalistes : Zenith (lumière orange) et Nova (lumière bleue) ;
+   - « Le Jury du Peuple a choisi », avec 7 petits avatars ronds.
+4. Cérémonie, dans l'ombre : un écran presque noir, deux silhouettes, un faisceau de lumière dorée qui en éclaire une, un doigt posé sur l'écran, et le texte « Garde le doigt sur ton favori ».
+5. Cérémonie, le verdict :
+   - un éclair, « NOVA » en grandes lettres dorées, la photo de Nova qui crie de joie avec l'étiquette « Réaction en direct » ;
+   - des confettis dorés ;
+   - « Il a manqué 214 voix à Zenith ».
+6. Profil, ma vitrine :
+   - un avatar rond, le nom « MayaStyle » avec le bouclier orange, le titre « Oracle des batailles » ;
+   - une vitrine noire éclairée comme une bijouterie, avec 3 coupes dorées et leurs étiquettes : « Vainqueur de bataille », « Coupe des supporters », « Champion de saison ».
+7. Profil, mes badges :
+   - une grille de 9 badges 3D : 3 boucliers, 3 médailles rondes, 3 étoiles ;
+   - sous chacun, un petit pourcentage (« 1,2 % ») ;
+   - 3 badges grisés, avec un cadenas.
+8. Badge gagné : sur un fond noir, une médaille dorée brille au centre, traversée par un rayon de lumière, avec « +1 badge » et « Voix décisive ».
+9. Saisons :
+   - « Saison 1 · Les Voix de Cotonou » ;
+   - un arbre de tournoi : 8 avatars, puis 4, puis 2, puis un trophée doré ;
+   - « Classement des tribus », sur 3 lignes.
+10. Boutique :
+   - le solde « 4 250 crédits » ;
+   - une grille de 9 cadeaux en icônes 3D, chacun avec son nom et son prix : « Applaudissements · Gratuit », « Tambour · 50 FCFA », « Flamme · 100 FCFA », « Projecteur · 200 FCFA », « Ola · 500 FCFA », « Écharpe · 1 000 FCFA », « Couronne · 2 000 FCFA », « Trophée d'or · 5 000 FCFA », « Grande Arène · 10 000 FCFA » ;
+   - en bas : « Les cadeaux font vibrer l'arène, jamais gagner ».
+
+À ÉVITER
+Aucune coche bleue « vérifié », aucun logo d'une autre application, aucun cadeau en forme de cœur, de rose, de lion ou de galaxie, aucun pourcentage de vote, aucun texte en anglais.

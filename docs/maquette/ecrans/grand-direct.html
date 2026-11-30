@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arène · Grand direct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="../socle/config.js"></script>
+<link rel="stylesheet" href="../socle/socle.css">
+<script src="../socle/socle.js" defer></script>
+<style>
+  .telephone { isolation: isolate; }
+  .stage {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+  }
+  .stage-glow {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+  .live-top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 4;
+    display: grid;
+    gap: 10px;
+    padding: calc(12px + env(safe-area-inset-top)) 12px 12px;
+  }
+  .live-row {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+  .live-pill {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .live-dot { height: 6px; width: 6px; flex: none; border-radius: 50%; }
+  .round-label { margin-left: auto; font-size: 13px; font-weight: 700; text-align: right; }
+  .viewers { white-space: nowrap; }
+  .scoreboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    border: 1px solid;
+    border-radius: 16px;
+    padding: 9px 10px;
+  }
+  .score-side {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .score-side:last-child { justify-content: flex-end; }
+  .score-value { font-family: "IBM Plex Mono", monospace; font-size: 20px; }
+  .vote-hidden { max-width: 66px; text-align: center; }
+  .scene-creator {
+    position: absolute;
+    inset: 29% 0 30%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    transition: filter 250ms ease;
+  }
+  .scene-creator.is-lit { filter: brightness(1.2); }
+  .creator-caption {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    transform: translateX(-50%);
+  }
+  .energy-rail {
+    position: absolute;
+    z-index: 2;
+    top: 37%;
+    display: grid;
+    width: 66px;
+    justify-items: center;
+    gap: 8px;
+    border-radius: 18px;
+    padding: 10px 6px;
+    transition: box-shadow 220ms ease, background 220ms ease;
+  }
+  .energy-rail.a { left: 8px; }
+  .energy-rail.b { right: 8px; }
+  .energy-rail.is-lit { outline: 2px solid currentColor; }
+  .energy-name { font-family: "Barlow Condensed", sans-serif; font-size: 12px; font-weight: 700; text-align: center; }
+  .energy-track {
+    position: relative;
+    width: 10px;
+    height: 154px;
+    border-radius: 999px;
+  }
+  .energy-fill {
+    position: absolute;
+    inset: auto 0 0;
+    height: 24%;
+    border-radius: inherit;
+    transition: height 220ms ease;
+  }
+  .energy-mark {
+    position: absolute;
+    left: 50%;
+    height: 2px;
+    width: 18px;
+    transform: translateX(-50%);
+  }
+  .energy-mark[data-level="25"] { bottom: 25%; }
+  .energy-mark[data-level="50"] { bottom: 50%; }
+  .energy-mark[data-level="75"] { bottom: 75%; }
+  .energy-mark[data-level="100"] { bottom: 100%; }
+  .energy-mark::after {
+    position: absolute;
+    top: -7px;
+    left: 18px;
+    content: attr(data-level);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+  }
+  .energy-value { font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+  .live-bottom {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 5;
+    display: grid;
+    gap: 8px;
+    padding: 36px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .phase-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .neutral-action {
+    min-height: 44px;
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .reaction-row { display: flex; justify-content: center; gap: 7px; }
+  .reaction-button {
+    min-height: 40px;
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .action-feedback { min-height: 18px; text-align: center; }
+  .gift-panel {
+    position: absolute;
+    z-index: 8;
+    inset: auto 0 0;
+    max-height: 72%;
+    overflow-y: auto;
+    border: 1px solid;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .gift-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+  .gift-select {
+    min-height: 44px;
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+  }
+  .vote-panel {
+    display: grid;
+    gap: 8px;
+    border: 1px solid;
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .vote-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .vote-button {
+    min-height: 52px;
+    border: 1px solid;
+    border-radius: 14px;
+    padding: 8px 4px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .vote-button.a, .vote-button.b { box-shadow: inset 0 0 0 1px currentColor; }
+  .vote-button:disabled { opacity: .55; }
+  .vote-meter { height: 4px; overflow: hidden; border-radius: 999px; }
+  .vote-meter-fill { width: 100%; height: 100%; transition: width 250ms linear; }
+  [hidden] { display: none !important; }
+  @media (max-height: 720px) {
+    .live-top { gap: 6px; padding-top: calc(8px + env(safe-area-inset-top)); }
+    .scoreboard { padding: 6px 8px; }
+    .scene-creator { inset-block: 27% 32%; }
+    .energy-rail { top: 39%; }
+    .energy-track { height: 118px; }
+    .live-bottom { gap: 5px; padding-top: 24px; }
+    .reaction-button { min-height: 36px; }
+  }
+</style>
+</head>
+<body>
+<main class="telephone">
+  <div class="scene scene-a stage" aria-hidden="true"></div>
+  <div class="stage-glow bg-gradient-to-b from-abysse via-abysse/80 to-abysse" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-y-0 left-0 z-[-1] w-1/4 bg-gradient-to-r from-camp-a/20 to-transparent" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 z-[-1] w-1/4 bg-gradient-to-l from-camp-b/20 to-transparent" aria-hidden="true"></div>
+
+  <header class="live-top bg-gradient-to-b from-abysse via-abysse/80 to-transparent">
+    <div class="live-row">
+      <a href="fil-des-duels.html" class="grid h-11 w-11 flex-none place-items-center rounded-full border border-ligne bg-abysse/80 text-ivoire" aria-label="Retour au fil des duels">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </a>
+      <span class="live-pill rounded-md bg-erreur font-titre text-xs font-bold uppercase tracking-widest text-abysse"><span class="live-dot" aria-hidden="true"></span>En direct</span>
+      <span class="viewers inline-flex items-center gap-1 rounded-md bg-abysse/80 px-2 py-1 font-chiffre text-xs text-ivoire"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg><span id="viewer-count">12 418</span></span>
+      <span class="round-label text-gris">Manche 2 sur 3</span>
+    </div>
+    <div class="scoreboard border-ligne bg-abysse/80" aria-label="Points des manches, indépendants de l'énergie et du vote caché">
+      <div class="score-side text-camp-a"><arene-avatar nom="Sèna" camp="a" taille="28"></arene-avatar><span>Sèna</span><strong class="score-value text-ivoire">1</strong></div>
+      <span class="vote-hidden font-titre text-xs font-semibold uppercase tracking-wide text-gris">Vote<br>caché</span>
+      <div class="score-side text-camp-b"><strong class="score-value text-ivoire">0</strong><span>Bio</span><arene-avatar nom="Bio" camp="b" taille="28"></arene-avatar></div>
+    </div>
+    <p class="text-center text-xs text-gris">Points des manches · l’énergie ne change jamais le résultat.</p>
+  </header>
+
+  <section class="scene-creator" id="creator-scene" aria-label="Passage de Sèna">
+    <div class="flex flex-col items-center gap-3">
+      <arene-avatar nom="Sèna" camp="a" taille="104"></arene-avatar>
+      <span class="rounded-full bg-abysse/80 px-4 py-2 font-titre text-xl font-bold uppercase tracking-wider text-ivoire">Sèna <arene-emblem rang="createur"></arene-emblem></span>
+    </div>
+    <span class="creator-caption rounded-xl bg-abysse/80 px-4 py-2 text-sm text-ivoire" id="pass-caption">Passage de Sèna · 2 min</span>
+  </section>
+
+  <aside class="energy-rail a rounded-carte bg-abysse/80 text-camp-a" id="rail-a" aria-label="Énergie du camp de Sèna">
+    <arene-avatar nom="Sèna" camp="a" taille="32"></arene-avatar>
+    <span class="energy-name text-camp-a">Tribu Sèna</span>
+    <div class="energy-track a bg-ligne text-camp-a" role="meter" aria-label="Énergie de la tribu Sèna" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24" id="meter-a">
+      <span class="energy-fill bg-camp-a" id="energy-a-fill" style="height:24%"></span>
+      <span class="energy-mark text-gris" data-level="25"></span><span class="energy-mark text-gris" data-level="50"></span><span class="energy-mark text-gris" data-level="75"></span><span class="energy-mark text-gris" data-level="100"></span>
+    </div>
+    <span class="energy-value text-camp-a" id="energy-a-value">24 %</span>
+  </aside>
+  <aside class="energy-rail b rounded-carte bg-abysse/80 text-camp-b" id="rail-b" aria-label="Énergie du camp de Bio">
+    <arene-avatar nom="Bio" camp="b" taille="32"></arene-avatar>
+    <span class="energy-name text-camp-b">Tribu Bio</span>
+    <div class="energy-track b bg-ligne text-camp-b" role="meter" aria-label="Énergie de la tribu Bio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" id="meter-b">
+      <span class="energy-fill bg-camp-b" id="energy-b-fill" style="height:48%"></span>
+      <span class="energy-mark text-gris" data-level="25"></span><span class="energy-mark text-gris" data-level="50"></span><span class="energy-mark text-gris" data-level="75"></span><span class="energy-mark text-gris" data-level="100"></span>
+    </div>
+    <span class="energy-value text-camp-b" id="energy-b-value">48 %</span>
+  </aside>
+
+  <footer class="live-bottom bg-gradient-to-t from-abysse via-abysse/95 to-transparent">
+    <div class="phase-line">
+      <span id="phase-label">Passage de Sèna</span>
+      <span class="font-chiffre text-sm text-gris" id="phase-time">02:00</span>
+    </div>
+    <p class="action-feedback text-sm text-gris" role="status" aria-live="polite" id="feedback">L’arène vibre avec la foule.</p>
+    <section class="vote-panel border-ligne bg-surface" id="vote-panel" aria-label="Vote gratuit" hidden>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-titre text-lg font-bold uppercase tracking-wide">Vote ouvert · 60 s</h2>
+        <span class="font-chiffre text-sm text-gris" id="vote-timer">60 s</span>
+      </div>
+      <div class="vote-meter bg-ligne" aria-hidden="true"><div class="vote-meter-fill bg-ivoire" id="vote-meter-fill"></div></div>
+      <div class="vote-options">
+        <button type="button" class="vote-button a border-ligne bg-relief text-camp-a" data-vote="a" aria-label="Voter gratuitement pour Sèna"><span class="block">Sèna</span><span class="text-xs font-normal text-ivoire">Voter · gratuit</span></button>
+        <button type="button" class="vote-button b border-ligne bg-relief text-camp-b" data-vote="b" aria-label="Voter gratuitement pour Bio"><span class="block">Bio</span><span class="text-xs font-normal text-ivoire">Voter · gratuit</span></button>
+      </div>
+      <p class="text-sm text-gris" id="vote-count">12 418 votants · aucun résultat avant le moment de vérité.</p>
+    </section>
+    <div class="action-grid" id="passage-actions">
+      <button type="button" class="neutral-action border-ligne bg-relief text-ivoire" data-energy="a">Tambour · Sèna</button>
+      <button type="button" class="neutral-action border-ligne bg-relief text-ivoire" data-energy="b">Tambour · Bio</button>
+      <button type="button" class="neutral-action border-ligne bg-relief text-ivoire" id="sponsor-gift">Cadeau gratuit du sponsor</button>
+      <button type="button" class="neutral-action border-ligne bg-relief text-ivoire" id="open-gifts">Cadeaux · soutien</button>
+      <button type="button" class="neutral-action col-span-2 border-ligne bg-ivoire text-nuit" id="open-vote">Passer au vote</button>
+    </div>
+    <div class="reaction-row" id="reactions" role="group" aria-label="Réactions prédéfinies">
+      <button type="button" class="reaction-button border-ligne bg-surface text-ivoire">Bravo</button>
+      <button type="button" class="reaction-button border-ligne bg-surface text-ivoire">Waouh</button>
+      <button type="button" class="reaction-button border-ligne bg-surface text-ivoire">Encore&nbsp;!</button>
+    </div>
+    <p class="text-center text-xs text-gris">Le palier 100 % exige assez de supporters différents. Le soutien ne change jamais les points.</p>
+    <div id="truth-message" class="hidden rounded-xl border border-ligne bg-surface p-3 text-center" role="status" hidden>
+      <p class="font-titre text-lg font-bold text-ivoire" id="vote-confirmation"></p>
+      <p class="mt-1 text-sm text-gris">Moment de vérité dans un instant.</p>
+      <a href="ceremonie.html" class="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-ivoire px-5 font-titre font-bold uppercase tracking-wide text-nuit">Voir la cérémonie</a>
+    </div>
+  </footer>
+
+  <section class="gift-panel border-ligne bg-surface shadow-xl" id="gift-panel" aria-labelledby="gift-title" hidden>
+    <div class="mb-3 flex items-center justify-between gap-3">
+      <div><p class="font-titre text-xs font-semibold uppercase tracking-widest text-gris">Soutenir la tribune</p><h2 id="gift-title" class="font-titre text-2xl font-bold text-ivoire">Cadeaux</h2></div>
+      <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-ligne text-ivoire" id="close-gifts" aria-label="Fermer les cadeaux">×</button>
+    </div>
+    <p class="mb-3 text-sm text-gris">L’effet sur l’énergie et le prix sont affichés avant l’envoi. Aucun cadeau ne change les points ni le vote.</p>
+    <div class="grid gap-3">
+      <div class="gift-item rounded-xl border border-ligne bg-abysse p-3">
+        <div><p class="font-bold text-ivoire">Tambour de la tribune · Sèna</p><p class="text-sm text-gris">+5 % énergie · 500 FCFA</p></div>
+        <button type="button" class="gift-select border-camp-a bg-surface text-ivoire" data-gift="a" data-amount="5">Envoyer</button>
+      </div>
+      <div class="gift-item rounded-xl border border-ligne bg-abysse p-3">
+        <div><p class="font-bold text-ivoire">Tambour de la tribune · Bio</p><p class="text-sm text-gris">+5 % énergie · 500 FCFA</p></div>
+        <button type="button" class="gift-select border-camp-b bg-surface text-ivoire" data-gift="b" data-amount="5">Envoyer</button>
+      </div>
+      <p class="rounded-xl border border-ligne p-3 text-sm text-ivoire">Les cadeaux font vibrer l’arène, mais ne font jamais gagner. Le vainqueur est décidé par le vote gratuit du public.</p>
+      <p class="text-center text-xs text-gris">Maquette : aucun paiement réel n’est effectué.</p>
+    </div>
+  </section>
+</main>
+<script>
+  const energy = { a: 24, b: 48 };
+  const milestones = [25, 50, 75, 100];
+  let voteTimer;
+  let remaining = 60;
+  let voted = false;
+
+  function setFeedback(message) {
+    document.querySelector("#feedback").textContent = message;
+  }
+
+  function updateEnergy(side, amount) {
+    const previous = energy[side];
+    energy[side] = Math.min(99, previous + amount);
+    document.querySelector(`#energy-${side}-fill`).style.height = `${energy[side]}%`;
+    document.querySelector(`#energy-${side}-value`).textContent = `${Math.round(energy[side])} %`;
+    document.querySelector(`#meter-${side}`).setAttribute("aria-valuenow", String(Math.round(energy[side])));
+    const creator = side === "a" ? "Sèna" : "Bio";
+    const threshold = milestones.find((level) => previous < level && energy[side] >= level);
+    if (threshold) {
+      const rail = document.querySelector(`#rail-${side}`);
+      rail.classList.add("is-lit");
+      rail.classList.add("bg-relief");
+      document.querySelector("#creator-scene").classList.add("is-lit");
+      setFeedback(`Palier ${threshold} % franchi : la tribune de ${creator} s’illumine.`);
+      window.setTimeout(() => {
+        rail.classList.remove("is-lit");
+        rail.classList.remove("bg-relief");
+        document.querySelector("#creator-scene").classList.remove("is-lit");
+      }, 1200);
+      return;
+    }
+    if (previous < 99 && energy[side] === 99) {
+      setFeedback(`Palier 100 % : il faut assez de supporters différents pour la tribune de ${creator}. Les points ne changent pas.`);
+      return;
+    }
+    setFeedback(`Énergie de la tribu ${creator} : ${Math.round(energy[side])} %. Les points ne changent pas.`);
+  }
+
+  document.querySelectorAll("[data-energy]").forEach((button) => {
+    button.addEventListener("click", () => updateEnergy(button.dataset.energy, 2));
+  });
+
+  document.querySelector("#sponsor-gift").addEventListener("click", () => {
+    updateEnergy("a", 5);
+    setFeedback("Cadeau gratuit du sponsor envoyé à la tribu Sèna. Aucun effet sur les points.");
+  });
+
+  document.querySelector("#open-gifts").addEventListener("click", () => {
+    document.querySelector("#gift-panel").hidden = false;
+  });
+  document.querySelector("#close-gifts").addEventListener("click", () => {
+    document.querySelector("#gift-panel").hidden = true;
+  });
+  document.querySelectorAll("[data-gift]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelector("#gift-panel").hidden = true;
+      updateEnergy(button.dataset.gift, Number(button.dataset.amount));
+      setFeedback(`Soutien de ${button.previousElementSibling.querySelector("p").textContent} envoyé. L’énergie monte, le score ne bouge pas. Aucun paiement réel.`);
+    });
+  });
+
+  document.querySelectorAll(".reaction-button").forEach((button) => {
+    button.addEventListener("click", () => setFeedback(`Réaction « ${button.textContent.trim()} » envoyée à l’arène.`));
+  });
+
+  function openVote() {
+    document.querySelector("#passage-actions").hidden = true;
+    document.querySelector("#reactions").hidden = true;
+    document.querySelector("#vote-panel").hidden = false;
+    document.querySelector("#phase-label").textContent = "Vote ouvert, 60 s";
+    document.querySelector("#phase-time").textContent = "01:00";
+    setFeedback("Vote gratuit : le résultat reste caché jusqu’au moment de vérité.");
+    voteTimer = window.setInterval(() => {
+      remaining -= 1;
+      document.querySelector("#vote-timer").textContent = `${remaining} s`;
+      document.querySelector("#phase-time").textContent = `00:${String(remaining).padStart(2, "0")}`;
+      document.querySelector("#vote-meter-fill").style.width = `${remaining / 60 * 100}%`;
+      if (remaining <= 0) {
+        window.clearInterval(voteTimer);
+        document.querySelector("#vote-panel").hidden = true;
+        if (!voted) setFeedback("Le vote est fermé. Le résultat reste caché jusqu’au moment de vérité.");
+      }
+    }, 1000);
+  }
+  document.querySelector("#open-vote").addEventListener("click", openVote);
+
+  document.querySelectorAll("[data-vote]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (voted) return;
+      voted = true;
+      window.clearInterval(voteTimer);
+      const creator = button.dataset.vote === "a" ? "Sèna" : "Bio";
+      document.querySelectorAll("[data-vote]").forEach((choice) => {
+        choice.disabled = true;
+        choice.setAttribute("aria-pressed", String(choice === button));
+      });
+      document.querySelector("#vote-panel").hidden = true;
+      document.querySelector("#vote-confirmation").textContent = `Voix enregistrée pour ${creator}.`;
+      document.querySelector("#truth-message").classList.remove("hidden");
+      document.querySelector("#truth-message").hidden = false;
+      document.querySelector("#phase-label").textContent = "Vote enregistré";
+      document.querySelector("#phase-time").textContent = "";
+      setFeedback("Merci d’avoir voté. Aucun score ni résultat n’est dévoilé avant le verdict.");
+    });
+  });
+</script>
+</body>
+</html>

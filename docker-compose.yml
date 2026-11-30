@@ -1,0 +1,19 @@
+# Base de développement : docker compose up -d db
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: arene
+      POSTGRES_PASSWORD: arene
+      POSTGRES_DB: arene
+    ports:
+      - "5435:5432"
+    volumes:
+      - arene-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arene"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  arene-db:

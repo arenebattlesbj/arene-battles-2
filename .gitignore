@@ -1,0 +1,59 @@
+# Node
+node_modules/
+dist/
+.next/
+.turbo/
+*.log
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android
+.gradle/
+local.properties
+*.jks
+*.keystore
+
+# Unity
+apps/arena/[Ll]ibrary/
+apps/arena/[Tt]emp/
+apps/arena/[Oo]bj/
+apps/arena/[Bb]uild/
+apps/arena/[Bb]uilds/
+apps/arena/[Ll]ogs/
+apps/arena/[Uu]ser[Ss]ettings/
+apps/arena/*.csproj
+apps/arena/*.sln
+apps/arena/*.slnx
+apps/arena/Captures/
+apps/arena/.vscode/
+apps/arena/.utmp/
+
+# Blender
+*.blend1
+art/blender/out/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Next.js (apps/regie)
+apps/regie/next-env.d.ts
+*.tsbuildinfo
+
+# Arène Unity exportée pour Flutter (ArenaBuild.FlutterLibrary)
+apps/mobile/android/unityLibrary/
+apps/mobile/android/Il2CppBackup/
+
+# Cache de Python
+__pycache__/
+*.pyc

@@ -1,0 +1,1511 @@
+<title>Arène, prototype de l'app</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Un guide à gauche, l'application au centre dans un téléphone (plein écran sur téléphone).
+   Palette « nuit de stade » d'Arène (D-017), sombre et assumée : interface ivoire et neutre,
+   orange et bleu pour les deux côtés d'un duel, or pour les verdicts et la gloire. */
+:root {
+  color-scheme: dark;
+  --night: #10121B;
+  --deep: #0A0B11;
+  --surface: #1A1D2A;
+  --raised: #232739;
+  --line: #2C3042;
+  --ivory: #F5F0E6;
+  --muted: #A3A6B5;
+  --side-a: #F29A38;
+  --side-b: #4BA3F2;
+  --gold: #F2C14E;
+  --ok: #3FBF8F;
+  --err: #FF6B5E;
+  --bezel: #050609;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--deep); color: var(--ivory); font: 15px/1.5 var(--body); }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+.page { max-width: 1100px; margin: 0 auto; padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 400px) auto; gap: 56px; justify-content: center; align-items: start; }
+
+/* Guide */
+.guide { display: grid; gap: 22px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); }
+.eyebrow { font: 600 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.guide h1 { font: 800 clamp(40px, 5vw, 60px)/.9 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.guide p { margin: 0; color: var(--muted); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump button { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font: 600 14px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.jump button:hover { border-color: var(--ivory); }
+.why { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.why li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+.why li b { display: block; color: var(--ivory); }
+.why .k { font: 700 22px/1 var(--display); color: var(--gold); }
+.dna { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+.dna b { color: var(--ivory); }
+
+/* Téléphone */
+.device { width: 384px; border: 10px solid var(--bezel); border-radius: 46px; box-shadow: 0 0 0 1px var(--line), 0 50px 80px -50px #000; overflow: hidden; position: relative; }
+.device::before { content: ""; position: absolute; top: 9px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 12px; background: var(--bezel); z-index: 60; }
+.screen { position: relative; height: 790px; overflow: hidden; background: var(--night); isolation: isolate; }
+.scr { position: absolute; inset: 0 0 64px 0; overflow: hidden; }
+.scr.full { inset: 0; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding: 46px 16px 24px; display: grid; gap: 18px; align-content: start; }
+.scroll::-webkit-scrollbar, .feed::-webkit-scrollbar { display: none; }
+canvas.stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.h-title { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.chip { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font: 600 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ivory); color: var(--night); border-color: var(--ivory); }
+.btn { background: var(--ivory); color: var(--night); border-radius: 12px; padding: 12px 14px; font: 700 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+.btn.ghost { background: color-mix(in srgb, var(--night) 55%, transparent); color: var(--ivory); border: 1px solid color-mix(in srgb, var(--ivory) 35%, transparent); }
+.btn.gold { background: transparent; color: var(--ivory); border: 1px solid var(--gold); }
+.btn.done { background: transparent; color: var(--ok); border: 1px solid var(--ok); }
+.sub { color: var(--muted); font-size: 13px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.a { background: var(--side-a); } .dot.b { background: var(--side-b); }
+.av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 800 18px/1 var(--display); color: var(--ivory); background: radial-gradient(circle at 35% 30%, var(--raised), var(--deep)); border: 2px solid var(--line); }
+.av.a { border-color: var(--side-a); } .av.b { border-color: var(--side-b); } .av.gold { border-color: var(--gold); }
+.av.sm { width: 30px; height: 30px; font-size: 14px; }
+.av.lg { width: 64px; height: 64px; font-size: 28px; }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--err); color: var(--deep); font: 700 12px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; }
+.live-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--deep); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* Barre de navigation */
+.nav { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: color-mix(in srgb, var(--night) 94%, transparent); border-top: 1px solid var(--line); z-index: 40; }
+.nav button { display: grid; justify-items: center; gap: 3px; font: 600 11px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.nav button[aria-current="page"] { color: var(--ivory); }
+.nav svg { width: 22px; height: 22px; }
+.nav .plus { width: 46px; height: 34px; border-radius: 10px; background: var(--ivory); color: var(--night); display: grid; place-items: center; margin: 0 auto; }
+.nav .plus svg { width: 20px; height: 20px; }
+
+/* Fil */
+.feed { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.card { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.feed-top { position: absolute; top: 0; left: 0; right: 0; z-index: 30; padding: 40px 14px 18px; display: flex; justify-content: center; gap: 18px; background: linear-gradient(var(--night) 20%, transparent); pointer-events: none; }
+.feed-top > * { pointer-events: auto; }
+.feed-top .tab { font: 700 16px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; border-bottom: 2px solid transparent; }
+.feed-top .tab[aria-pressed="true"] { color: var(--ivory); border-color: var(--ivory); }
+.bell { position: absolute; right: 14px; top: 36px; width: 34px; height: 34px; display: grid; place-items: center; }
+.bell svg { width: 22px; height: 22px; }
+.bell .badge { position: absolute; top: 2px; right: 1px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--err); color: var(--deep); font: 700 10px/16px var(--body); text-align: center; padding: 0 4px; }
+.shade-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 64px 16px 14px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 92%, transparent) 45%); display: grid; gap: 8px; z-index: 5; }
+.shade-bottom .who { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.big-title { font: 800 30px/.95 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.rail { position: absolute; right: 8px; bottom: 96px; z-index: 6; display: grid; gap: 16px; justify-items: center; }
+.rail button { display: grid; justify-items: center; gap: 3px; font: 600 12px/1 var(--display); }
+.rail .ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--night) 60%, transparent); }
+.rail svg { width: 22px; height: 22px; }
+.follow { position: relative; }
+.follow::after { content: "+"; position: absolute; bottom: -6px; left: 50%; margin-left: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--ivory); color: var(--night); font: 800 14px/18px var(--body); text-align: center; }
+.follow.on::after { content: "✓"; background: var(--ok); }
+
+/* Duel */
+.half { position: absolute; left: 0; right: 0; height: 50%; display: block; width: 100%; text-align: left; overflow: hidden; }
+.half.top { top: 0; } .half.bottom { bottom: 0; }
+.half .lab { position: absolute; left: 14px; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; }
+.half .lab { bottom: 16px; }
+.half .lab b { font: 800 20px/1 var(--display); text-transform: uppercase; display: block; }
+.half .lab span { font-size: 12px; color: var(--muted); }
+.half .pct { position: absolute; right: 64px; z-index: 3; font: 800 54px/1 var(--display); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+.half .pct { bottom: 10px; }
+.duel.voted .pct { opacity: 1; transform: none; }
+.half .fill { position: absolute; left: 0; bottom: 0; top: 0; width: 0; z-index: 2; opacity: .18; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.half.top .fill { background: var(--side-a); } .half.bottom .fill { background: var(--side-b); }
+.half .mine { position: absolute; right: 64px; z-index: 3; font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--ivory); border-radius: 4px; padding: 3px 6px; }
+.half .mine { bottom: 70px; }
+.vs { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 8; width: 54px; height: 54px; border-radius: 50%; background: var(--night); border: 2px solid var(--ivory); display: grid; place-items: center; font: 800 20px/1 var(--display); }
+.duel-q { position: absolute; left: 14px; right: 64px; top: 84px; z-index: 8; display: grid; gap: 4px; }
+.duel-q .q { font: 800 26px/.98 var(--display); text-transform: uppercase; text-shadow: 0 2px 16px #000; }
+.duel-q .sub { text-shadow: 0 1px 6px #000; }
+.duel-hint { position: absolute; left: 0; right: 0; top: 50%; margin-top: 32px; padding: 0 16px; text-align: center; z-index: 8; font: 600 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.duel.voted .duel-hint { color: var(--ok); }
+.half::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 55%, color-mix(in srgb, var(--night) 70%, transparent)); }
+
+/* Saisons */
+.season-hero { position: relative; border-radius: 16px; overflow: hidden; min-height: 196px; display: grid; align-content: end; padding: 16px; border: 1px solid var(--line); }
+.season-hero > *:not(canvas) { position: relative; z-index: 2; }
+.vsrow { display: flex; align-items: center; gap: 10px; }
+.vsrow .n { font: 800 22px/1 var(--display); text-transform: uppercase; }
+.vsrow .x { color: var(--muted); font: 700 14px var(--display); }
+.count { font: 500 22px/1 var(--mono); letter-spacing: -.02em; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pron { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pron button { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; align-items: center; gap: 8px; justify-content: center; font: 700 15px/1 var(--display); text-transform: uppercase; background: color-mix(in srgb, var(--night) 60%, transparent); }
+.pron button[aria-pressed="true"] { border-color: var(--ivory); background: var(--surface); }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; }
+.sec-h h3 { font: 700 18px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+.bracket { display: grid; grid-template-columns: 1.15fr 1fr .9fr; gap: 8px; }
+.round { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
+.round .lbl { font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.match { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; display: block; width: 100%; text-align: left; }
+.match.live { border-color: var(--err); }
+.match .p { display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-size: 13px; font-weight: 700; min-width: 0; }
+.match .p + .p { border-top: 1px solid var(--line); }
+.match .p .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.match .p.out { color: var(--muted); font-weight: 400; }
+.match .p.out .nm { text-decoration: line-through; text-decoration-color: var(--muted); }
+.match .p.win .w { color: var(--ok); font-size: 12px; }
+.match .tag { font: 700 10px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; display: block; background: var(--err); color: var(--deep); }
+.match .tag.soon { background: var(--raised); color: var(--muted); }
+.crown { border-color: var(--gold); }
+.crown .p { justify-content: center; color: var(--gold); font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 14px 6px; text-align: center; }
+.tribes { display: grid; gap: 10px; }
+.tribe { display: grid; grid-template-columns: 22px 30px 1fr auto; gap: 10px; align-items: center; }
+.tribe .rk { font: 700 16px var(--display); color: var(--muted); }
+.tribe .bar { height: 5px; border-radius: 3px; background: var(--line); margin-top: 5px; overflow: hidden; }
+.tribe .bar i { display: block; height: 100%; background: var(--ivory); }
+.tribe .me { color: var(--gold); font: 600 11px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+
+/* Direct */
+.live-top { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 40px 12px 14px; display: grid; gap: 10px; background: linear-gradient(color-mix(in srgb, var(--night) 85%, transparent), transparent); }
+.live-top .r1 { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--night) 70%, transparent); }
+.icon-btn svg { width: 20px; height: 20px; }
+.viewers { font: 500 12px var(--mono); color: var(--ivory); background: color-mix(in srgb, var(--night) 70%, transparent); padding: 5px 8px; border-radius: 6px; }
+.round-lbl { margin-left: auto; font: 600 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; background: color-mix(in srgb, var(--night) 75%, transparent); border-radius: 12px; padding: 8px 10px; }
+.score .s { display: flex; align-items: center; gap: 8px; font: 800 18px/1 var(--display); text-transform: uppercase; }
+.score .s.b { justify-content: flex-end; }
+.score .pts { font: 800 26px/1 var(--display); }
+.score .mid { font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.phase { position: absolute; left: 12px; top: 200px; z-index: 10; display: flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--night) 75%, transparent); border-radius: 8px; padding: 6px 10px; font: 700 15px/1 var(--display); text-transform: uppercase; }
+.reacts { position: absolute; right: 10px; bottom: 214px; z-index: 12; display: grid; gap: 10px; }
+.reacts button { width: 42px; height: 42px; border-radius: 50%; background: color-mix(in srgb, var(--night) 70%, transparent); font-size: 20px; line-height: 1; }
+.floaty { position: absolute; right: 22px; bottom: 260px; z-index: 11; font-size: 26px; pointer-events: none; animation: float 1.8s ease-out forwards; }
+@keyframes float { to { transform: translate(var(--dx), -260px) scale(1.4); opacity: 0; } }
+.live-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 50px 12px 16px; display: grid; gap: 10px; background: linear-gradient(transparent, color-mix(in srgb, var(--night) 92%, transparent) 40%); }
+.energy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.energy .e { display: grid; gap: 4px; font: 600 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.energy .track { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.energy .track i { display: block; height: 100%; transition: width .4s; }
+.energy .ea i { background: var(--side-a); } .energy .eb i { background: var(--side-b); }
+.vote-panel { display: grid; gap: 8px; }
+.vote-panel .vp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vote-panel .vp button { background: var(--ivory); color: var(--night); border-radius: 12px; padding: 14px 8px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 20px/1 var(--display); text-transform: uppercase; }
+.vote-panel .vp button[aria-pressed="true"] { outline: 3px solid var(--ok); outline-offset: 2px; }
+.vote-panel .vp button:disabled:not([aria-pressed="true"]) { opacity: .45; }
+.vote-meter { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.vote-meter i { display: block; height: 100%; background: var(--ivory); width: 100%; transition: width .25s linear; }
+.result-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--surface); border-radius: 20px 20px 0 0; border-top: 1px solid var(--line); padding: 18px 16px 20px; display: grid; gap: 12px; animation: up .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes up { from { transform: translateY(100%); } }
+.elim { display: flex; align-items: center; gap: 12px; }
+.elim .stamp { font: 800 14px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; border: 2px solid var(--ivory); padding: 6px 8px; transform: rotate(-6deg); border-radius: 4px; }
+.flair-gain { color: var(--gold); font: 700 15px var(--display); letter-spacing: .06em; text-transform: uppercase; }
+
+/* Concours */
+.contest-hero { position: relative; border-radius: 16px; overflow: hidden; min-height: 210px; display: grid; align-content: end; gap: 6px; padding: 16px; border: 1px solid var(--line); text-align: left; width: 100%; }
+.contest-hero > *:not(canvas) { position: relative; z-index: 2; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ccard { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; text-align: left; background: var(--surface); }
+.ccard .art { height: 92px; position: relative; }
+.ccard .art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ccard .body { padding: 10px; display: grid; gap: 4px; }
+.ccard .t { font: 700 16px/1.05 var(--display); text-transform: uppercase; }
+.jx { font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; background: color-mix(in srgb, var(--night) 75%, transparent); border-radius: 4px; padding: 3px 6px; }
+.cand { display: grid; grid-template-columns: 22px 40px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cand .rk { font: 700 16px var(--display); color: var(--muted); }
+.cand .nm { font-weight: 700; }
+.cand .mini { height: 5px; border-radius: 3px; background: var(--line); margin-top: 5px; overflow: hidden; }
+.cand .mini i { display: block; height: 100%; background: var(--ivory); transition: width .6s; }
+.vbtn { background: var(--ivory); color: var(--night); border-radius: 8px; padding: 8px 12px; font: 700 13px/1 var(--display); text-transform: uppercase; letter-spacing: .05em; }
+.vbtn:disabled { background: transparent; color: var(--muted); border: 1px solid var(--line); cursor: default; }
+.vbtn.mine:disabled { color: var(--ok); border-color: var(--ok); }
+.note { border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; font-size: 13px; color: var(--muted); }
+.note b { color: var(--ivory); }
+
+/* Profil */
+.prof { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.prof .name { font: 800 26px/1 var(--display); text-transform: uppercase; }
+.flair-card { border-radius: 16px; padding: 16px; display: grid; gap: 10px; background: linear-gradient(160deg, var(--raised), var(--surface)); border: 1px solid var(--line); }
+.flair-num { font: 800 64px/.85 var(--display); }
+.level { display: flex; justify-content: space-between; font: 600 13px var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.level .g { color: var(--gold); }
+.prog { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--gold); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 2px; }
+.stat b { font: 800 24px/1 var(--display); }
+.stat span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bdg { border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 11px; line-height: 1.25; }
+.bdg .medal { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line); font: 800 14px var(--display); }
+.bdg.gold .medal { border-color: var(--gold); color: var(--gold); }
+.bdg.locked { opacity: .45; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { border-radius: 7px; padding: 8px; font: 700 13px/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ivory); color: var(--night); }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; }
+.plist li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.plist .y { color: var(--ok); font-family: var(--mono); font-size: 13px; }
+.plist .n { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+
+/* Feuilles (créer, notifications) */
+.sheet-wrap { position: absolute; inset: 0; z-index: 50; background: color-mix(in srgb, var(--deep) 70%, transparent); display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid var(--line); padding: 10px 16px 22px; display: grid; gap: 14px; max-height: 88%; overflow-y: auto; animation: up .35s cubic-bezier(.2,.8,.2,1); }
+.handle { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto; }
+.sheet h2 { font: 800 26px/1 var(--display); text-transform: uppercase; margin: 0; }
+.field { display: grid; gap: 6px; }
+.field label, .field .lab { font: 600 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.field input { background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 12px; color: var(--ivory); font: 15px var(--body); }
+.notif { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; width: 100%; }
+.notif .sub { display: block; }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 78px; z-index: 70; background: var(--ivory); color: var(--night); border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 14px; animation: up .3s ease-out; }
+
+/* Photos : duel photo et défi photo à quatre */
+.pcard { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); display: block; width: 100%; height: 100%; text-align: left; transition: transform .25s, opacity .25s, border-color .25s; touch-action: pan-y; }
+.pcard canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pcard .cap { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; font-size: 12px; line-height: 1.3; text-shadow: 0 1px 6px #000; pointer-events: none; }
+.pcard .cap b { display: block; font: 800 16px/1 var(--display); text-transform: uppercase; }
+.pcard .pc { position: absolute; top: 8px; right: 8px; z-index: 2; font: 800 30px/1 var(--display); opacity: 0; transition: opacity .4s; text-shadow: 0 2px 10px #000; pointer-events: none; }
+.voted .pcard .pc { opacity: 1; }
+.pcard.a { border-color: var(--side-a); } .pcard.b { border-color: var(--side-b); }
+.pcard.lean { transform: scale(1.04); }
+.voted .pcard:not(.mine) { opacity: .6; }
+.pcard.mine { border-color: var(--ivory); }
+.pcard .yours { position: absolute; top: 8px; left: 8px; z-index: 2; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; background: var(--ivory); color: var(--night); padding: 4px 6px; border-radius: 4px; }
+.pd { position: absolute; inset: 0; background: radial-gradient(circle at 50% 30%, var(--surface), var(--night) 70%); }
+.pd-cards { position: absolute; left: 12px; right: 64px; top: 168px; bottom: 150px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pd-grid { position: absolute; left: 12px; right: 64px; top: 168px; bottom: 150px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+.pd-hint { position: absolute; left: 0; right: 52px; bottom: 112px; text-align: center; z-index: 8; font: 600 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 0 12px; }
+.voted .pd-hint { color: var(--ok); }
+
+/* Défis */
+.streak { position: absolute; left: 12px; top: 37px; display: inline-flex; align-items: center; gap: 4px; font: 700 14px/1 var(--display); background: color-mix(in srgb, var(--night) 70%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px; }
+.streak svg { width: 15px; height: 15px; color: var(--gold); }
+.streak.glow { border-color: var(--gold); box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 45%, transparent); }
+.flash-card { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--err); padding: 16px; display: grid; gap: 8px; min-height: 200px; align-content: end; }
+.flash-card > *:not(canvas) { position: relative; z-index: 2; }
+.timer-big { font: 500 28px/1 var(--mono); }
+.quest { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.quest .chk { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.quest.done .chk { border-color: var(--ok); color: var(--ok); }
+.quest .qbar { height: 5px; border-radius: 3px; background: var(--line); margin-top: 5px; overflow: hidden; }
+.quest .qbar i { display: block; height: 100%; background: var(--ivory); transition: width .4s; }
+.quest.done .qbar i { background: var(--ok); }
+.reward { font: 600 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.week { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); min-height: 190px; display: grid; align-content: end; gap: 6px; padding: 14px; }
+.week > *:not(canvas) { position: relative; z-index: 2; }
+.week canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.camp-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.camp-pick button { border-radius: 14px; padding: 14px 8px; border: 2px solid var(--line); display: grid; gap: 4px; justify-items: center; font: 800 19px/1 var(--display); text-transform: uppercase; }
+.camp-pick button span { font: 400 12px/1.3 var(--body); text-transform: none; color: var(--muted); }
+.camp-pick button.a { border-color: var(--side-a); } .camp-pick button.b { border-color: var(--side-b); }
+.camp-pick button[aria-pressed="true"] { background: var(--surface); outline: 2px solid var(--ivory); outline-offset: 2px; }
+.camp-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+.camp-bar i { display: block; height: 100%; transition: width .6s; }
+.camp-bar i.a { background: var(--side-a); } .camp-bar i.b { background: var(--side-b); }
+.banner-flash { position: absolute; left: 12px; right: 12px; top: 92px; z-index: 35; background: var(--surface); border: 1px solid var(--err); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; animation: drop .45s cubic-bezier(.2,.8,.2,1); box-shadow: 0 20px 40px -20px #000; }
+@keyframes drop { from { transform: translateY(-160%); } }
+
+/* Générique de fin de saison */
+.credits { position: absolute; inset: 0; z-index: 58; background: var(--deep); overflow: hidden; }
+.credits .roll { position: absolute; left: 0; right: 0; top: 0; padding: 0 22px; display: grid; gap: 8px; text-align: center; will-change: transform; }
+.credits.static .roll { position: static; height: 100%; overflow-y: auto; padding-block: 60px; }
+.credits h4 { margin: 26px 0 4px; font: 600 12px/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.credits .big { font: 800 40px/.95 var(--display); text-transform: uppercase; color: var(--gold); }
+.credits .who { font: 700 20px/1.2 var(--display); text-transform: uppercase; }
+.credits .names { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 14px; color: var(--muted); }
+.credits .me { color: var(--gold); font-weight: 700; }
+.credits .close { position: absolute; top: 40px; right: 14px; z-index: 2; }
+.credits .fade { position: absolute; left: 0; right: 0; height: 120px; z-index: 1; pointer-events: none; }
+.credits .fade.t { top: 0; background: linear-gradient(var(--deep), transparent); }
+.credits .fade.b { bottom: 0; background: linear-gradient(transparent, var(--deep)); }
+
+/* Scène virtuelle */
+.vstage { display: inline-flex; align-items: center; gap: 7px; border: 1px solid color-mix(in srgb, var(--ivory) 35%, transparent); border-radius: 999px; padding: 5px 10px; font: 600 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--night) 70%, transparent); flex: none; }
+.vstage .sw { width: 26px; height: 15px; border-radius: 8px; background: var(--line); position: relative; }
+.vstage .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--muted); transition: left .2s; }
+.vstage[aria-pressed="true"] .sw { background: var(--ok); }
+.vstage[aria-pressed="true"] .sw::after { left: 13px; background: var(--ivory); }
+.vstage-txt { font-size: 12px; color: var(--muted); min-width: 0; }
+
+/* Cérémonie du verdict */
+.cer { position: absolute; inset: 0; z-index: 30; overflow: hidden; background: color-mix(in srgb, var(--deep) 94%, transparent); display: grid; place-content: center; padding: 24px 18px; }
+#cer-step { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: center; text-align: center; width: 100%; }
+#confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.presented { margin: 0; font: 600 12px/1.4 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.presented b { color: var(--ivory); border: 1px dashed var(--muted); padding: 2px 6px; border-radius: 4px; margin-left: 4px; letter-spacing: .1em; }
+.ttl { margin: 0; font: 700 15px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.breath { margin: 0; font-size: 14px; color: var(--muted); max-width: 30ch; }
+.noms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.nom { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.nom .ph { height: 150px; position: relative; }
+.nom .ph canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nom .nn { padding: 8px; font: 800 20px/1 var(--display); text-transform: uppercase; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.jury-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.jt { border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; display: grid; gap: 4px; font-size: 11px; color: var(--muted); animation: up .4s both; }
+.jt:nth-child(2) { animation-delay: .35s; } .jt:nth-child(3) { animation-delay: .7s; }
+.jt .notes { font: 800 22px/1 var(--display); color: var(--ivory); display: flex; justify-content: center; gap: 6px; }
+.reveal-photo { width: 210px; height: 250px; border-radius: 18px; overflow: hidden; position: relative; border: 3px solid var(--gold); box-shadow: 0 0 70px color-mix(in srgb, var(--gold) 55%, transparent); animation: pop .7s cubic-bezier(.2,1.4,.3,1); }
+.reveal-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes pop { from { transform: scale(.3) rotate(-8deg); opacity: 0; } }
+.reveal-name { font: 800 72px/.9 var(--display); text-transform: uppercase; letter-spacing: .02em; animation: slam .5s .25s both cubic-bezier(.2,1.4,.3,1); }
+@keyframes slam { from { transform: scale(2.4); opacity: 0; } }
+.reveal-sub { margin: 0; color: var(--gold); font: 700 16px var(--display); letter-spacing: .12em; text-transform: uppercase; }
+.scream { width: 100%; display: grid; gap: 6px; }
+.scream .meter { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.scream .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ivory), var(--gold)); transition: width .15s; }
+.shake { animation: shake .45s; }
+@keyframes shake { 20% { transform: translate(-5px, 2px); } 40% { transform: translate(5px, -2px); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(2px, 1px); } }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.sil { position: relative; height: 290px; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: var(--deep); transition: filter .07s linear, border-color .07s, box-shadow .07s; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sil canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sil .nm { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font: 800 22px/1 var(--display); text-transform: uppercase; color: var(--ivory); pointer-events: none; }
+.sil.a { --camp: var(--side-a); } .sil.b { --camp: var(--side-b); }
+.sil.lit { border-color: var(--camp); box-shadow: 0 0 36px color-mix(in srgb, var(--camp) 55%, transparent); }
+.sil.dark { filter: brightness(.16) saturate(0); }
+.sil.held::after { content: "Ton favori"; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; background: var(--ivory); color: var(--night); padding: 4px 7px; border-radius: 4px; }
+.flash { position: absolute; inset: 0; z-index: 5; background: var(--ivory); pointer-events: none; animation: flashout .8s ease-out forwards; }
+@keyframes flashout { to { opacity: 0; } }
+.collect { border: 1px solid var(--gold); border-radius: 14px; padding: 12px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; background: linear-gradient(140deg, color-mix(in srgb, var(--gold) 14%, var(--surface)), var(--surface)); font-size: 13px; }
+.jcard { flex: none; width: 58px; height: 78px; border-radius: 8px; border: 2px solid var(--gold); display: grid; place-content: center; gap: 2px; text-align: center; padding: 4px; font: 800 11px/1.05 var(--display); text-transform: uppercase; color: var(--gold); background: var(--surface); }
+.jcard small { font: 500 9px/1.1 var(--body); color: var(--muted); text-transform: none; }
+.jcard.new { animation: pop .6s cubic-bezier(.2,1.4,.3,1); }
+.cards-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; }
+  .guide { position: static; max-width: 520px; }
+}
+@media (max-width: 440px) {
+  .page { padding-left: 0; padding-right: 0; padding-top: 0; }
+  .guide { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); order: 2; }
+  .device { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .device::before { display: none; }
+  .screen { height: 760px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="page">
+  <aside class="guide">
+    <p class="eyebrow">Prototype cliquable · Arène</p>
+    <h1>L'appli qu'on ouvre tous les jours</h1>
+    <p>Fais défiler le fil, tranche un duel, rejoins le direct, suis la saison jusqu'à la finale. Les images sont des aperçus : dans l'application, ce sont les vraies vidéos des créateurs.</p>
+    <div>
+      <p class="eyebrow" style="margin-bottom:10px">Aller directement à</p>
+      <div class="jump">
+        <button type="button" data-go="feed">Le fil</button>
+        <button type="button" data-go="live">Le direct</button>
+        <button type="button" data-go="live-ceremony">La cérémonie</button>
+        <button type="button" data-go="credits">Le générique</button>
+        <button type="button" data-go="seasons">La saison</button>
+        <button type="button" data-go="contests">Les défis</button>
+        <button type="button" data-go="profile">Mon flair</button>
+        <button type="button" data-go="create">Lancer un duel</button>
+      </div>
+    </div>
+    <ul class="why">
+      <li><span class="k">1</span><span><b>Un duel à trancher dès l'ouverture</b>Une seconde pour voter, et tu vois aussitôt si le public pense comme toi.</span></li>
+      <li><span class="k">2</span><span><b>Une saison avec des éliminations</b>Chaque samedi, quelqu'un sort. On revient pour savoir qui.</span></li>
+      <li><span class="k">3</span><span><b>Une série qu'on ne veut pas casser</b>Ton flair grimpe à chaque bon pronostic, ta série de jours aussi.</span></li>
+      <li><span class="k">4</span><span><b>Une tribu à défendre</b>Tu soutiens ton créateur avec tes amis, et ta tribu a son classement.</span></li>
+      <li><span class="k">5</span><span><b>Un verdict qu'on vit tous ensemble</b>Comme au Ballon d'Or : le téléphone vibre, le nom tombe à la même seconde sur tous les écrans, l'arène entière crie.</span></li>
+      <li><span class="k">7</span><span><b>Des défis partout</b>Défi flash de 10 minutes, quêtes du jour, rendez-vous photo du dimanche, « choisis ton camp ».</span></li>
+      <li><span class="k">6</span><span><b>N'importe où devient une scène</b>Le créateur filme depuis son salon ; la scène virtuelle le place au milieu de l'arène.</span></li>
+    </ul>
+    <p class="dna"><b>Partout, la même règle :</b> une personne, une voix. Les cadeaux font vibrer l'arène et la tribu, ils ne font jamais gagner.</p>
+  </aside>
+
+  <div class="device">
+    <div class="screen" id="screen">
+
+      <!-- ============ FIL ============ -->
+      <section class="scr" id="s-feed" aria-label="Fil">
+        <div class="feed" id="feed"></div>
+        <div class="feed-top">
+          <button class="streak" type="button" id="streak" data-go="contests" aria-label="Série de 12 jours : voir mes défis"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.2 3.3 4.6 5 4.6 9.6A4.6 4.6 0 0 1 12 16.2a4.6 4.6 0 0 1-4.6-4.6c0-1.8.7-3.1 1.8-4.1.2 1.6 1.1 2.6 2.3 2.9C11.1 8 10.9 5 12 2z"/><path d="M6 19h12v2H6z" opacity=".5"/></svg><span id="streak-n">12</span></button>
+          <button class="tab" type="button" aria-pressed="false">Suivis</button>
+          <button class="tab" type="button" aria-pressed="true">Pour toi</button>
+          <button class="tab" type="button" aria-pressed="false">Cotonou</button>
+          <button class="bell" type="button" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg><span class="badge">3</span></button>
+        </div>
+      </section>
+
+      <div class="banner-flash" id="flash-banner" hidden>
+        <span><span class="live-pill">Défi flash</span> <span class="mono" id="fb-time">9:58</span><br><b>Ta meilleure danse sur « Gbê » en 10 s</b></span>
+        <button class="btn" type="button" id="fb-go" style="padding:10px 12px">J'y vais</button>
+      </div>
+
+      <!-- ============ SAISONS ============ -->
+      <section class="scr" id="s-seasons" aria-label="Saisons" hidden>
+        <div class="scroll">
+          <h2 class="h-title">Saisons</h2>
+          <div class="chips" role="group" aria-label="Catégories">
+            <button class="chip" type="button" aria-pressed="true">Chant</button><button class="chip" type="button" aria-pressed="false">Danse</button><button class="chip" type="button" aria-pressed="false">Rap</button><button class="chip" type="button" aria-pressed="false">Humour</button><button class="chip" type="button" aria-pressed="false">Cuisine</button>
+          </div>
+          <div class="season-hero">
+            <canvas class="stage" data-stage="gold-crowd"></canvas>
+            <p class="eyebrow" style="color:var(--gold)">Saison 1 · quarts de finale</p>
+            <p class="big-title">Les Voix de Cotonou</p>
+            <p class="sub">8 voix, 1 trône. Une élimination chaque samedi, finale le 17 avril.</p>
+          </div>
+          <button class="btn gold" type="button" data-go="credits">Revoir le générique de la Saison 0 · ton nom y est</button>
+
+          <div style="display:grid;gap:10px">
+            <div class="sec-h"><h3>En direct maintenant</h3><span class="live-pill">Direct</span></div>
+            <button class="match live" type="button" data-go="live" style="padding:0">
+              <span class="p"><span class="av sm a">S</span><span class="nm">Sèna</span><span class="sub">manche 2</span></span>
+              <span class="p"><span class="av sm b">A</span><span class="nm">Afi</span><span class="sub mono">12 418 spectateurs</span></span>
+            </button>
+          </div>
+
+          <div style="display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px">
+            <div class="sec-h"><h3>Prochain grand direct</h3><span class="sub">quart de finale 4</span></div>
+            <div class="vsrow"><span class="av a">R</span><span class="n">Rachida</span><span class="x">contre</span><span class="n">Koffi</span><span class="av b">K</span></div>
+            <div><span class="sub">Samedi 20 h · dans </span><span class="count" id="next-count">2 j 04:12:30</span></div>
+            <p class="sub" style="margin:0">Ton pronostic ? Si tu vois juste : +40 de flair.</p>
+            <div class="pron" id="pron">
+              <button type="button" aria-pressed="false" data-who="Rachida"><span class="dot a"></span>Rachida</button>
+              <button type="button" aria-pressed="false" data-who="Koffi"><span class="dot b"></span>Koffi</button>
+            </div>
+            <button class="btn ghost" type="button" id="remind">Me rappeler 10 min avant</button>
+          </div>
+
+          <div style="display:grid;gap:10px">
+            <div class="sec-h"><h3>Le tableau</h3><span class="sub">touche le direct</span></div>
+            <div class="bracket" id="bracket"></div>
+          </div>
+
+          <div style="display:grid;gap:12px">
+            <div class="sec-h"><h3>Classement des tribus</h3><span class="sub">énergie de la saison</span></div>
+            <div class="tribes" id="tribes"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DIRECT ============ -->
+      <section class="scr full" id="s-live" aria-label="Grand direct" hidden>
+        <canvas class="stage" id="live-stage" data-stage="live"></canvas>
+        <div class="live-top">
+          <div class="r1">
+            <button class="icon-btn" type="button" id="live-back" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span class="live-pill">Direct</span>
+            <span class="viewers" id="viewers">12 418</span>
+            <span class="round-lbl">Quart de finale · manche 2</span>
+          </div>
+          <div class="score">
+            <span class="s"><span class="dot a"></span>Sèna <span class="pts" id="pts-a">1</span></span>
+            <span class="mid" id="score-mid">vote<br>caché</span>
+            <span class="s b"><span class="pts" id="pts-b">0</span> Afi <span class="dot b"></span></span>
+          </div>
+          <div class="r1">
+            <button class="vstage" type="button" id="vstage" aria-pressed="true"><span class="sw"></span>Scène virtuelle</button>
+            <span class="vstage-txt" id="vstage-txt">Sèna filme depuis son salon, l'arène l'entoure.</span>
+            <button class="icon-btn" type="button" id="sound" aria-label="Couper le son" style="margin-left:auto;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+          </div>
+        </div>
+        <div class="phase" id="phase"><span class="dot a" id="phase-dot"></span><span id="phase-txt">Sèna chante</span><span class="mono" id="phase-t" style="color:var(--muted);font-size:12px"></span></div>
+        <div class="reacts" id="reacts">
+          <button type="button" aria-label="Le feu">🔥</button><button type="button" aria-label="Bravo">👏</button><button type="button" aria-label="Waouh">😮</button><button type="button" aria-label="Trop drôle">😂</button>
+        </div>
+        <div class="live-bottom">
+          <div class="energy">
+            <div class="e ea"><span>Tribu Sèna</span><span class="track"><i id="en-a" style="width:58%"></i></span></div>
+            <div class="e eb" style="text-align:right"><span>Tribu Afi</span><span class="track"><i id="en-b" style="width:44%"></i></span></div>
+          </div>
+          <div class="vote-panel" id="vote-panel" hidden>
+            <div class="sec-h"><h3 style="font-size:16px">Vote · gratuit · caché</h3><span class="mono sub" id="vote-left"></span></div>
+            <div class="vote-meter"><i id="vote-meter"></i></div>
+            <div class="vp">
+              <button type="button" id="vote-a"><span class="dot a"></span>Sèna</button>
+              <button type="button" id="vote-b"><span class="dot b"></span>Afi</button>
+            </div>
+            <p class="sub" id="vote-msg" style="margin:0">Une voix par personne. Le résultat reste caché jusqu'au moment de vérité.</p>
+          </div>
+          <div class="row2" id="live-actions">
+            <button class="btn ghost" type="button" id="drum">Tambour</button>
+            <button class="btn gold" type="button" id="lion">Lion royal</button>
+          </div>
+          <button class="sub" type="button" id="skip" style="justify-self:center;text-decoration:underline">Passer à l'étape suivante</button>
+        </div>
+        <div class="cer" id="cer" hidden><canvas id="confetti"></canvas><div id="cer-step"></div></div>
+        <div class="result-sheet" id="result" hidden>
+          <div class="elim"><span class="av lg b" style="opacity:.55">A</span><div><span class="stamp">Éliminée</span><p style="margin:8px 0 0">Afi quitte la saison. Merci pour le show.</p></div></div>
+          <p style="margin:0"><b>Sèna file en demi-finale</b> contre Bio, samedi 20 h.</p>
+          <p class="flair-gain" id="flair-gain"></p>
+          <div class="collect"><span class="jcard">J'y<br>étais<small>siège 4 812</small></span><span><b>Nouvelle carte « J'y étais »</b><br><span class="sub">Quart de finale · Sèna contre Afi. Seuls les spectateurs présents en direct la reçoivent.</span></span></div>
+          <div class="row2"><button class="btn" type="button" data-go="seasons">Voir le tableau</button><button class="btn ghost" type="button" id="share-wa">Partager sur WhatsApp</button></div>
+        </div>
+      </section>
+
+      <!-- ============ CONCOURS ============ -->
+      <section class="scr" id="s-contests" aria-label="Défis" hidden>
+        <div class="scroll" id="contest-list">
+          <div class="sec-h"><h2 class="h-title">Défis</h2><span class="streak" style="position:static" id="streak2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.2 3.3 4.6 5 4.6 9.6A4.6 4.6 0 0 1 12 16.2a4.6 4.6 0 0 1-4.6-4.6c0-1.8.7-3.1 1.8-4.1.2 1.6 1.1 2.6 2.3 2.9C11.1 8 10.9 5 12 2z"/><path d="M6 19h12v2H6z" opacity=".5"/></svg><span>12 jours</span></span></div>
+
+          <div class="flash-card" id="flash-card">
+            <canvas class="stage" data-stage="flash-dance"></canvas>
+            <span class="live-pill" style="justify-self:start">Défi flash</span>
+            <p class="big-title" style="margin:0">Ta meilleure danse sur « Gbê » en 10 secondes</p>
+            <p class="sub" style="margin:0">Se termine dans <span class="timer-big" id="flash-time">9:58</span> · 412 réponses · les 3 meilleures passent au grand direct</p>
+            <button class="btn" type="button" id="flash-go">Relever le défi</button>
+          </div>
+
+          <div style="display:grid;gap:4px">
+            <div class="sec-h"><h3>Tes quêtes du jour</h3><span class="sub" id="quest-sum">1 sur 3</span></div>
+            <div id="quests"></div>
+            <p class="sub" style="margin:8px 0 0">Les trois réussies : +50 flair et un gel de série, pour ne pas perdre tes 12 jours si tu rates un jour.</p>
+          </div>
+
+          <div class="week">
+            <canvas data-photo="ville"></canvas>
+            <span class="eyebrow" style="color:var(--ivory)">Le rendez-vous photo du dimanche · 18 h</span>
+            <p class="big-title" style="margin:0">Ton coin de Cotonou au coucher du soleil</p>
+            <p class="sub" style="margin:0">Tout le monde poste en même temps sur le même thème · 1 284 photos · 3 de tes amis</p>
+            <button class="btn ghost" type="button" id="week-go">Poster ma photo</button>
+          </div>
+
+          <div style="display:grid;gap:10px">
+            <div class="sec-h"><h3>Choisis ton camp</h3><span class="sub">toute la semaine</span></div>
+            <div class="camp-pick" id="camp-pick">
+              <button class="a" type="button" aria-pressed="false" data-camp="a">Team Afrobeats<span>tes votes de la semaine comptent pour elle</span></button>
+              <button class="b" type="button" aria-pressed="false" data-camp="b">Team Zinli<span>la tradition contre-attaque</span></button>
+            </div>
+            <div class="camp-bar"><i class="a" id="camp-a" style="width:52%"></i><i class="b" id="camp-b" style="width:48%"></i></div>
+            <div class="sec-h"><span class="sub mono" id="camp-a-n">52 % · 18 402</span><span class="sub mono" id="camp-b-n">16 988 · 48 %</span></div>
+          </div>
+
+          <div class="sec-h" style="margin-top:6px"><h3>Concours</h3><span class="sub">sur plusieurs jours</span></div>
+          <div class="chips" role="group" aria-label="Thèmes">
+            <button class="chip" type="button" aria-pressed="true">Tous</button><button class="chip" type="button" aria-pressed="false">Beauté</button><button class="chip" type="button" aria-pressed="false">Musique</button><button class="chip" type="button" aria-pressed="false">Cuisine</button><button class="chip" type="button" aria-pressed="false">École</button>
+          </div>
+          <button class="contest-hero" type="button" data-contest="0">
+            <canvas class="stage" data-stage="contest-hero"></canvas>
+            <span class="jx" style="justify-self:start">J-4 · à la une</span>
+            <span class="big-title">Miss Campus Cotonou 2027</span>
+            <span class="sub">18 230 voix · vote gratuit, 1 par jour · finale en direct dans l'arène</span>
+          </button>
+          <div class="cgrid" id="cgrid"></div>
+        </div>
+        <div class="scroll" id="contest-detail" hidden></div>
+      </section>
+
+      <!-- ============ PROFIL ============ -->
+      <section class="scr" id="s-profile" aria-label="Profil" hidden>
+        <div class="scroll">
+          <div class="prof"><span class="av lg gold">A</span><div><p class="name" style="margin:0">Afiavi</p><p class="sub" style="margin:2px 0 6px">@afiavi.bj · Cotonou</p><span class="chip" style="display:inline-flex;gap:6px;align-items:center"><span class="dot a"></span>Tribu Sèna</span></div></div>
+          <div class="flair-card">
+            <p class="eyebrow">Mon flair</p>
+            <div class="flair-num" id="flair-num">1 240</div>
+            <div class="level"><span class="g">Oracle · niveau 7</span><span class="sub" id="flair-next">260 avant le niveau 8</span></div>
+            <div class="prog"><i id="flair-prog" style="width:83%"></i></div>
+            <p class="sub" style="margin:0">Top 3 % de Cotonou · série de 12 jours sans manquer un vote</p>
+          </div>
+          <div class="stats"><div class="stat"><b>68 %</b><span>pronostics justes</span></div><div class="stat"><b>4</b><span>voix décisives sur 342</span></div><div class="stat"><b>9</b><span>bons pronostics de suite</span></div></div>
+          <div class="sec-h"><h3>Badges</h3><span class="sub">4 sur 6</span></div>
+          <div class="badges">
+            <div class="bdg gold"><span class="medal">O</span>Oracle des batailles</div>
+            <div class="bdg"><span class="medal">♪</span>Oreille d'or</div>
+            <div class="bdg"><span class="medal">J</span>Juré invité</div>
+            <div class="bdg"><span class="medal">12</span>Série de 12 jours</div>
+            <div class="bdg locked"><span class="medal">W</span>Ambassadeur WhatsApp</div>
+            <div class="bdg locked"><span class="medal">★</span>Prophète de saison</div>
+          </div>
+          <div class="sec-h"><h3>Mes cartes « J'y étais »</h3><span class="sub" id="cards-count">3 cartes</span></div>
+          <div class="cards-row" id="cards-row"><span class="jcard">Demie<small>saison 0</small></span><span class="jcard">Quart 1<small>Bio · Kémi</small></span><span class="jcard">Quart 2<small>Nadia · Yao</small></span></div>
+          <div class="seg" role="group" aria-label="Historique"><button type="button" aria-pressed="true">Pronostics</button><button type="button" aria-pressed="false">Duels</button><button type="button" aria-pressed="false">Tribu</button></div>
+          <ul class="plist">
+            <li><span>Bio passe en demi-finale</span><span class="y">✓ +40</span></li>
+            <li><span>Refrain acoustique gagne le duel</span><span class="y">✓ +12</span></li>
+            <li><span>Nadia dans le top 3 de Miss Campus</span><span class="y">✓ +25</span></li>
+            <li><span>Kémi gagne le quart de finale 1</span><span class="n">✗ 0</span></li>
+            <li><span>La tribu Sèna passe devant la tribu Bio</span><span class="sub">en cours</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="nav" id="nav" aria-label="Navigation">
+        <button type="button" data-go="feed" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+        <button type="button" data-go="seasons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v4H4zM4 16h4v4H4zM8 6h4v12H8M12 12h4M16 9h4v6h-4z"/></svg>Saisons</button>
+        <button type="button" data-go="create" aria-label="Lancer un duel"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <button type="button" data-go="contests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.3 3.4 5 5.2 5 10a5 5 0 0 1-10 0c0-2 .8-3.4 2-4.5.2 1.7 1.2 2.8 2.5 3.1C11 8.7 10.8 5.6 12 3z"/></svg>Défis</button>
+        <button type="button" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moi</button>
+      </nav>
+
+      <div class="sheet-wrap" id="sheet-create" hidden>
+        <div class="sheet" role="dialog" aria-label="Lancer un duel">
+          <div class="handle"></div>
+          <h2>Lancer</h2>
+          <div class="chips" role="group" aria-label="Type"><button class="chip" type="button" aria-pressed="true">Duel vidéo</button><button class="chip" type="button" aria-pressed="false">Sondage</button><button class="chip" type="button" aria-pressed="false">Défi ouvert</button></div>
+          <div class="field"><span class="lab">Contre qui ?</span><div class="chips" id="opp" role="group" aria-label="Adversaire"><button class="chip" type="button" aria-pressed="true">Bio</button><button class="chip" type="button" aria-pressed="false">Afi</button><button class="chip" type="button" aria-pressed="false">Koffi</button><button class="chip" type="button" aria-pressed="false">Ouvert à tous</button></div></div>
+          <div class="field"><label for="duel-question">La question au public</label><input id="duel-question" type="text" value="Qui fait le meilleur remix de « Gbê » ?" maxlength="80"></div>
+          <div class="field"><span class="lab">Durée du vote</span><div class="chips" role="group" aria-label="Durée"><button class="chip" type="button" aria-pressed="true">24 h</button><button class="chip" type="button" aria-pressed="false">3 jours</button></div></div>
+          <button class="btn ghost" type="button" id="film">Filmer ma vidéo · 15 s</button>
+          <button class="btn" type="button" id="publish">Publier le duel</button>
+          <p class="sub" style="margin:0;text-align:center">Pas de duel sur le physique d'une personne. Le public juge une performance.</p>
+        </div>
+      </div>
+
+      <div class="sheet-wrap" id="sheet-notifs" hidden>
+        <div class="sheet" role="dialog" aria-label="Notifications">
+          <div class="handle"></div>
+          <h2>Activité</h2>
+          <button class="notif" type="button" data-go="contests"><span class="av" style="border-color:var(--err)">!</span><span><b>Défi flash : 10 minutes</b><span class="sub">Ta meilleure danse sur « Gbê » : les 3 meilleures passent au grand direct</span></span></button>
+          <button class="notif" type="button" data-go="live-ceremony"><span class="av gold">21</span><span><b>C'est l'Heure du Verdict</b><span class="sub">Tes 2 duels du jour sont révélés maintenant, en cérémonie</span></span></button>
+          <button class="notif" type="button" data-go="live"><span class="av a">S</span><span><b>C'est en direct</b><span class="sub">Quart de finale : Sèna contre Afi, 12 418 spectateurs</span></span></button>
+          <button class="notif" type="button" data-go="profile"><span class="av gold">✓</span><span><b>Pronostic juste : +40 de flair</b><span class="sub">Bio est bien passé en demi-finale</span></span></button>
+          <button class="notif" type="button" data-go="create"><span class="av b">K</span><span><b>Koffi te défie</b><span class="sub">« Meilleur pas sur #Zinli » · tu as 24 h pour répondre</span></span></button>
+          <button class="notif" type="button" data-go="contests"><span class="av">M</span><span><b>Ta voix du jour t'attend</b><span class="sub">Miss Campus : plus que 4 jours</span></span></button>
+          <button class="notif" type="button" data-go="seasons"><span class="av">T</span><span><b>Ta tribu remonte</b><span class="sub">Tribu Sèna : 2e de la saison, à 2 700 d'énergie de la tribu Bio</span></span></button>
+        </div>
+      </div>
+
+      <div class="credits" id="credits" hidden>
+        <span class="fade t"></span><span class="fade b"></span>
+        <button class="icon-btn close" type="button" id="credits-close" aria-label="Fermer le générique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="roll" id="roll"></div>
+      </div>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { a: tok("--side-a"), b: tok("--side-b"), gold: tok("--gold"), ivory: tok("--ivory"), night: tok("--night"), deep: tok("--deep") };
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const fmt = (n) => n.toLocaleString("fr-FR");
+
+// ================================================================== scènes animées (aperçus des vidéos)
+const stages = [];
+function stage(canvas, o) {
+  const s = { canvas, ctx: canvas.getContext("2d"), o: { color: C.a, pose: "sing", seed: Math.random(), crowd: false, gold: false, empty: false, ...o }, visible: false, dust: [] };
+  for (let i = 0; i < 34; i++) s.dust.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, v: Math.random() * .03 + .01 });
+  stages.push(s);
+  return s;
+}
+function draw(s, t) {
+  const { canvas: cv, ctx, o } = s;
+  const scale = .7, W = Math.round(cv.clientWidth * scale), H = Math.round(cv.clientHeight * scale);
+  if (!W || !H) return;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const w = W, h = H, c = o.color;
+  ctx.globalCompositeOperation = "source-over";
+  if (o.room) { room(ctx, w, h); if (!o.empty) performer(ctx, w, h, t, { ...o, color: "#FFC478" }); return; }
+  ctx.fillStyle = C.deep; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 3; i++) {
+    const x = w * (.2 + .3 * i) + Math.sin(t * .35 + i * 2 + o.seed * 6) * w * .15, y = h * (.12 + .12 * i);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * .6);
+    const col = o.gold && i === 1 ? C.gold : i === 1 ? C.ivory : c;
+    g.addColorStop(0, rgba(col, i === 1 ? .12 : .32)); g.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+  for (let i = 0; i < 3; i++) {
+    const ang = Math.sin(t * .45 + i * 1.7 + o.seed * 3) * .32;
+    ctx.save(); ctx.translate(w * (.22 + .28 * i), -h * .04); ctx.rotate(ang);
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    const col = o.gold ? C.gold : i === 1 ? C.ivory : c;
+    g.addColorStop(0, rgba(col, .26)); g.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-w * .015, 0); ctx.lineTo(w * .015, 0); ctx.lineTo(w * .15, h * 1.1); ctx.lineTo(-w * .15, h * 1.1); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  const fl = ctx.createRadialGradient(w / 2, h * .98, 0, w / 2, h * .98, w * .6);
+  fl.addColorStop(0, rgba(c, .35)); fl.addColorStop(1, rgba(c, 0)); ctx.fillStyle = fl; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = "source-over";
+  if (!o.empty) performer(ctx, w, h, t, o);
+  if (o.crowd) crowd(ctx, w, h, t, o);
+  ctx.globalCompositeOperation = "lighter";
+  for (const d of s.dust) {
+    const y = ((d.y - t * d.v) % 1 + 1) % 1;
+    ctx.fillStyle = rgba(o.gold ? C.gold : C.ivory, .25 + .25 * Math.sin(t * 2 + d.x * 9));
+    ctx.beginPath(); ctx.arc(d.x * w + Math.sin(t + d.y * 7) * 6, y * h, d.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over";
+  const v = ctx.createRadialGradient(w / 2, h * .45, Math.min(w, h) * .25, w / 2, h * .5, Math.max(w, h) * .78);
+  v.addColorStop(0, rgba(C.deep, 0)); v.addColorStop(1, rgba(C.deep, .88)); ctx.fillStyle = v; ctx.fillRect(0, 0, w, h);
+}
+// Caméra brute : le vrai salon du créateur, sans scène virtuelle.
+function room(ctx, w, h) {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#2B241F"); g.addColorStop(.7, "#1D1814"); g.addColorStop(.7, "#141110"); g.addColorStop(1, "#0F0D0C");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#16233A"; ctx.fillRect(w * .62, h * .14, w * .26, h * .2);
+  ctx.strokeStyle = "#3A3029"; ctx.lineWidth = 5; ctx.strokeRect(w * .62, h * .14, w * .26, h * .2);
+  ctx.beginPath(); ctx.moveTo(w * .75, h * .14); ctx.lineTo(w * .75, h * .34); ctx.stroke();
+  ctx.fillStyle = "#4A3B2F"; ctx.fillRect(w * .1, h * .15, w * .15, h * .18);
+  const l = ctx.createRadialGradient(w * .2, h * .3, 0, w * .2, h * .3, w * .55);
+  l.addColorStop(0, "rgba(255,196,120,.32)"); l.addColorStop(1, "rgba(255,196,120,0)"); ctx.fillStyle = l; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#3A2A22"; ctx.fillRect(w * .04, h * .52, w * .92, h * .1); ctx.fillRect(w * .04, h * .6, w * .92, h * .14);
+}
+function performer(ctx, w, h, t, o) {
+  const s = o.portrait ? h * 1.15 : Math.min(w * 1.1, h * .78), dance = o.pose === "dance";
+  const beat = t * (dance ? 3.4 : 2) + o.seed * 10;
+  const sway = reduce ? 0 : Math.sin(beat) * s * (dance ? .05 : .02), bob = reduce ? 0 : Math.abs(Math.sin(beat)) * s * (dance ? .035 : .012);
+  const cx = w * .5 + sway, base = h * (o.portrait ? 1.3 : o.crowd ? .9 : 1.02) - bob;
+  const head = { x: cx + sway * .3, y: base - s * .9, r: s * .072 };
+  const sh = base - s * .76, hip = base - s * .42;
+  ctx.save();
+  ctx.fillStyle = "#07080D"; ctx.strokeStyle = "#07080D"; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.shadowColor = o.color; ctx.shadowBlur = s * .1;
+  const limb = (x1, y1, x2, y2, x3, y3, wd) => { ctx.lineWidth = wd; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.stroke(); };
+  const k = dance ? Math.sin(beat) : 0;
+  limb(cx - s * .06, hip, cx - s * .1 - k * s * .05, base - s * .2, cx - s * .12, base + s * .05, s * .085);
+  limb(cx + s * .06, hip, cx + s * .1 + k * s * .05, base - s * .2, cx + s * .12, base + s * .05, s * .085);
+  ctx.beginPath(); ctx.moveTo(cx - s * .13, sh); ctx.quadraticCurveTo(cx, sh - s * .03, cx + s * .13, sh); ctx.lineTo(cx + s * .085, hip); ctx.lineTo(cx - s * .085, hip); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(head.x, head.y, head.r, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = s * .05; ctx.beginPath(); ctx.moveTo(cx, sh - s * .02); ctx.lineTo(head.x, head.y + head.r * .8); ctx.stroke();
+  const arm = (side, a1, a2) => {
+    const sx = cx + side * s * .125, sy = sh + s * .01, l = s * .16;
+    const ex = sx + Math.cos(a1) * l * side, ey = sy + Math.sin(a1) * l;
+    const hx = ex + Math.cos(a2) * l * side, hy = ey + Math.sin(a2) * l;
+    limb(sx, sy, ex, ey, hx, hy, s * .055);
+    return [hx, hy];
+  };
+  if (dance) {
+    arm(-1, -1.2 + Math.sin(beat) * .9, -1.8 + Math.sin(beat + 1) * .8);
+    arm(1, -.6 - Math.sin(beat + .6) * .9, -1.3 - Math.sin(beat) * .7);
+  } else {
+    const [mx, my] = arm(1, 2.4, -2.2);
+    arm(-1, -.2 - (reduce ? 0 : Math.sin(t * .9 + o.seed) * .45), -.5 - (reduce ? 0 : Math.sin(t * .9 + o.seed) * .3));
+    ctx.shadowBlur = 0; ctx.fillStyle = "#3a3d4c"; ctx.beginPath(); ctx.arc(mx, my - s * .02, s * .025, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+function crowd(ctx, w, h, t, o) {
+  const n = 26;
+  for (let i = 0; i < n; i++) {
+    const x = (i + .5) / n * w + Math.sin(i * 7.3) * 6, r = h * .028 + (i % 3) * 2, y = h + r * .2 - (i % 2) * r * .6;
+    ctx.fillStyle = "#06070B"; ctx.beginPath(); ctx.arc(x, y - r * 1.4, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(x - r * 1.3, y - r * .6, r * 2.6, r * 3);
+    if (i % 3 === 0) {
+      const lit = .5 + .5 * Math.sin(t * 3 + i);
+      const col = o.split ? (x < w / 2 ? C.a : C.b) : o.color;
+      ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = rgba(col, .5 + lit * .5);
+      ctx.beginPath(); ctx.arc(x + r * .6, y - r * 3.1 - lit * 4, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    }
+  }
+}
+(function loop(now) {
+  const t = now / 1000, view = $("screen").getBoundingClientRect();
+  for (let k = stages.length - 1; k >= 0; k--) if (!stages[k].canvas.isConnected) stages.splice(k, 1);
+  for (const s of stages) {
+    // On ne dessine que les scènes réellement à l'écran du téléphone.
+    const r = s.canvas.getBoundingClientRect();
+    s.visible = r.width > 0 && r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < view.right;
+    if (s.visible) draw(s, t);
+  }
+  requestAnimationFrame(loop);
+})(performance.now());
+
+// ================================================================== photos (aperçus : dans l'application, ce sont les vraies photos)
+const circle = (ctx, x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+function lake(ctx, w, h) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h * .56); sky.addColorStop(0, "#2B1B3D"); sky.addColorStop(.55, "#C2533A"); sky.addColorStop(1, "#F2A03D");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h * .56);
+  const sx = w * .62, sy = h * .52, g = ctx.createRadialGradient(sx, sy, 0, sx, sy, w * .4);
+  g.addColorStop(0, "rgba(255,226,160,1)"); g.addColorStop(.1, "rgba(255,205,125,.85)"); g.addColorStop(1, "rgba(255,160,80,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h * .56);
+  const wa = ctx.createLinearGradient(0, h * .56, 0, h); wa.addColorStop(0, "#B4532F"); wa.addColorStop(1, "#1E1420");
+  ctx.fillStyle = wa; ctx.fillRect(0, h * .56, w, h * .44);
+  for (let i = 0; i < 16; i++) { const ww = w * (.05 + .03 * Math.abs(Math.sin(i * 1.7))); ctx.fillStyle = `rgba(255,205,135,${.55 - i * .03})`; ctx.fillRect(sx - ww / 2 + Math.sin(i * 2.3) * 6, h * .58 + i * h * .026, ww, 2); }
+  ctx.fillStyle = "#170E14"; ctx.strokeStyle = "#170E14"; ctx.lineWidth = 2;
+  for (const [x, bw, bh] of [[.05, .13, .07], [.22, .09, .055], [.8, .14, .075]]) {
+    const X = w * x, Y = h * .56, W = w * bw, H = h * bh;
+    ctx.fillRect(X, Y - H, W, H * .62);
+    ctx.beginPath(); ctx.moveTo(X - 4, Y - H * .98 + H * .0); ctx.lineTo(X + W / 2, Y - H * 1.45); ctx.lineTo(X + W + 4, Y - H * .98); ctx.fill();
+    for (let k = 0; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(X + k * W / 3, Y - H * .38); ctx.lineTo(X + k * W / 3, Y + 4); ctx.stroke(); }
+  }
+  ctx.beginPath(); ctx.ellipse(w * .36, h * .73, w * .15, h * .012, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w * .38, h * .72); ctx.lineTo(w * .38, h * .655); ctx.stroke(); circle(ctx, w * .38, h * .645, w * .014);
+  ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w * .33, h * .76); ctx.lineTo(w * .43, h * .6); ctx.stroke();
+}
+function beach(ctx, w, h) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h * .6); sky.addColorStop(0, "#14304A"); sky.addColorStop(.6, "#E07A3A"); sky.addColorStop(1, "#F6C25A");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h * .6);
+  const g = ctx.createRadialGradient(w * .4, h * .58, 0, w * .4, h * .58, w * .35); g.addColorStop(0, "rgba(255,236,170,1)"); g.addColorStop(.12, "rgba(255,214,130,.8)"); g.addColorStop(1, "rgba(255,180,90,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h * .6);
+  const sea = ctx.createLinearGradient(0, h * .6, 0, h * .78); sea.addColorStop(0, "#C7683A"); sea.addColorStop(1, "#2C3A52");
+  ctx.fillStyle = sea; ctx.fillRect(0, h * .6, w, h * .18);
+  ctx.strokeStyle = "rgba(255,230,190,.55)"; ctx.lineWidth = 1.5;
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(0, h * (.64 + i * .025)); for (let x = 0; x <= w; x += 12) ctx.lineTo(x, h * (.64 + i * .025) + Math.sin(x * .08 + i) * 1.5); ctx.stroke(); }
+  const sand = ctx.createLinearGradient(0, h * .78, 0, h); sand.addColorStop(0, "#8A5A3A"); sand.addColorStop(1, "#3A2618");
+  ctx.fillStyle = sand; ctx.fillRect(0, h * .78, w, h * .22);
+  ctx.strokeStyle = "#140C0A"; ctx.fillStyle = "#140C0A"; ctx.lineWidth = w * .03;
+  ctx.beginPath(); ctx.moveTo(w * .82, h); ctx.quadraticCurveTo(w * .76, h * .6, w * .86, h * .3); ctx.stroke();
+  ctx.lineWidth = w * .012;
+  for (const [dx, dy] of [[-.22, .06], [-.16, -.04], [.0, -.08], [.14, -.02], [.18, .08], [-.08, .1]]) { ctx.beginPath(); ctx.moveTo(w * .86, h * .3); ctx.quadraticCurveTo(w * (.86 + dx * .5), h * (.3 + dy - .06), w * (.86 + dx), h * (.3 + dy + .06)); ctx.stroke(); }
+}
+function city(ctx, w, h) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#2A1E46"); sky.addColorStop(.55, "#D9663E"); sky.addColorStop(1, "#F2B04E");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  let x = 0, i = 0;
+  while (x < w) {
+    const bw = w * (.07 + .05 * Math.abs(Math.sin(i * 2.1))), bh = h * (.18 + .3 * Math.abs(Math.sin(i * 1.3 + 1)));
+    ctx.fillStyle = "#120C16"; ctx.fillRect(x, h * .78 - bh, bw - 2, bh);
+    for (let wy = h * .78 - bh + 8; wy < h * .76; wy += 10) for (let wx = x + 4; wx < x + bw - 8; wx += 9) if (Math.sin(wx * 3.1 + wy * 1.7 + i) > .35) { ctx.fillStyle = "rgba(255,206,120,.85)"; ctx.fillRect(wx, wy, 3, 4); }
+    x += bw; i++;
+  }
+  ctx.fillStyle = "#0C0A0E"; ctx.fillRect(0, h * .78, w, h * .22);
+  for (let k = 0; k < 9; k++) { const y = h * (.84 + k * .015); ctx.fillStyle = k % 2 ? "rgba(255,80,60,.8)" : "rgba(255,240,210,.8)"; ctx.fillRect(w * (.1 + k * .08), y, w * .16, 2); }
+}
+function food(ctx, w, h, v) {
+  const bg = ["#6B2E1F", "#1F3B5A", "#2E4A2A", "#5A3A1F"][v], dot = ["#C98A2E", "#D9663E", "#C9B24A", "#3A6B8C"][v];
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+  for (let y = 0; y < h + 30; y += 26) for (let x = (y / 26) % 2 * 13; x < w + 30; x += 26) { ctx.fillStyle = dot; circle(ctx, x, y, 8); ctx.fillStyle = bg; circle(ctx, x, y, 4); }
+  const r = Math.min(w, h) * .4, cx = w / 2, cy = h * .47;
+  ctx.fillStyle = "rgba(0,0,0,.4)"; circle(ctx, cx + 4, cy + 8, r);
+  ctx.fillStyle = "#EDE8DF"; circle(ctx, cx, cy, r); ctx.fillStyle = "#D8D0C2"; circle(ctx, cx, cy, r * .8);
+  const fish = (fx, fy, s) => { ctx.fillStyle = "#6B4A2E"; ctx.beginPath(); ctx.ellipse(fx, fy, r * .32 * s, r * .12 * s, -.3, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(fx + r * .28 * s, fy - r * .08 * s); ctx.lineTo(fx + r * .42 * s, fy - r * .2 * s); ctx.lineTo(fx + r * .42 * s, fy + r * .08 * s); ctx.fill(); };
+  if (v === 0) { for (let k = 0; k < 140; k++) { const a = k * 2.4, d = Math.sqrt(k) * r * .045; ctx.fillStyle = k % 3 ? "#E3A33F" : "#C9802A"; ctx.beginPath(); ctx.ellipse(cx - r * .15 + Math.cos(a) * d, cy + Math.sin(a) * d, 3, 1.6, a, 0, Math.PI * 2); ctx.fill(); } fish(cx + r * .25, cy + r * .3, 1); ctx.fillStyle = "#D9362B"; circle(ctx, cx + r * .35, cy - r * .3, r * .1); circle(ctx, cx + r * .5, cy - r * .12, r * .09); }
+  if (v === 1) { ctx.fillStyle = "#8A3A22"; circle(ctx, cx, cy, r * .62); ctx.fillStyle = "#D9532F"; circle(ctx, cx - r * .12, cy - r * .08, r * .4); ctx.fillStyle = "rgba(255,200,160,.35)"; circle(ctx, cx - r * .22, cy - r * .2, r * .12); fish(cx + r * .2, cy + r * .38, .9); }
+  if (v === 2) { ctx.fillStyle = "#F4F0E6"; for (const [dx, dy] of [[-.3, -.2], [-.05, -.32], [.2, -.22], [-.32, .08], [-.08, .02], [.16, .06], [-.18, .3], [.06, .3]]) { circle(ctx, cx + dx * r, cy + dy * r, r * .14); } ctx.fillStyle = "#B8291F"; circle(ctx, cx + r * .42, cy + r * .32, r * .2); ctx.fillStyle = "#2F7A2A"; ctx.beginPath(); ctx.ellipse(cx + r * .5, cy - r * .3, r * .16, r * .04, .8, 0, Math.PI * 2); ctx.fill(); }
+  if (v === 3) { for (const [dx, dy, a] of [[-.3, -.15, .3], [.05, -.3, -.2], [.28, -.05, .5], [-.12, .2, -.4], [.18, .3, .1]]) { ctx.save(); ctx.translate(cx + dx * r, cy + dy * r); ctx.rotate(a); ctx.fillStyle = "#B8741F"; ctx.fillRect(-r * .2, -r * .12, r * .4, r * .24); ctx.fillStyle = "#E8B04A"; ctx.fillRect(-r * .16, -r * .08, r * .32, r * .16); ctx.restore(); } }
+}
+const painters = { lac: lake, plage: beach, ville: city, plat: (c, w, h) => food(c, w, h, 0), plat2: (c, w, h) => food(c, w, h, 1), plat3: (c, w, h) => food(c, w, h, 2), plat4: (c, w, h) => food(c, w, h, 3) };
+function paintPhotos(root = document) {
+  root.querySelectorAll("canvas[data-photo]").forEach((cv) => {
+    const r = cv.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+    if (!W || !H || (cv.width === W && cv.height === H && cv.dataset.done)) return;
+    cv.width = W; cv.height = H; cv.dataset.done = "1";
+    const ctx = cv.getContext("2d");
+    painters[cv.dataset.photo]?.(ctx, W, H);
+    const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .75);
+    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  });
+}
+addEventListener("resize", () => paintPhotos());
+
+// ================================================================== navigation
+const screens = { feed: "s-feed", seasons: "s-seasons", live: "s-live", contests: "s-contests", profile: "s-profile" };
+let current = "feed", previous = "feed";
+function go(name) {
+  closeSheets();
+  if (name === "live-ceremony") { go("live"); Live.jumpTo("ceremony"); return; }
+  if (name === "credits") { Credits.open(); return; }
+  Credits.close();
+  if (name === "create") { $("sheet-create").hidden = false; return; }
+  if (!screens[name]) return;
+  if (name !== current) previous = current;
+  current = name;
+  for (const [k, id] of Object.entries(screens)) $(id).hidden = k !== name;
+  $("flash-banner").hidden = true;
+  requestAnimationFrame(() => paintPhotos($(screens[name])));
+  $("nav").hidden = name === "live";
+  document.querySelectorAll(".nav [data-go]").forEach((b) => { if (b.dataset.go === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  if (name === "live") Live.start();
+  else Live.stop();
+  if (name === "contests") showContestList();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-go]");
+  if (b) { e.preventDefault(); go(b.dataset.go); }
+});
+function closeSheets() { $("sheet-create").hidden = true; $("sheet-notifs").hidden = true; }
+document.querySelectorAll(".sheet-wrap").forEach((w) => w.addEventListener("click", (e) => { if (e.target === w) w.hidden = true; }));
+$("bell").addEventListener("click", () => { $("sheet-notifs").hidden = false; $("bell").querySelector(".badge").hidden = true; });
+let toastTimer = 0;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); }
+document.querySelectorAll(".chips, .seg").forEach((g) => g.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !g.contains(b)) return;
+  g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+}));
+document.querySelectorAll(".feed-top .tab").forEach((b) => b.addEventListener("click", () => document.querySelectorAll(".feed-top .tab").forEach((x) => x.setAttribute("aria-pressed", String(x === b)))));
+
+// ================================================================== fil
+const icons = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+};
+const rail = (who, cls, n1, n2) => `<div class="rail"><button type="button" class="follow-btn"><span class="av ${cls} follow">${who[0]}</span></button><button type="button" class="pr-btn"><span class="ic">${icons.spark}</span>${n1}</button><button type="button"><span class="ic">${icons.chat}</span>${n2}</button><button type="button" class="wa-btn"><span class="ic">${icons.share}</span>WhatsApp</button></div>`;
+const duels = [
+  { q: "Quel refrain va tourner tout l'été ?", by: "Sèna défie Bio · se termine dans 18 h · 8 912 voix", a: ["Sèna", "refrain acoustique", "sing"], b: ["Bio", "version afrobeats", "sing"], pa: 58 },
+  { q: "Meilleur pas sur le défi #Zinli ?", by: "Koffi défie Afi · 4 211 voix · tes amis ont voté", a: ["Koffi", "pas traditionnel", "dance"], b: ["Afi", "pas urbain", "dance"], pa: 41 },
+];
+const pduel = { q: "Le plus beau coucher de soleil de la semaine ?", by: "Duel photo · 2 314 voix · verdict à 21 h", a: ["Afiavi", "Lac Nokoué", "lac"], b: ["Yao", "Plage de Fidjrossè", "plage"], pa: 47 };
+const pchal = { q: "Défi photo du jour : le plat qui donne faim", by: "4 finalistes · 5 102 voix · verdict à 21 h", items: [["Kémi", "Riz au gras", "plat", 31], ["Bio", "Pâte rouge et poisson", "plat2", 27], ["Nadia", "Ablo et piment", "plat3", 24], ["Yao", "Wagassi frit", "plat4", 18]] };
+function duelCard(d, i) {
+  return `<article class="card duel" data-duel="${i}">
+    <button class="half top" type="button" data-side="a" aria-label="Voter pour ${d.a[0]}"><canvas class="stage" data-stage="duel-a-${i}"></canvas><span class="fill"></span><span class="lab"><span class="av sm a">${d.a[0][0]}</span><span><b>${d.a[0]}</b><span>${d.a[1]}</span></span></span><span class="pct">${d.pa} %</span></button>
+    <button class="half bottom" type="button" data-side="b" aria-label="Voter pour ${d.b[0]}"><canvas class="stage" data-stage="duel-b-${i}"></canvas><span class="fill"></span><span class="lab"><span class="av sm b">${d.b[0][0]}</span><span><b>${d.b[0]}</b><span>${d.b[1]}</span></span></span><span class="pct">${100 - d.pa} %</span></button>
+    <div class="duel-q"><span class="q">${d.q}</span><span class="sub">${d.by}</span></div>
+    <span class="vs">VS</span>
+    <span class="duel-hint">Touche ton préféré</span>
+    ${rail(d.a[0], "a", "Pronostic", 312)}
+  </article>`;
+}
+$("feed").innerHTML = `
+  <article class="card" data-card="live">
+    <canvas class="stage" data-stage="feed-live"></canvas>
+    <div class="shade-bottom">
+      <span class="live-pill" style="justify-self:start">Direct · 12 418</span>
+      <p class="big-title">Sèna contre Afi : quart de finale</p>
+      <p class="sub" style="margin:0">Les Voix de Cotonou · manche 2 · le perdant est éliminé ce soir</p>
+      <button class="btn" type="button" data-go="live">Rejoindre l'arène</button>
+    </div>
+    ${rail("Sèna", "a", "Pronostic", "2,1 k")}
+  </article>
+  <article class="card" data-card="jury">
+    <canvas class="stage" data-stage="feed-jury"></canvas>
+    <div class="shade-bottom">
+      <span class="eyebrow" style="color:var(--gold)">Tiré au sort parmi les meilleurs flairs</span>
+      <p class="big-title">Tu es dans le Jury du Peuple samedi</p>
+      <p class="sub" style="margin:0">7 spectateurs montent sur scène pour la demi-finale, à côté du jury officiel. Ton visage et ton avis apparaissent dans l'arène, devant 15 000 personnes.</p>
+      <div class="row2"><button class="btn" type="button" id="jury-yes">J'accepte</button><button class="btn ghost" type="button" id="jury-no">Laisser ma place</button></div>
+    </div>
+  </article>
+  <article class="card" data-card="verdict">
+    <canvas class="stage" data-stage="feed-verdict"></canvas>
+    <div class="shade-bottom">
+      <span class="eyebrow" style="color:var(--gold)">Chaque soir à 21 h · sur tous les téléphones en même temps</span>
+      <p class="big-title">L'Heure du Verdict</p>
+      <p class="sub" style="margin:0">Tous les duels du jour sont révélés d'un coup, en une minute de cérémonie. Tu as voté dans 2 duels : verdict dans <span class="mono" id="verdict-count">3 h 12 min</span>.</p>
+      <button class="btn gold" type="button" data-go="live-ceremony">Voir la cérémonie</button>
+    </div>
+  </article>
+  ${duelCard(duels[0], 0)}
+  <article class="card pduel" id="pduel">
+    <div class="pd"></div>
+    <div class="duel-q"><span class="q">${pduel.q}</span><span class="sub">${pduel.by}</span></div>
+    <div class="pd-cards" id="pd-cards">
+      <button class="pcard a" type="button" data-side="a"><canvas data-photo="${pduel.a[2]}"></canvas><span class="pc">${pduel.pa} %</span><span class="cap"><b>${pduel.a[1]}</b>photo de ${pduel.a[0]}</span></button>
+      <button class="pcard b" type="button" data-side="b"><canvas data-photo="${pduel.b[2]}"></canvas><span class="pc">${100 - pduel.pa} %</span><span class="cap"><b>${pduel.b[1]}</b>photo de ${pduel.b[0]}</span></button>
+    </div>
+    <span class="pd-hint">Touche ou glisse vers ta photo préférée</span>
+    ${rail(pduel.a[0], "", "Pronostic", 188)}
+  </article>
+  <article class="card" data-card="truth">
+    <canvas class="stage" data-stage="feed-truth"></canvas>
+    <div class="shade-bottom">
+      <span class="eyebrow" style="color:var(--gold)">Le moment de vérité d'hier soir · 0:32</span>
+      <p class="big-title">Kémi éliminée, Bio file en demi-finale</p>
+      <p class="sub" style="margin:0">Public 54 % · jury 63 % · 9 812 spectateurs en direct</p>
+      <button class="btn ghost" type="button" id="replay">Revoir le verdict</button>
+    </div>
+    ${rail("Bio", "b", "18 k", 940)}
+  </article>
+  ${duelCard(duels[1], 1)}
+  <article class="card pduel" id="pchal">
+    <div class="pd"></div>
+    <div class="duel-q"><span class="q">${pchal.q}</span><span class="sub">${pchal.by}</span></div>
+    <div class="pd-grid">${pchal.items.map(([who, dish, kind, pct], k) => `<button class="pcard" type="button" data-k="${k}"><canvas data-photo="${kind}"></canvas><span class="pc">${pct} %</span><span class="cap"><b>${dish}</b>${who}</span></button>`).join("")}</div>
+    <span class="pd-hint">Touche ta préférée</span>
+    ${rail("Kémi", "", "Pronostic", 96)}
+  </article>
+  <article class="card" data-card="contest">
+    <canvas class="stage" data-stage="feed-contest"></canvas>
+    <div class="shade-bottom">
+      <span class="jx" style="justify-self:start">Concours · J-4</span>
+      <p class="big-title">Miss Campus Cotonou 2027</p>
+      <p class="sub" style="margin:0">Ta voix du jour n'est pas encore donnée. Finale en direct dans l'arène le 12 juin.</p>
+      <button class="btn" type="button" data-contest-open="0">Donner ma voix du jour</button>
+    </div>
+  </article>`;
+$("feed").addEventListener("click", (e) => {
+  const pc = e.target.closest(".pcard");
+  if (pc) { const card = pc.closest(".pduel"); if (!card.classList.contains("voted")) votePhoto(card, pc); return; }
+  const half = e.target.closest(".half");
+  if (half) {
+    const card = half.closest(".duel"); if (card.classList.contains("voted")) return;
+    const d = duels[+card.dataset.duel], side = half.dataset.side, mine = side === "a" ? d.pa : 100 - d.pa;
+    card.classList.add("voted");
+    card.querySelector(".top .fill").style.width = d.pa + "%";
+    card.querySelector(".bottom .fill").style.width = (100 - d.pa) + "%";
+    half.insertAdjacentHTML("beforeend", '<span class="mine">Ta voix</span>');
+    card.querySelector(".duel-hint").textContent = mine >= 50 ? `✓ Voix enregistrée · tu es avec ${mine} % du public · +12 flair` : `✓ Voix enregistrée · goût rare, ${mine} % · +5 flair`;
+    addFlair(mine >= 50 ? 12 : 5);
+    questVote();
+    return;
+  }
+  if (e.target.closest(".follow-btn")) { const f = e.target.closest(".follow-btn").querySelector(".follow"); f.classList.toggle("on"); toast(f.classList.contains("on") ? "Tu suis ce créateur. Tu seras prévenu de ses directs." : "Tu ne suis plus ce créateur."); return; }
+  if (e.target.closest(".wa-btn")) { toast("Lien prêt à partager sur WhatsApp, avec l'aperçu du duel."); questShare(); return; }
+  if (e.target.closest(".pr-btn")) { toast("Pronostic enregistré. Verdict à la fin du vote."); return; }
+  if (e.target.closest("#replay")) { go("live-ceremony"); return; }
+  const co = e.target.closest("[data-contest-open]"); if (co) { go("contests"); openContest(+co.dataset.contestOpen); }
+});
+
+// ================================================================== flair
+let flair = 1240;
+function addFlair(n) {
+  flair += n;
+  $("flair-num").textContent = fmt(flair);
+  const next = 1500;
+  $("flair-next").textContent = flair >= next ? "Niveau 8 atteint" : `${fmt(next - flair)} avant le niveau 8`;
+  $("flair-prog").style.width = Math.min(100, flair / next * 100) + "%";
+}
+
+// ================================================================== saisons
+$("bracket").innerHTML = `
+  <div class="round"><span class="lbl">Quarts</span>
+    <div class="match"><span class="p out"><span class="dot a"></span><span class="nm">Kémi</span></span><span class="p win"><span class="dot b"></span><span class="nm">Bio</span><span class="w">✓</span></span></div>
+    <div class="match"><span class="p win"><span class="dot a"></span><span class="nm">Nadia</span><span class="w">✓</span></span><span class="p out"><span class="dot b"></span><span class="nm">Yao</span></span></div>
+    <button class="match live" type="button" data-go="live"><span class="tag">En direct</span><span class="p"><span class="dot a"></span><span class="nm">Sèna</span></span><span class="p"><span class="dot b"></span><span class="nm">Afi</span></span></button>
+    <div class="match"><span class="tag soon">Samedi 20 h</span><span class="p"><span class="dot a"></span><span class="nm">Rachida</span></span><span class="p"><span class="dot b"></span><span class="nm">Koffi</span></span></div>
+  </div>
+  <div class="round"><span class="lbl">Demies</span>
+    <div class="match"><span class="p"><span class="nm">Bio</span></span><span class="p"><span class="nm">Nadia</span></span></div>
+    <div class="match"><span class="p"><span class="nm sub">Sèna ou Afi</span></span><span class="p"><span class="nm sub">Rachida ou Koffi</span></span></div>
+  </div>
+  <div class="round"><span class="lbl">Finale</span>
+    <div class="match crown"><span class="p">Le trône · 17 avril</span></div>
+  </div>`;
+$("tribes").innerHTML = [["Bio", "b", 41820], ["Sèna", "a", 39100, true], ["Nadia", "a", 22400], ["Rachida", "b", 18950], ["Koffi", "b", 17230]].map(([n, c, v, me], i) =>
+  `<div class="tribe"><span class="rk">${i + 1}</span><span class="av sm ${c}">${n[0]}</span><span><b>Tribu ${n}</b> ${me ? '<span class="me">· ta tribu</span>' : ""}<div class="bar"><i style="width:${v / 418.2}%"></i></div></span><span class="mono sub">${fmt(v)}</span></div>`).join("");
+$("pron").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("pron").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  toast(`Pronostic : ${b.dataset.who}. +40 de flair si tu vois juste samedi.`);
+});
+$("remind").addEventListener("click", () => { const r = $("remind"); r.classList.toggle("done"); r.classList.toggle("ghost"); r.textContent = r.classList.contains("done") ? "✓ Rappel activé" : "Me rappeler 10 min avant"; });
+(() => {
+  let left = ((2 * 24 + 4) * 60 + 12) * 60 + 30;
+  setInterval(() => {
+    left = Math.max(0, left - 1);
+    const d = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
+    $("next-count").textContent = `${d} j ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+  }, 1000);
+})();
+
+// ================================================================== concours
+const contests = [
+  { t: "Miss Campus Cotonou 2027", j: 4, v: 18230, art: "contest-hero", cands: [["Nadia H.", "Faculté de droit", 38], ["Grâce A.", "École de commerce", 31], ["Ines D.", "Faculté des sciences", 19], ["Ruth Z.", "Lettres et langues", 12]] },
+  { t: "Meilleur maquis de Cotonou", j: 9, v: 9410, cands: [["Chez Tantie Mi", "Akpakpa", 41], ["Le Grand Bol", "Fidjrossè", 33], ["Saveurs du Lac", "Ganvié", 26]] },
+  { t: "Voix d'or gospel", j: 12, v: 6120, cands: [["Chorale Siloé", "Porto-Novo", 44], ["Les Témoins", "Cotonou", 35], ["Voix de Sion", "Abomey", 21]] },
+  { t: "Talents du lycée 2027", j: 15, v: 3870, cands: [["Lycée Béhanzin", "Porto-Novo", 39], ["CEG Gbégamey", "Cotonou", 36], ["Lycée Toffa", "Porto-Novo", 25]] },
+];
+const voted = new Set();
+$("cgrid").innerHTML = contests.slice(1).map((c, i) => `<button class="ccard" type="button" data-contest="${i + 1}"><span class="art"><canvas class="stage" data-stage="contest-${i + 1}"></canvas><span class="jx" style="position:absolute;top:8px;left:8px;z-index:2">J-${c.j}</span></span><span class="body"><span class="t">${c.t}</span><span class="sub">${fmt(c.v)} voix</span></span></button>`).join("") +
+  `<button class="ccard" type="button" id="new-contest"><span class="body" style="padding:16px;align-content:center;min-height:150px"><span class="t">Organiser un concours</span><span class="sub">Miss, festival, école : on vous l'installe clés en main.</span></span></button>`;
+$("contest-list").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-contest]"); if (c) openContest(+c.dataset.contest);
+  if (e.target.closest("#new-contest")) toast("Un conseiller Arène vous rappelle pour installer votre concours.");
+});
+function showContestList() { $("contest-list").hidden = false; $("contest-detail").hidden = true; }
+function openContest(i) {
+  const c = contests[i], done = voted.has(i);
+  $("contest-list").hidden = true; const d = $("contest-detail"); d.hidden = false;
+  d.innerHTML = `<button class="icon-btn" type="button" id="contest-back" aria-label="Retour" style="background:var(--surface)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="big-title" style="margin:0">${c.t}</p>
+    <div class="chips"><span class="chip">Vote gratuit · 1 par jour</span><span class="chip">J-${c.j}</span><span class="chip mono">${fmt(c.v)} voix</span></div>
+    <div>${c.cands.map(([n, s, p], k) => `<div class="cand"><span class="rk">${k + 1}</span><span class="av">${n[0]}</span><span><span class="nm">${n}</span><br><span class="sub">${s}</span><div class="mini"><i style="width:${p * 2.2}%"></i></div></span><button class="vbtn" type="button" data-cand="${k}" ${done ? "disabled" : ""}>${done ? "Demain" : "Voter"}</button></div>`).join("")}</div>
+    <div class="note"><b>Suspense garanti :</b> 48 heures avant la fin, le classement est masqué. Il est révélé à la finale, en direct dans l'arène.</div>`;
+  $("contest-back").addEventListener("click", showContestList);
+  d.querySelectorAll("[data-cand]").forEach((b) => b.addEventListener("click", () => {
+    voted.add(i);
+    d.querySelectorAll("[data-cand]").forEach((x) => { x.disabled = true; x.textContent = x === b ? "✓ Votée" : "Demain"; x.classList.toggle("mine", x === b); });
+    addFlair(3);
+    toast(`Ta voix du jour pour ${c.cands[+b.dataset.cand][0]} est enregistrée. Reviens demain.`);
+  }));
+}
+
+// ================================================================== défis
+function votePhoto(card, pc) {
+  card.classList.add("voted"); pc.classList.add("mine");
+  pc.insertAdjacentHTML("beforeend", '<span class="yours">Ta voix</span>');
+  const hint = card.querySelector(".pd-hint");
+  if (card.id === "pduel") {
+    const mine = pc.dataset.side === "a" ? pduel.pa : 100 - pduel.pa;
+    hint.textContent = mine >= 50 ? `✓ Voix enregistrée · tu es avec ${mine} % du public · +12 flair` : `✓ Voix enregistrée · goût rare, ${mine} % · +5 flair`;
+    addFlair(mine >= 50 ? 12 : 5);
+  } else {
+    const rank = +pc.dataset.k + 1;
+    hint.textContent = `✓ Voix enregistrée · ta préférée est ${rank === 1 ? "en tête" : rank + "e sur 4"} · verdict à 21 h · +8 flair`;
+    addFlair(8);
+  }
+  questVote();
+}
+// Glisser vers sa photo préférée : à gauche pour la première, à droite pour la seconde.
+(() => {
+  const box = $("pd-cards"); let x0 = null, dx = 0;
+  const cards = () => [...box.querySelectorAll(".pcard")];
+  box.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; });
+  box.addEventListener("pointermove", (e) => {
+    if (x0 === null || $("pduel").classList.contains("voted")) return;
+    dx = e.clientX - x0;
+    cards().forEach((c) => c.classList.toggle("lean", (dx < -20 && c.dataset.side === "a") || (dx > 20 && c.dataset.side === "b")));
+  });
+  const end = () => {
+    if (x0 === null) return;
+    cards().forEach((c) => c.classList.remove("lean"));
+    if (Math.abs(dx) > 60 && !$("pduel").classList.contains("voted")) votePhoto($("pduel"), cards()[dx < 0 ? 0 : 1]);
+    x0 = null;
+  };
+  box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end); box.addEventListener("pointerleave", end);
+})();
+
+const Q = { votes: 1, goal: 3, prono: true, share: 0, done: false };
+function renderQuests() {
+  const items = [
+    [`Vote dans ${Q.goal} duels ou défis`, Math.min(Q.votes, Q.goal) / Q.goal, `${Math.min(Q.votes, Q.goal)}/${Q.goal}`, "+15"],
+    ["Fais un pronostic de saison", Q.prono ? 1 : 0, Q.prono ? "fait" : "0/1", "+15"],
+    ["Partage un verdict sur WhatsApp", Q.share ? 1 : 0, Q.share ? "fait" : "0/1", "+20"],
+  ];
+  $("quests").innerHTML = items.map(([t, p, n, r]) => `<div class="quest ${p >= 1 ? "done" : ""}"><span class="chk">${p >= 1 ? "✓" : ""}</span><span><b style="font-size:14px">${t}</b><div class="qbar"><i style="width:${p * 100}%"></i></div></span><span class="reward">${n} · ${r}</span></div>`).join("");
+  $("quest-sum").textContent = `${items.filter((x) => x[1] >= 1).length} sur 3`;
+}
+function questVote() { Q.votes++; renderQuests(); checkQuests(); }
+function questShare() { Q.share = 1; renderQuests(); checkQuests(); }
+function checkQuests() {
+  if (Q.done || Q.votes < Q.goal || !Q.prono || !Q.share) return;
+  Q.done = true; addFlair(50); $("streak").classList.add("glow"); $("streak2").classList.add("glow");
+  toast("Quêtes du jour réussies : +50 flair et un gel de série gagné.");
+}
+renderQuests();
+
+let flashLeft = 9 * 60 + 58;
+setInterval(() => {
+  flashLeft = Math.max(0, flashLeft - 1);
+  const t = `${Math.floor(flashLeft / 60)}:${String(flashLeft % 60).padStart(2, "0")}`;
+  $("flash-time").textContent = t; $("fb-time").textContent = t;
+}, 1000);
+setTimeout(() => {
+  if (current !== "feed") return;
+  $("flash-banner").hidden = false;
+  setTimeout(() => { $("flash-banner").hidden = true; }, 7000);
+}, 7000);
+$("fb-go").addEventListener("click", () => { $("flash-banner").hidden = true; go("contests"); });
+function openCreate(pre) {
+  go("create");
+  document.querySelectorAll('#sheet-create .chips[aria-label="Type"] .chip').forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === pre.type)));
+  $("opp").querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === pre.opp)));
+  $("duel-question").value = pre.q;
+}
+$("flash-go").addEventListener("click", () => openCreate({ type: "Défi ouvert", opp: "Ouvert à tous", q: "Ma meilleure danse sur « Gbê » en 10 secondes" }));
+$("week-go").addEventListener("click", () => toast("Appareil photo ouvert : ta photo partira dimanche à 18 h, en même temps que tout le monde."));
+$("camp-pick").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-camp]"); if (!b) return;
+  $("camp-pick").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  const a = b.dataset.camp === "a" ? 18403 : 18402, z = b.dataset.camp === "b" ? 16989 : 16988, pa = Math.round(a / (a + z) * 100);
+  $("camp-a").style.width = pa + "%"; $("camp-b").style.width = (100 - pa) + "%";
+  $("camp-a-n").textContent = `${pa} % · ${fmt(a)}`; $("camp-b-n").textContent = `${fmt(z)} · ${100 - pa} %`;
+  toast(`Bienvenue dans la Team ${b.dataset.camp === "a" ? "Afrobeats" : "Zinli"} : chacun de tes votes de la semaine compte pour ton camp.`);
+});
+
+// ================================================================== le générique de fin de saison
+const Credits = (() => {
+  const first = ["Fifamè", "Kodjo", "Ayaba", "Sènan", "Mahougnon", "Ezin", "Romaric", "Prisca", "Josiane", "Arnaud", "Landry", "Carine", "Ulrich", "Fidèle", "Rodrigue", "Aïcha", "Ali", "Awa", "Ibrahim", "Moussa", "Fatou", "Brice", "Gildas", "Mariam", "Jules", "Grâce", "Ines", "Ruth", "Hervé", "Nafissa", "Codjo", "Bénédicta", "Wilfried", "Clarisse", "Ange", "Chimène"];
+  const last = "ABDGHKLMNOSTYZ";
+  let raf = 0;
+  function names() {
+    const out = [];
+    for (let i = 0; i < 160; i++) out.push(`${first[(i * 7) % first.length]} ${last[(i * 5) % last.length]}.`);
+    out.splice(97, 0, "ME");
+    return out.map((n) => n === "ME" ? '<span class="me">Afiavi K. · toi</span>' : `<span>${n}</span>`).join("");
+  }
+  function open() {
+    const c = $("credits"), roll = $("roll");
+    roll.innerHTML = `
+      <p class="presented" style="margin-top:6px">Une saison présentée par <b>votre marque ici</b></p>
+      <p class="big">Saison 0<br>Les Voix de Cotonou</p>
+      <p class="sub" style="margin:0">Une saison écrite par 48 213 voix</p>
+      <h4>Championne</h4><p class="who" style="color:var(--gold)">Nadia</p>
+      <h4>Les créateurs</h4><p class="who">Sèna · Bio · Afi · Koffi<br>Rachida · Kémi · Yao · Nadia</p>
+      <h4>Le jury</h4><p class="who">Edwige · Koffi · Rachida</p>
+      <h4>Le Jury du Peuple</h4><p class="who">Fifamè A. · Kodjo B. · Ayaba D.<br>Sènan G. · Ezin H. · Prisca K. · Ulrich L.</p>
+      <h4>Le plus grand cri</h4><p class="who">Tribu Bio · demi-finale 2</p>
+      <h4>La voix décisive de la finale</h4><p class="who">142 voix d'écart</p>
+      <h4>Ils ont voté</h4><div class="names">${names()}</div>
+      <h4>Merci</h4><p class="who">La Saison 1 commence le 6 mars.</p>
+      <div style="height:260px"></div>`;
+    c.hidden = false; c.classList.toggle("static", reduce);
+    if (reduce) return;
+    let y = c.clientHeight * .85, last = performance.now();
+    const step = (now) => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      y -= dt * 46;
+      roll.style.transform = `translateY(${y}px)`;
+      if (y > -roll.scrollHeight) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function close() { cancelAnimationFrame(raf); $("credits").hidden = true; }
+  $("credits-close").addEventListener("click", close);
+  return { open, close };
+})();
+$("jury-yes").addEventListener("click", () => toast("Place confirmée : samedi 19 h 45, test caméra de 30 secondes. Le règlement ne change pas : ta voix compte comme celle de tout le monde, mais toute l'arène la voit."));
+$("jury-no").addEventListener("click", () => toast("Ta place passe au prochain meilleur flair. Tu restes prioritaire la semaine prochaine."));
+
+// ================================================================== créer
+$("film").addEventListener("click", () => { $("film").textContent = "✓ Vidéo prête · 0:15"; $("film").classList.add("done"); $("film").classList.remove("ghost"); });
+$("publish").addEventListener("click", () => {
+  const opp = [...$("opp").querySelectorAll("button")].find((b) => b.getAttribute("aria-pressed") === "true").textContent;
+  closeSheets();
+  toast(opp === "Ouvert à tous" ? "Défi publié. Tout le monde peut répondre pendant 24 h." : `Duel publié. ${opp} a 24 h pour répondre.`);
+});
+
+// ================================================================== son (Web Audio, déverrouillé au premier geste)
+const Sound = (() => {
+  let ctx = null, on = true, noise = null, master = null;
+  function unlock() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = .5; master.connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === "suspended") ctx.resume();
+  }
+  const ok = () => on && ctx && ctx.state === "running";
+  function env(g, t, a, peak, dur) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+  function hiss(type, f, q, peak, a, dur, delay = 0) {
+    const t = ctx.currentTime + delay, src = ctx.createBufferSource(); src.buffer = noise; src.loop = true;
+    const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    const g = ctx.createGain(); env(g, t, a, peak, dur); src.connect(fl).connect(g).connect(master); src.start(t, Math.random()); src.stop(t + dur + .05);
+  }
+  function tone(f, f2, peak, a, dur, delay = 0) {
+    const t = ctx.currentTime + delay, o = ctx.createOscillator(); o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    const g = ctx.createGain(); env(g, t, a, peak, dur); o.connect(g).connect(master); o.start(t); o.stop(t + dur + .05);
+  }
+  return {
+    unlock, toggle() { on = !on; return on; },
+    drum() { if (ok()) { tone(120, 42, .9, .004, .32); hiss("lowpass", 900, .7, .2, .002, .08); } },
+    roll(sec) { if (ok()) for (let i = 0; i < sec * 14; i++) hiss("bandpass", 260, 1.2, .06 + i / (sec * 14) * .3, .003, .06, i / 14); },
+    tick(p) { if (ok()) tone(60 + p * 70, 40, .5 + p * .35, .003, .13); },
+    clunk() { if (ok()) { tone(90, 30, .9, .003, .4); hiss("lowpass", 300, .7, .4, .003, .3); } },
+    drone(sec) { if (ok()) { tone(80, 170, .12, 1.2, sec); tone(120, 250, .06, 1.2, sec); } },
+    reveal() {
+      if (!ok()) return;
+      tone(60, 28, .9, .004, .9); hiss("lowpass", 500, .6, .5, .004, 1);
+      hiss("bandpass", 700, .45, .35, .4, 3.5, .2); hiss("bandpass", 1500, .7, .18, .4, 3.2, .2);
+      [880, 1318.5, 1760, 2637].forEach((f, i) => tone(f, 0, .14 / (i + 1), .01, 2.4, .15 + i * .06));
+    },
+  };
+})();
+document.addEventListener("pointerdown", () => Sound.unlock());
+const buzz = (pattern) => { try { navigator.vibrate?.(pattern); } catch (err) { /* vibration indisponible ici */ } };
+function shakeScreen() { const s = $("screen"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); }
+
+function confetti() {
+  const cv = $("confetti"), ctx = cv.getContext("2d"), r = cv.getBoundingClientRect();
+  cv.width = r.width; cv.height = r.height;
+  const cols = [C.gold, C.ivory, C.a, C.gold];
+  const ps = Array.from({ length: reduce ? 60 : 170 }, () => ({ x: cv.width / 2 + (Math.random() - .5) * 80, y: cv.height * .4, vx: (Math.random() - .5) * 10, vy: -Math.random() * 12 - 3, r: Math.random() * 6 + 3, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  (function f(now) {
+    if (!cv.isConnected) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const p of ps) {
+      p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore();
+    }
+    if (now - t0 < 5200) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
+}
+
+// ================================================================== grand direct
+const Live = (() => {
+  const phases = [
+    { k: "perfA", d: 7, txt: "Sèna chante", dot: "a", color: C.a },
+    { k: "perfB", d: 7, txt: "Afi chante", dot: "b", color: C.b },
+    { k: "vote", d: 10, txt: "À toi de voter", dot: "", color: C.ivory, empty: true },
+    { k: "ceremony" },
+    { k: "result" },
+  ];
+  const st = stage($("live-stage"), { color: C.a, crowd: true, split: true });
+  let i = 0, left = 0, timer = 0, myVote = null, energy = { a: 58, b: 44 }, viewers = 12418, cancelCer = null, cards = 3;
+  function enter(k) {
+    if (cancelCer) { const c = cancelCer; cancelCer = null; c(); }
+    i = phases.findIndex((p) => p.k === k); const p = phases[i]; left = p.d ?? 0;
+    $("cer").hidden = k !== "ceremony"; $("result").hidden = k !== "result";
+    $("vote-panel").hidden = k !== "vote"; $("live-actions").hidden = k === "vote" || k === "result" || k === "ceremony";
+    $("phase").hidden = !p.d; $("skip").hidden = k === "result"; $("reacts").hidden = k === "ceremony";
+    if (p.color) Object.assign(st.o, { color: p.color, empty: !!p.empty, gold: false, pose: "sing" });
+    if (p.txt) { $("phase-txt").textContent = p.txt; $("phase-dot").className = "dot " + p.dot; $("phase-dot").hidden = !p.dot; }
+    if (k === "perfA") {
+      myVote = null;
+      for (const s of ["a", "b"]) { $("vote-" + s).disabled = false; $("vote-" + s).setAttribute("aria-pressed", "false"); }
+      $("vote-msg").textContent = "Une voix par personne. Le résultat reste caché jusqu'au moment de vérité.";
+      $("pts-a").textContent = "1"; $("score-mid").innerHTML = "vote<br>caché";
+    }
+    if (k === "ceremony") cancelCer = ceremony(() => enter("result"));
+    if (k === "result") {
+      Object.assign(st.o, { color: C.a, gold: true, empty: false });
+      $("pts-a").textContent = "2"; $("score-mid").textContent = "fin";
+      $("flair-gain").textContent = myVote === "a" ? "Voix décisive : Sèna passe à 214 voix près, et la tienne en fait partie · +40 flair" : myVote === "b" ? "Le public a choisi Sèna · ta voix comptait quand même" : "Tu n'as pas voté cette fois : vote au prochain direct";
+      if (myVote === "a") addFlair(40);
+      cards++;
+      $("cards-count").textContent = `${cards} cartes`;
+      $("cards-row").insertAdjacentHTML("afterbegin", '<span class="jcard new">Quart 3<small>Sèna · Afi</small></span>');
+    }
+    render();
+  }
+  // La cérémonie : tout le monde la vit à la même seconde. Le serveur fixe l'heure de départ et le
+  // vainqueur ; chaque téléphone joue la même séquence de lumière, donc tout le monde crie ensemble.
+  let held = null;
+  function ceremony(done) {
+    const el = $("cer"), box = $("cer-step"), T = [];
+    const at = (ms, fn) => T.push(setTimeout(fn, ms));
+    const winner = "a", loser = "b";
+    held = null;
+    Object.assign(st.o, { color: C.a, gold: false, empty: true });
+    box.innerHTML = `<p class="presented">Le verdict, présenté par <b>votre marque ici</b></p><p class="ttl">Moment de vérité</p><p class="breath">Quart de finale · Les Voix de Cotonou · ${fmt(viewers)} personnes connectées</p>`;
+    at(1900, () => {
+      box.innerHTML = `<p class="ttl">Les nominés</p>
+        <div class="noms">
+          <div class="nom"><div class="ph"><canvas data-portrait="a"></canvas></div><div class="nn"><span class="dot a"></span>Sèna</div></div>
+          <div class="nom"><div class="ph"><canvas data-portrait="b"></canvas></div><div class="nn"><span class="dot b"></span>Afi</div></div>
+        </div>
+        <p class="presented">Le jury a noté · Sèna / Afi</p>
+        <div class="jury-row">${[["Edwige", 8, 7], ["Koffi", 9, 8], ["Rachida", 7, 6]].map(([n, a, b]) => `<div class="jt"><span>${n}</span><span class="notes"><span>${a}</span><span class="sub">/</span><span>${b}</span></span></div>`).join("")}</div>
+        <p class="breath">Le vote du public est encore scellé.</p>`;
+      portraits(box);
+      Sound.roll(3.5);
+    });
+    at(5600, () => {
+      box.innerHTML = `<p class="ttl">Qui l'emporte ?</p>
+        <div class="duo">
+          <button class="sil a lit" type="button" data-side="a" aria-label="Garder le doigt sur Sèna"><canvas data-portrait="a"></canvas><span class="nm">Sèna</span></button>
+          <button class="sil b lit" type="button" data-side="b" aria-label="Garder le doigt sur Afi"><canvas data-portrait="b"></canvas><span class="nm">Afi</span></button>
+        </div>
+        <p class="sub" style="margin:0">Pronostics du public : <b>61 % Sèna</b> · <b>39 % Afi</b></p>
+        <p class="breath" id="hold-msg">Pose ton doigt sur ton favori et ne le lâche plus.</p>`;
+      portraits(box);
+      wireHold(box);
+    });
+    at(7300, () => {
+      box.querySelectorAll(".sil").forEach((x) => { x.classList.remove("lit"); x.classList.add("dark"); });
+      Sound.clunk(); buzz(60);
+      const m = $("hold-msg"); if (m && !held) m.textContent = "Les lumières s'éteignent…";
+    });
+    // La lumière passe de l'un à l'autre, s'emballe, ralentit, s'attarde sur le perdant… puis tombe sur le vainqueur.
+    const steps = [520, 430, 350, 270, 200, 150, 110, 90, 90, 90, 90, 90, 90, 90, 110, 150, 210, 290, 390, 520, 950, 700];
+    const first = (steps.length - 1) % 2 === 0 ? winner : loser;
+    let t = 8200;
+    at(t, () => Sound.drone(7.5));
+    steps.forEach((d, k) => {
+      const side = k % 2 === 0 ? first : (first === winner ? loser : winner);
+      at(t, () => spot(box, side, k, steps.length));
+      t += d;
+    });
+    at(t, () => { // une seconde de silence, tout est noir
+      box.querySelectorAll(".sil").forEach((x) => { x.classList.remove("lit"); x.classList.add("dark"); });
+      const m = $("hold-msg"); if (m) m.textContent = "…";
+    });
+    at(t + 900, () => boom(box, winner));
+    at(t + 8500, done);
+    return () => { T.forEach(clearTimeout); el.hidden = true; };
+  }
+  function portraits(box) {
+    box.querySelectorAll("canvas[data-portrait]").forEach((cv) => {
+      const a = cv.dataset.portrait !== "b";
+      stage(cv, { color: a ? C.a : C.b, portrait: true, gold: cv.dataset.portrait === "win", seed: a ? .2 : .7 });
+    });
+  }
+  function spot(box, side, k, n) {
+    box.querySelectorAll(".sil").forEach((x) => { const on = x.dataset.side === side; x.classList.toggle("lit", on); x.classList.toggle("dark", !on); });
+    buzz(k > n - 4 ? 45 : 18); Sound.tick(k / n);
+    const m = $("hold-msg");
+    if (m && k === n - 2) m.textContent = "La lumière hésite…";
+  }
+  function wireHold(box) {
+    const msg = () => $("hold-msg");
+    box.querySelectorAll(".sil").forEach((x) => {
+      const take = () => {
+        held = x.dataset.side;
+        box.querySelectorAll(".sil").forEach((y) => y.classList.toggle("held", y === x));
+        if (msg()) msg().textContent = `Tu tiens pour ${held === "a" ? "Sèna" : "Afi"}. Ne lâche pas !`;
+        buzz(25);
+      };
+      x.addEventListener("pointerdown", (e) => { x.setPointerCapture?.(e.pointerId); take(); });
+      x.addEventListener("click", (e) => { if (e.detail === 0) take(); }); // clavier
+      const release = () => {
+        if (!held) return;
+        held = null; box.querySelectorAll(".sil").forEach((y) => y.classList.remove("held"));
+        if (msg()) msg().textContent = "Tu as lâché ! Repose vite ton doigt.";
+      };
+      x.addEventListener("pointerup", release); x.addEventListener("pointercancel", release);
+    });
+  }
+  function boom(box, w) {
+    const heldWin = held === w;
+    const flash = document.createElement("div"); flash.className = "flash"; $("cer").append(flash); setTimeout(() => flash.remove(), 900);
+    buzz([300, 60, 500]); Sound.reveal(); shakeScreen(); confetti();
+    Object.assign(st.o, { gold: true, empty: false });
+    box.innerHTML = `<p class="presented">Le verdict, présenté par <b>votre marque ici</b></p>
+      <div class="reveal-photo"><span class="live-pill" style="position:absolute;top:8px;left:8px;z-index:2">Réaction en direct</span><canvas data-portrait="win"></canvas></div>
+      <div class="reveal-name">Sèna</div>
+      <p class="reveal-sub">remporte le quart de finale</p>
+      <p class="breath">Public 58 % · jury 61 % · ${heldWin ? '<span style="color:var(--gold)">tu y as cru jusqu\'au bout : +40 flair</span>' : held ? "ton favori sort la tête haute" : "le public a parlé"}</p>
+      <p class="sub" style="margin:0">Il a manqué <b>214 voix</b> à Afi pour renverser le verdict.${myVote === "a" ? ' <b style="color:var(--gold)">La tienne fait partie de celles qui ont tenu : ta voix est décisive.</b>' : ""}</p>
+      <div class="scream"><button class="btn gold" type="button" id="scream-btn">Crie avec l'arène : tape !</button><div class="meter"><i id="scream-meter"></i></div><span class="sub" id="scream-count">${fmt(viewers)} personnes crient en même temps</span></div>`;
+    portraits(box);
+    if (heldWin) addFlair(40);
+    let level = 35; const m = $("scream-meter"); m.style.width = level + "%";
+    $("scream-btn").addEventListener("click", () => {
+      level = Math.min(100, level + 9); m.style.width = level + "%"; Sound.drum(); buzz(30);
+      if (level >= 100) $("scream-count").textContent = "Record de la saison : le plus grand cri depuis le début !";
+    });
+  }
+  function render() {
+    const p = phases[i];
+    $("phase-t").textContent = p.d ? `${Math.ceil(left)} s` : "";
+    if (p.k === "vote") { $("vote-meter").style.width = (left / p.d * 100) + "%"; $("vote-left").textContent = `ferme dans ${Math.ceil(left)} s`; }
+    $("en-a").style.width = Math.min(100, energy.a) + "%"; $("en-b").style.width = Math.min(100, energy.b) + "%";
+    $("viewers").textContent = fmt(viewers);
+  }
+  function tick() {
+    const p = phases[i];
+    viewers += Math.round(Math.random() * 9 - 3);
+    energy.a = Math.min(100, energy.a + Math.random() * .25); energy.b = Math.min(100, energy.b + Math.random() * .2);
+    if (p.d) { left -= .25; if (left <= 0) { enter(phases[i + 1].k); return; } }
+    render();
+  }
+  function start() { stop(); enter("perfA"); timer = setInterval(tick, 250); }
+  function stop() { clearInterval(timer); timer = 0; if (cancelCer) { const c = cancelCer; cancelCer = null; c(); } }
+  function vote(side) {
+    if (myVote) { $("vote-msg").textContent = "Tu as déjà voté dans cette manche : une voix par personne."; return; }
+    myVote = side;
+    $("vote-" + side).setAttribute("aria-pressed", "true");
+    $("vote-a").disabled = $("vote-b").disabled = true;
+    $("vote-msg").innerHTML = `<span style="color:var(--ok)">✓ Ta voix pour ${side === "a" ? "Sèna" : "Afi"} est enregistrée.</span> Verdict au moment de vérité.`;
+  }
+  $("vote-a").addEventListener("click", () => vote("a"));
+  $("vote-b").addEventListener("click", () => vote("b"));
+  $("skip").addEventListener("click", () => { if (phases[i + 1]) enter(phases[i + 1].k); });
+  $("live-back").addEventListener("click", () => go(previous === "live" ? "feed" : previous));
+  $("drum").addEventListener("click", () => { energy.a = Math.min(100, energy.a + 1.5); render(); Sound.drum(); toast("+2 d'énergie pour la tribu Sèna. Le score ne bouge pas."); });
+  $("lion").addEventListener("click", () => {
+    energy.a = Math.min(100, energy.a + 12); Object.assign(st.o, { gold: true });
+    setTimeout(() => { if (phases[i].k !== "ceremony" && phases[i].k !== "result") st.o.gold = false; }, 2500);
+    render(); toast("Lion royal envoyé à Sèna : les tribunes s'embrasent. Le score ne bouge pas.");
+  });
+  $("vstage").addEventListener("click", () => {
+    const on = $("vstage").getAttribute("aria-pressed") !== "true";
+    $("vstage").setAttribute("aria-pressed", String(on)); st.o.room = !on;
+    $("vstage-txt").textContent = on ? "Sèna filme depuis son salon, l'arène l'entoure." : "Caméra brute : le vrai salon de Sèna, sans la scène.";
+  });
+  $("sound").addEventListener("click", () => { const on = Sound.toggle(); $("sound").setAttribute("aria-label", on ? "Couper le son" : "Activer le son"); $("sound").style.opacity = on ? "1" : ".45"; });
+  $("share-wa").addEventListener("click", () => { toast("Lien prêt : « Sèna file en demi-finale ! » avec l'extrait du verdict."); questShare(); });
+  $("reacts").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const f = document.createElement("span"); f.className = "floaty"; f.textContent = b.textContent;
+    f.style.setProperty("--dx", `${Math.round(Math.random() * 60 - 40)}px`);
+    $("s-live").append(f); setTimeout(() => f.remove(), 1900);
+  });
+  return { start, stop, jumpTo: (k) => enter(k) };
+})();
+
+// ================================================================== scènes de chaque carte
+const looks = {
+  "feed-live": { color: C.a, pose: "sing", crowd: true, split: true },
+  "feed-truth": { color: C.b, pose: "sing", gold: true, crowd: true },
+  "feed-contest": { color: C.ivory, pose: "sing", seed: .7 },
+  "feed-jury": { color: C.gold, gold: true, crowd: true, split: true, empty: true, seed: .6 },
+  "flash-dance": { color: C.ivory, pose: "dance", seed: .45 },
+  "feed-verdict": { color: C.a, gold: true, crowd: true, split: true, empty: true, seed: .3 },
+  "gold-crowd": { color: C.a, gold: true, crowd: true, split: true, empty: true },
+  "contest-hero": { color: C.ivory, pose: "sing", seed: .2 },
+  "contest-1": { color: C.a, empty: true, seed: .4 },
+  "contest-2": { color: C.gold, empty: true, seed: .1 },
+  "contest-3": { color: C.b, empty: true, seed: .9 },
+};
+duels.forEach((d, i) => { looks[`duel-a-${i}`] = { color: C.a, pose: d.a[2], seed: .1 + i * .3 }; looks[`duel-b-${i}`] = { color: C.b, pose: d.b[2], seed: .5 + i * .3 }; });
+document.querySelectorAll("canvas[data-stage]").forEach((cv) => { if (cv.id !== "live-stage") stage(cv, looks[cv.dataset.stage] || {}); });
+
+// ================================================================== guide
+document.querySelector(".jump").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b && innerWidth <= 900) $("screen").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
+go("feed");
+</script>

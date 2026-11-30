@@ -1,0 +1,155 @@
+PROMPTS POUR GÉNÉRER LES IMAGES D'ARÈNE
+(logo, icône de l'application, coupes, pièce, cadeaux, badges, icônes, fonds)
+
+COMMENT FAIRE
+1. Pour chaque prompt : colle d'abord le BLOC STYLE, puis le prompt de l'image.
+2. Si l'outil accepte des images, joins planche-3-moments-et-gloire.png, avec : « même style que ces icônes ».
+3. Les planches de plusieurs objets (3 × 3) gardent un style identique et économisent tes générations. Claude
+   découpe ensuite chaque objet, enlève le fond et les range dans l'application.
+4. Enregistre chaque image dans __Maquette__/images/ sous le nom indiqué (sans accents ni espaces).
+5. Ordre conseillé : 1 et 2 d'abord (le logo et l'icône), puis 3 à 9.
+6. Le format (1:1, 3:2, 16:9, 9:16…) est indiqué en tête de chaque prompt : choisis-le aussi dans les
+   réglages de l'outil s'il en a, sinon il suffit qu'il soit écrit dans le prompt.
+
+
+================================================================================
+BLOC STYLE (à coller avant chaque prompt)
+================================================================================
+Style : icône 3D moderne et premium, comme les icônes 3D des applications mobiles haut de gamme
+(Dribbble, Behance). Rendu brillant et propre : or poli, métal orange laqué, verre bleu lumineux.
+Éclairage de studio doux, reflets nets, une légère lueur néon orange (#F25F14) d'un côté et bleue
+(#2489E8) de l'autre. Vue de face, légèrement de trois quarts. Formes simples et très lisibles, même
+en tout petit (64 pixels). Couleurs d'Arène : orange #F25F14, bleu #2489E8, or #FFC23D, nuit #020C18.
+Aucun texte, aucune lettre, aucun chiffre, aucun logo d'une autre marque, aucun drapeau, aucun
+symbole religieux. Fond transparent (PNG). Si le fond transparent est impossible : un fond
+parfaitement uni de couleur #020C18, sans dégradé, sans sol et sans ombre portée.
+
+
+================================================================================
+1. LE LOGO  →  arene-logo.png  ·  format 16:9
+================================================================================
+Le logo de l'application ARÈNE, un réseau social où le public vote. Le mot « ARÈNE » en grandes
+lettres capitales blanches, épaisses et modernes, sans empattement, légèrement condensées, avec
+l'accent sur le È. Au-dessus du A, une petite couronne orange (#F25F14) à trois pointes, simple et
+géométrique, avec une très légère lueur. Lettres blanches et propres, sans effet 3D ni texture, pour
+rester net en petit. Format 16:9 (horizontal), logo centré avec de l'espace autour. Ici, le texte « ARÈNE » est
+autorisé : c'est le seul texte permis, orthographe exacte avec l'accent.
+
+
+================================================================================
+2. L'ICÔNE DE L'APPLICATION  →  arene-icone-app.png  ·  format 1:1
+================================================================================
+L'icône de l'application ARÈNE pour Android, au format 1:1 (carré). Sur un fond bleu nuit (#020C18)
+avec un halo bleu profond au centre : la lettre A, blanche, épaisse et moderne, surmontée d'une
+couronne orange (#F25F14) à trois pointes, avec une lueur néon orange douce. Composition centrée,
+qui tient dans le cercle central (les bords seront coupés en rond sur certains téléphones). Simple,
+reconnaissable en 48 pixels. Ici, la lettre A est autorisée. Fond plein, pas transparent.
+
+
+================================================================================
+3. LES COUPES  →  coupes-planche.png  ·  format 1:1
+================================================================================
+Format 1:1 (carré). Une planche avec 4 trophées 3D, en grille de 2 × 2, chacun bien centré dans sa
+case, avec beaucoup d'espace entre eux et le même éclairage :
+- en haut à gauche : la Coupe du vainqueur de bataille, coupe en or poli à deux anses, avec une
+  flamme orange gravée sur le devant ;
+- en haut à droite : la Coupe des supporters, coupe en or plus large, entourée d'un ruban orange et
+  bleu ;
+- en bas à gauche : le Trophée du champion de saison, le plus prestigieux, coupe en or haute et
+  élancée, surmontée d'une petite couronne, socle noir laqué ;
+- en bas à droite : le Trophée de l'Heure du Verdict, coupe en or avec un petit soleil couchant
+  orange gravé.
+Chaque trophée a une silhouette différente, reconnaissable au premier coup d'œil.
+
+
+================================================================================
+4. LA PIÈCE ET LES ICÔNES DU VOTE  →  icones-planche.png  ·  format 3:2
+================================================================================
+Format 3:2 (horizontal). Une planche avec 6 icônes 3D, en grille de 3 colonnes × 2 rangées, bien séparées :
+- la pièce de crédit : une pièce d'or épaisse, vue de trois quarts, avec une petite couronne en
+  relief ;
+- le vote : une main levée stylisée, blanche et brillante, avec un halo orange (« je vote ») ;
+- le défi flash : un éclair orange brillant ;
+- la série : une flamme orange et or ;
+- le gel de série : un glaçon bleu translucide ;
+- le flair : une étincelle dorée à quatre branches, très lumineuse.
+
+
+================================================================================
+5. LES CADEAUX  →  cadeaux-planche.png  ·  format 1:1
+================================================================================
+Format 1:1 (carré). Une planche avec 9 cadeaux virtuels 3D sur le thème d'un stade en fête, en
+grille de 3 × 3, bien séparés, du plus simple au plus spectaculaire (de gauche à droite, de haut en
+bas) :
+1. Applaudissements : deux mains qui applaudissent, avec de petites étoiles ;
+2. Tambour : un tambour africain en bois clair, peau tendue, cordages orange ;
+3. Flamme du camp : une grande flamme orange et or ;
+4. Projecteur : un projecteur de scène noir et métal, avec son faisceau de lumière blanche ;
+5. Ola : une vague stylisée orange et bleue, avec des petites silhouettes de bras levés ;
+6. Écharpe du supporter : une écharpe de supporter rayée orange et bleu, nouée ;
+7. Couronne d'Arène : une couronne en or à trois pointes, ornée de pierres orange ;
+8. Trophée d'or : une coupe en or rayonnante ;
+9. La Grande Arène : un petit stade rond vu de haut en trois quarts, illuminé de faisceaux orange et
+   bleus, le plus spectaculaire et le plus brillant de tous.
+Pas de cœur, pas de rose, pas de lion, pas de galaxie.
+
+
+================================================================================
+6. LES BADGES  →  badges-planche.png  ·  format 1:1
+================================================================================
+Format 1:1 (carré). Une planche avec 9 badges 3D, en grille de 3 × 3, bien séparés. Trois familles,
+une forme par famille ; à l'intérieur de chaque badge, un petit pictogramme, sans aucun texte :
+- rangée 1, les créateurs (boucliers en métal orange laqué, bord or) : un micro (première victoire),
+  une flèche qui remonte (remontée), trois étoiles (invaincu) ;
+- rangée 2, les votants (médailles rondes en or, ruban bleu) : une main levée (voix décisive),
+  une flamme (série de jours), un œil (oracle des pronostics) ;
+- rangée 3, les tribus (étoiles à cinq branches en verre bleu lumineux, bord or) : un mégaphone
+  (le plus grand cri), une couronne (tribu championne), des mains jointes (tribu fidèle).
+
+
+================================================================================
+7. L'EMBLÈME À CÔTÉ DU NOM  →  emblemes-planche.png  ·  format 3:1 (ou 16:9)
+================================================================================
+Format 3:1 (bandeau horizontal ; si l'outil ne le propose pas : 16:9). Une planche avec 3 petits emblèmes plats et simples (PAS en 3D : ils seront affichés
+en 16 pixels à côté d'un nom), en ligne, bien séparés :
+- un bouclier orange plein (#F25F14), avec une mini couronne blanche au centre (créateur) ;
+- une médaille ronde blanche, avec une mini couronne orange au centre (votant) ;
+- une couronne dorée (#FFC23D) à trois pointes (champion de saison).
+Formes très simples, contours nets, aucun détail fin.
+
+
+================================================================================
+8. LE FOND DE L'ÉCRAN DE LANCEMENT  →  fond-lancement.png  ·  format 9:16
+================================================================================
+Format 9:16 (vertical, comme un écran de téléphone). Sans aucun texte : un grand stade la nuit, vu depuis la scène, très
+sombre (bleu nuit #020C18). À gauche, des projecteurs et des lumières orange (#F25F14) ; à droite,
+des projecteurs et des lumières bleues (#2489E8). Une foule floue de silhouettes avec des lumières
+de téléphones, des éclats lumineux et de la brume légère. Le centre de l'image reste sombre et
+calme : le logo et les boutons s'afficheront par-dessus. Style photographique cinématographique.
+Fond plein, pas transparent.
+
+
+================================================================================
+9. LE FOND DE LA CÉRÉMONIE DU VERDICT  →  fond-ceremonie.png  ·  format 9:16
+================================================================================
+Format 9:16 (vertical, comme un écran de téléphone). Sans aucun texte et sans personne : une scène de gala plongée dans
+le noir, un seul faisceau de lumière dorée (#FFC23D) qui tombe d'en haut au centre, de la fumée
+légère dans le faisceau, quelques paillettes d'or qui flottent. Très sombre autour, solennel, comme
+juste avant l'annonce d'un grand prix. Fond plein, pas transparent.
+
+
+================================================================================
+10. LES PHOTOS DE DÉMONSTRATION  →  demo-<nom>.png  ·  format 3:4 (portrait)
+================================================================================
+Une image par créateur fictif, sans le BLOC STYLE (ce sont des photos, pas des icônes). Prompt commun :
+« Photo réaliste et professionnelle, format 3:4 portrait, d'un jeune créateur béninois en pleine
+performance, sur une scène de spectacle la nuit, éclairé par des projecteurs, fond sombre avec
+lumières floues. Ambiance de concert, énergie, fierté. Aucun texte, aucun logo, aucune marque. »
+Puis ajoute, pour chaque image :
+- demo-zenith.png : un jeune homme qui chante au micro, veste orange, lumière orange chaude ;
+- demo-nova.png : une jeune femme qui chante au micro, tresses, tenue bleue, lumière bleue ;
+- demo-kemi.png : une jeune femme qui danse, en plein mouvement, lumière orange ;
+- demo-bio.png : un jeune homme qui danse, saut acrobatique, lumière bleue ;
+- demo-afi.png : une jeune femme cheffe qui présente un plat fumant, lumière dorée ;
+- demo-yao.png : un jeune humoriste au micro qui fait rire, lumière blanche et orange.
+Ce sont des personnes imaginaires : jamais le visage d'une personne réelle ou connue.

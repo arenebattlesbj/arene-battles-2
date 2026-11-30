@@ -1,0 +1,19 @@
+{
+  "name": "@arene/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Schéma unique des événements Arène, généré vers TypeScript, Dart et C#",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "check": "node scripts/generate.ts --check && tsc -p .",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2"
+  }
+}

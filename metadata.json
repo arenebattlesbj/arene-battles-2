@@ -1,0 +1,6 @@
+{
+  "name": "Arène",
+  "description": "Application de batailles interactives et duels par vote à élimination jusqu'en finale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,14 @@
+---
+description: Règles du projet Arène, à appliquer à toute demande
+alwaysApply: true
+---
+
+Ce projet suit les règles de `AGENTS.md`, à la racine. Lis-le avant toute action ; il s'applique en entier.
+
+L'essentiel :
+- Travaille uniquement sur la fiche de `taches/` qu'on t'a confiée. Ne modifie que les fichiers qu'elle autorise, plus ta fiche pour son statut et son compte rendu.
+- Pas de Git en écriture (ni commit, ni push, ni reset), aucune suppression, aucune nouvelle dépendance sans accord.
+- Le serveur décide de tout ; le vote est gratuit ; l'argent ne touche jamais le résultat ; la gloire ne s'achète pas.
+- Palette « néon de Cotonou » (D-027) : nuit bleu marine, boutons d'action orange, camp A orange, camp B bleu, or réservé à la gloire ; sur un écran de vote, bouton neutre jusqu'au choix, puis couleur du camp choisi.
+- Avant de rendre un écran de la maquette : `python3 docs/maquette/verifier.py docs/maquette/ecrans/<nom>.html` doit afficher OK.
+- Réponds en français, simplement et brièvement.

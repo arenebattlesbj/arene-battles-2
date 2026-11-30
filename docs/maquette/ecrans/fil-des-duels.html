@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arène · Fil des duels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="../socle/config.js"></script>
+<link rel="stylesheet" href="../socle/socle.css">
+<script src="../socle/socle.js" defer></script>
+<style>
+  .feed-header {
+    position: absolute;
+    z-index: 10;
+    inset: 0 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  }
+  .feed {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+  }
+  .feed::-webkit-scrollbar { display: none; }
+  .feed-card {
+    box-sizing: border-box;
+    display: flex;
+    height: 100%;
+    min-height: 100%;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 126px 16px calc(88px + env(safe-area-inset-bottom));
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .live-pill { width: fit-content; }
+  .live-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 50% { opacity: .2; } }
+  .vote-pair {
+    display: flex;
+    height: min(46vh, 410px);
+    min-height: 250px;
+    gap: 2px;
+    overflow: hidden;
+    border-radius: 24px;
+    touch-action: pan-y;
+  }
+  .vote-side {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    place-items: center;
+    overflow: hidden;
+    border: 0;
+    padding: 12px;
+    color: inherit;
+    text-align: center;
+  }
+  .vote-side:disabled, .entry-choice:disabled { cursor: default; }
+  .vote-side > .scene {
+    position: absolute;
+    inset: 0;
+    transition: filter 180ms ease;
+  }
+  .vote-side:hover > .scene, .vote-side:focus-visible > .scene { filter: brightness(1.2); }
+  .vote-identity {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .entry-grid {
+    display: grid;
+    min-height: 0;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .entry-choice {
+    display: flex;
+    min-height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 20px;
+    padding: 10px;
+    text-align: center;
+  }
+  .entry-scene {
+    display: grid;
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+  .status-line { min-height: 24px; }
+  .status-line svg { flex: none; }
+  arene-nav {
+    position: absolute;
+    z-index: 20;
+    inset: auto 0 0;
+  }
+  @media (max-height: 700px) {
+    .feed-card { gap: 10px; padding-top: 116px; }
+    .vote-pair { height: 39vh; min-height: 220px; }
+    .entry-choice { gap: 5px; padding: 7px; }
+  }
+</style>
+</head>
+<body>
+<main class="telephone">
+  <header class="feed-header bg-nuit/95">
+    <div class="flex items-center justify-between">
+      <h1 class="font-titre text-3xl font-bold uppercase tracking-wide text-ivoire">ARÈNE</h1>
+      <a href="notifications.html" class="grid h-11 w-11 place-items-center rounded-full border border-ligne text-ivoire" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 10h18c0-2-3-3-3-10"></path><path d="M10 21h4"></path>
+        </svg>
+      </a>
+    </div>
+    <nav class="mt-2 flex items-center gap-2" aria-label="Choisir le fil" role="tablist">
+      <button type="button" class="feed-tab flex-1 rounded-full px-3 py-2 font-titre text-sm font-semibold uppercase tracking-wide text-gris" role="tab" aria-selected="false">Suivis</button>
+      <button type="button" class="feed-tab flex-1 rounded-full bg-ivoire px-3 py-2 font-titre text-sm font-semibold uppercase tracking-wide text-nuit" role="tab" aria-selected="true">Pour toi</button>
+      <button type="button" class="feed-tab flex-1 rounded-full px-3 py-2 font-titre text-sm font-semibold uppercase tracking-wide text-gris" role="tab" aria-selected="false">Cotonou</button>
+    </nav>
+  </header>
+
+  <div class="feed" aria-label="Fil vertical des défis">
+    <article class="feed-card" aria-labelledby="duel-video-question" data-vote-card data-vote-kind="duel">
+      <div>
+        <p class="mb-1 font-titre text-xs font-semibold uppercase tracking-widest text-gris">Duel vidéo · danse</p>
+        <h2 id="duel-video-question" class="text-xl font-bold leading-tight text-ivoire">Qui fait le meilleur remix de Gbê&nbsp;?</h2>
+      </div>
+      <div class="vote-pair" data-swipe-area aria-label="Choisis ton camp en touchant ou en glissant">
+        <button type="button" class="vote-side scene-a" data-vote-option="a" aria-label="Voter pour Sèna">
+          <span class="scene scene-a" aria-hidden="true"></span>
+          <span class="vote-identity">
+            <arene-avatar nom="Sèna" camp="a" taille="48"></arene-avatar>
+            <span class="font-titre text-xl font-bold text-ivoire">Sèna <arene-emblem rang="createur"></arene-emblem></span>
+          </span>
+        </button>
+        <button type="button" class="vote-side scene-b" data-vote-option="b" aria-label="Voter pour Bio">
+          <span class="scene scene-b" aria-hidden="true"></span>
+          <span class="vote-identity">
+            <arene-avatar nom="Bio" camp="b" taille="48"></arene-avatar>
+            <span class="font-titre text-xl font-bold text-ivoire">Bio <arene-emblem rang="createur"></arene-emblem></span>
+          </span>
+        </button>
+      </div>
+      <div>
+        <div class="mb-2 flex items-center justify-between text-sm text-gris">
+          <span>2 418 votants</span><span>Touche ou glisse vers ton préféré</span>
+        </div>
+        <p class="status-line text-sm text-ivoire" role="status" aria-live="polite">Ta voix compte.</p>
+        <div class="results mt-1 hidden" data-results hidden>
+          <div class="flex justify-between font-chiffre text-sm text-ivoire"><span>Sèna 58 %</span><span>Bio 42 %</span></div>
+          <p class="mt-1 text-sm text-gris">Tendance après ton vote · verdict à 21 h</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="feed-card" aria-labelledby="duel-photo-question" data-vote-card data-vote-kind="duel">
+      <div>
+        <p class="mb-1 font-titre text-xs font-semibold uppercase tracking-widest text-gris">Duel photo · Cotonou</p>
+        <h2 id="duel-photo-question" class="text-xl font-bold leading-tight text-ivoire">Le plus beau coucher de soleil : le lac Nokoué ou Fidjrossè&nbsp;?</h2>
+      </div>
+      <div class="vote-pair" data-swipe-area aria-label="Choisis ta photo en touchant ou en glissant">
+        <button type="button" class="vote-side scene-a" data-vote-option="a" aria-label="Voter pour la photo du lac Nokoué par Afiavi">
+          <span class="scene scene-a" aria-hidden="true"></span>
+          <span class="vote-identity">
+            <span class="font-titre text-lg font-bold text-ivoire">Lac Nokoué</span>
+            <span class="flex items-center gap-2 text-sm text-ivoire"><arene-avatar nom="Afiavi" camp="a" taille="32"></arene-avatar>Afiavi <arene-emblem rang="createur"></arene-emblem></span>
+          </span>
+        </button>
+        <button type="button" class="vote-side scene-b" data-vote-option="b" aria-label="Voter pour la photo de Fidjrossè par Yao">
+          <span class="scene scene-b" aria-hidden="true"></span>
+          <span class="vote-identity">
+            <span class="font-titre text-lg font-bold text-ivoire">Fidjrossè</span>
+            <span class="flex items-center gap-2 text-sm text-ivoire"><arene-avatar nom="Yao" camp="b" taille="32"></arene-avatar>Yao <arene-emblem rang="createur"></arene-emblem></span>
+          </span>
+        </button>
+      </div>
+      <div>
+        <div class="mb-2 flex items-center justify-between text-sm text-gris">
+          <span>1 706 votants</span><span>Touche ou glisse vers ta photo préférée</span>
+        </div>
+        <p class="status-line text-sm text-ivoire" role="status" aria-live="polite">Ta voix compte.</p>
+        <div class="results mt-1 hidden" data-results hidden>
+          <div class="flex justify-between font-chiffre text-sm text-ivoire"><span>Lac Nokoué 51 %</span><span>Fidjrossè 49 %</span></div>
+          <p class="mt-1 text-sm text-gris">Tendance après ton vote · verdict à 21 h</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="feed-card" aria-labelledby="defi-quatre-question" data-vote-card data-vote-kind="challenge">
+      <div>
+        <p class="mb-1 font-titre text-xs font-semibold uppercase tracking-widest text-gris">Défi photo · 4 finalistes</p>
+        <h2 id="defi-quatre-question" class="text-xl font-bold leading-tight text-ivoire">Le plat qui donne faim</h2>
+      </div>
+      <div class="entry-grid">
+        <button type="button" class="entry-choice rounded-carte border border-ligne bg-surface text-ivoire" data-vote-option="kemi" aria-label="Choisir la photo de Kémi, riz au gras">
+          <span class="entry-scene scene" aria-hidden="true"></span>
+          <span><span class="block font-bold">Riz au gras</span><span class="flex items-center justify-center gap-1 text-sm text-gris"><arene-avatar nom="Kémi" taille="24"></arene-avatar>Kémi <arene-emblem rang="createur"></arene-emblem></span></span>
+        </button>
+        <button type="button" class="entry-choice rounded-carte border border-ligne bg-surface text-ivoire" data-vote-option="bio" aria-label="Choisir la photo de Bio, pâte rouge et poisson">
+          <span class="entry-scene scene" aria-hidden="true"></span>
+          <span><span class="block font-bold">Pâte rouge et poisson</span><span class="flex items-center justify-center gap-1 text-sm text-gris"><arene-avatar nom="Bio" taille="24"></arene-avatar>Bio <arene-emblem rang="createur"></arene-emblem></span></span>
+        </button>
+        <button type="button" class="entry-choice rounded-carte border border-ligne bg-surface text-ivoire" data-vote-option="nadia" aria-label="Choisir la photo de Nadia, ablo et piment">
+          <span class="entry-scene scene" aria-hidden="true"></span>
+          <span><span class="block font-bold">Ablo et piment</span><span class="flex items-center justify-center gap-1 text-sm text-gris"><arene-avatar nom="Nadia" taille="24"></arene-avatar>Nadia <arene-emblem rang="createur"></arene-emblem></span></span>
+        </button>
+        <button type="button" class="entry-choice rounded-carte border border-ligne bg-surface text-ivoire" data-vote-option="yao" aria-label="Choisir la photo de Yao, wagassi frit">
+          <span class="entry-scene scene" aria-hidden="true"></span>
+          <span><span class="block font-bold">Wagassi frit</span><span class="flex items-center justify-center gap-1 text-sm text-gris"><arene-avatar nom="Yao" taille="24"></arene-avatar>Yao <arene-emblem rang="createur"></arene-emblem></span></span>
+        </button>
+      </div>
+      <div>
+        <p class="mb-2 text-sm text-gris">5 102 votants · Touche ta préférée</p>
+        <p class="status-line text-sm text-ivoire" role="status" aria-live="polite">Chaque voix compte.</p>
+      </div>
+    </article>
+
+    <article class="feed-card" aria-labelledby="direct-question">
+      <div class="rounded-carte border border-ligne bg-surface p-5">
+        <p class="live-pill mb-3 inline-flex items-center gap-2 rounded-full bg-erreur px-3 py-1 font-titre text-sm font-bold uppercase tracking-wide text-nuit">En direct</p>
+        <h2 id="direct-question" class="mb-2 font-titre text-3xl font-bold text-ivoire">Le grand direct</h2>
+        <p class="text-gris">12 418 spectateurs dans l’arène</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="flex flex-col items-center gap-2 rounded-carte border border-ligne bg-surface p-4 text-center">
+          <arene-avatar nom="Sèna" camp="a" taille="56"></arene-avatar>
+          <span class="font-titre text-xl font-bold text-ivoire">Sèna <arene-emblem rang="createur"></arene-emblem></span>
+        </div>
+        <div class="flex flex-col items-center gap-2 rounded-carte border border-ligne bg-surface p-4 text-center">
+          <arene-avatar nom="Afi" camp="b" taille="56"></arene-avatar>
+          <span class="font-titre text-xl font-bold text-ivoire">Afi <arene-emblem rang="createur"></arene-emblem></span>
+        </div>
+      </div>
+      <p class="text-center text-sm text-gris">Manche 2 · les votes restent cachés jusqu’au verdict.</p>
+      <a href="grand-direct.html" class="rounded-full bg-ivoire py-3 text-center font-titre text-lg font-bold uppercase tracking-wide text-nuit">Entrer</a>
+    </article>
+
+    <article class="feed-card" aria-labelledby="defi-flash-question">
+      <div class="rounded-carte border border-ligne bg-surface p-5">
+        <p class="mb-3 font-titre text-sm font-semibold uppercase tracking-widest text-gris">Défi flash · encore 7 min</p>
+        <h2 id="defi-flash-question" class="font-titre text-3xl font-bold text-ivoire">Fais danser le Gbê</h2>
+        <p class="mt-3 text-gris">Filme ta réponse en quelques secondes. Les meilleures passeront au vote du grand direct.</p>
+      </div>
+      <div class="scene flex min-h-40 flex-1 items-center justify-center rounded-carte border border-ligne" aria-hidden="true">
+        <span class="font-titre text-xl font-semibold uppercase tracking-widest text-gris">À toi de jouer</span>
+      </div>
+      <a href="publier.html" class="rounded-full bg-ivoire py-3 text-center font-titre text-lg font-bold uppercase tracking-wide text-nuit">Relever le défi</a>
+    </article>
+
+    <article class="feed-card" aria-labelledby="verdict-question">
+      <div class="scene-or flex flex-1 flex-col items-center justify-center rounded-carte border border-or p-6 text-center">
+        <p class="mb-3 font-titre text-sm font-semibold uppercase tracking-widest text-or">Chaque soir à 21 h</p>
+        <h2 id="verdict-question" class="font-titre text-4xl font-bold text-or">L’Heure du Verdict</h2>
+        <p class="mt-4 max-w-xs text-ivoire">Tous les duels du jour sont révélés ensemble. Le résultat reste secret jusque-là.</p>
+      </div>
+      <a href="ceremonie.html" class="rounded-full bg-ivoire py-3 text-center font-titre text-lg font-bold uppercase tracking-wide text-nuit">Voir la cérémonie</a>
+    </article>
+  </div>
+  <arene-nav actif="accueil"></arene-nav>
+</main>
+<script>
+  const feed = document.querySelector(".feed");
+
+  document.querySelectorAll(".feed-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".feed-tab").forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.classList.toggle("bg-ivoire", selected);
+        item.classList.toggle("text-nuit", selected);
+        item.classList.toggle("text-gris", !selected);
+      });
+    });
+  });
+
+  function recordVote(card, option) {
+    if (card.dataset.voteState) return;
+    card.dataset.voteState = "sending";
+    const status = card.querySelector(".status-line");
+    const choices = [...card.querySelectorAll("[data-vote-option]")];
+    choices.forEach((choice) => { choice.disabled = true; });
+    status.textContent = "Envoi…";
+
+    window.setTimeout(() => {
+      card.dataset.voteState = "recorded";
+      const selected = choices.find((choice) => choice.dataset.voteOption === option);
+      if (selected) {
+        selected.classList.add("ring-2", card.dataset.voteKind === "duel"
+          ? (option === "a" ? "ring-camp-a" : "ring-camp-b")
+          : "ring-ivoire");
+        selected.setAttribute("aria-pressed", "true");
+      }
+
+      if (card.dataset.voteKind === "duel") {
+        status.innerHTML = '<span class="inline-flex items-center gap-2 text-succes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>Voix enregistrée</span>';
+        const results = card.querySelector("[data-results]");
+        results.hidden = false;
+        results.classList.remove("hidden");
+      } else {
+        status.innerHTML = '<span class="inline-flex items-center gap-2 text-succes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>Voix enregistrée</span>';
+      }
+    }, 350);
+  }
+
+  feed.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-vote-option]");
+    const card = choice?.closest("[data-vote-card]");
+    if (choice && card) recordVote(card, choice.dataset.voteOption);
+  });
+
+  let pointerStart;
+  feed.addEventListener("pointerdown", (event) => {
+    const area = event.target.closest("[data-swipe-area]");
+    if (area) pointerStart = { area, x: event.clientX, y: event.clientY };
+  });
+  feed.addEventListener("pointerup", (event) => {
+    if (!pointerStart) return;
+    const start = pointerStart;
+    pointerStart = undefined;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+    const card = start.area.closest("[data-vote-card]");
+    recordVote(card, dx > 0 ? "b" : "a");
+  });
+</script>
+</body>
+</html>
