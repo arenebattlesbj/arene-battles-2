@@ -1,0 +1,1281 @@
+.mq-studio {
+  min-height: 100vh;
+  background: radial-gradient(circle at 75% 15%, rgba(242, 95, 20, 0.08), transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(36, 137, 232, 0.08), transparent 46%),
+    var(--mq-deep, #01070f);
+  color: var(--mq-text, #f5f7fa);
+  display: flex;
+  flex-direction: column;
+}
+
+.mq-studio.is-fullscreen {
+  background: var(--mq-bg, #020c18);
+}
+
+/* Studio Top Bar (strict 3 zones) */
+.mq-topbar {
+  height: 58px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(1, 7, 15, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.mq-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mq-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--mq-text, #f5f7fa);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mq-back-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mq-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.mq-topbar-screens {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.mq-topbar-screens::-webkit-scrollbar {
+  display: none;
+}
+
+.mq-screen-tab {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mq-muted, #93a4b8);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.mq-screen-tab:hover {
+  color: var(--mq-text, #f5f7fa);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mq-screen-tab.is-active {
+  color: var(--mq-text, #f5f7fa);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.mq-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mq-btn-ghost {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: var(--mq-text, #f5f7fa);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mq-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.mq-btn-accent {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--mq-action, #f25f14);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Studio Body Layout */
+.mq-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 24px 36px;
+  align-items: start;
+}
+
+.mq-studio.is-fullscreen .mq-workspace {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  max-width: none;
+}
+
+/* Left Panel: Themes + V1 Blueprint */
+.mq-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 82px;
+}
+
+.mq-panel-card {
+  background: rgba(7, 26, 44, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mq-panel-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mq-panel-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mq-muted, #93a4b8);
+  line-height: 1.45;
+}
+
+.mq-palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mq-palette-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.mq-palette-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mq-palette-item.is-active {
+  border-color: var(--mq-action, #f25f14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mq-palette-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mq-palette-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mq-text, #f5f7fa);
+}
+
+.mq-swatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mq-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.mq-palette-desc {
+  font-size: 12px;
+  color: var(--mq-muted, #93a4b8);
+  line-height: 1.4;
+}
+
+.mq-v1-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-v1-item {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mq-v1-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.mq-v1-zone {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mq-gold, #ffc23d);
+}
+
+.mq-v1-copy {
+  font-size: 12px;
+  color: var(--mq-muted, #93a4b8);
+  line-height: 1.45;
+}
+
+/* Center Phone Stage */
+.mq-phone-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.mq-phone-frame {
+  width: 390px;
+  max-width: 100%;
+  height: 820px;
+  border-radius: 42px;
+  background: var(--mq-bg, #020c18);
+  border: 8px solid #162231;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 80px -20px var(--mq-action, #f25f14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mq-studio.is-fullscreen .mq-phone-frame {
+  width: 100%;
+  max-width: 440px;
+  height: 100dvh;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.mq-fullscreen-exit {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(1, 7, 15, 0.76);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Mobile App Shell Inside Phone */
+.mq-app-header {
+  height: 56px;
+  padding: 10px 16px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, var(--mq-bg) 70%, rgba(2, 12, 24, 0));
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.mq-app-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mq-logo-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--mq-action), var(--mq-gold));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #070b12;
+  letter-spacing: -0.04em;
+}
+
+.mq-app-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mq-text);
+}
+
+.mq-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mq-wallet-chip {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-surface);
+  color: var(--mq-text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mq-wallet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--mq-gold);
+}
+
+.mq-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-surface);
+  color: var(--mq-text);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mq-app-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding-bottom: 24px;
+}
+
+.mq-app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom Navigation (5-slot future-proof V1-ready) */
+.mq-bottom-nav {
+  height: 68px;
+  padding: 6px 8px 10px;
+  background: rgba(1, 7, 15, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--mq-line);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.mq-nav-item {
+  min-height: 46px;
+  border: none;
+  background: transparent;
+  color: var(--mq-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.mq-nav-item.is-active {
+  color: var(--mq-action);
+  font-weight: 700;
+}
+
+.mq-nav-center-btn {
+  width: 48px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, var(--mq-action), #ff8438);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px -4px var(--mq-action);
+}
+
+/* Safe Image Wrapper */
+.mq-media-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--mq-raised), var(--mq-surface));
+}
+
+.mq-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Shared mobile typography & section rhythm */
+.mq-screen-pad {
+  padding: 12px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mq-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mq-section-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mq-text);
+}
+
+.mq-section-action {
+  border: none;
+  background: transparent;
+  color: var(--mq-action);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+/* Segmented Filter Tabs (underline style, zero-pill) */
+.mq-underline-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--mq-line);
+  padding: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mq-underline-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mq-underline-tab {
+  min-height: 40px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--mq-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 0;
+  white-space: nowrap;
+}
+
+.mq-underline-tab.is-active {
+  color: var(--mq-text);
+  border-bottom-color: var(--mq-action);
+  font-weight: 700;
+}
+
+.mq-v1-hint {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mq-gold);
+  margin-left: 4px;
+}
+
+/* Hero Arena Card */
+.mq-hero-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 226px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mq-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mq-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 12, 24, 0.18) 0%,
+    rgba(2, 12, 24, 0.58) 48%,
+    rgba(2, 12, 24, 0.96) 100%
+  );
+}
+
+.mq-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mq-live-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mq-gold);
+}
+
+.mq-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mq-error);
+  box-shadow: 0 0 0 0 rgba(255, 90, 78, 0.7);
+  animation: mqPulse 1.6s infinite;
+}
+
+@keyframes mqPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 78, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 90, 78, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 78, 0);
+  }
+}
+
+.mq-hero-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.mq-hero-meta {
+  font-size: 13px;
+  color: rgba(245, 247, 250, 0.85);
+}
+
+.mq-hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.mq-btn-primary-lg {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: none;
+  background: var(--mq-action);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.mq-btn-secondary-lg {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(7, 26, 44, 0.72);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Split Duel Preview Card & Full Video Duel Screen */
+.mq-duel-stage-card {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.mq-split-arena {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 368px;
+  position: relative;
+  gap: 2px;
+  background: var(--mq-deep);
+}
+
+.mq-split-arena.is-compact {
+  height: 230px;
+}
+
+.mq-candidate-pane {
+  position: relative;
+  border: none;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+  background: var(--mq-raised);
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.mq-candidate-pane.is-dimmed {
+  filter: brightness(0.62) saturate(0.8);
+}
+
+.mq-candidate-pane.is-selected-a {
+  box-shadow: inset 0 0 0 3px var(--mq-camp-a);
+}
+
+.mq-candidate-pane.is-selected-b {
+  box-shadow: inset 0 0 0 3px var(--mq-camp-b);
+}
+
+.mq-pane-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 12, 24, 0.28) 0%,
+    rgba(2, 12, 24, 0.08) 45%,
+    rgba(2, 12, 24, 0.94) 100%
+  );
+}
+
+.mq-pane-footer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mq-camp-bar-a {
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mq-camp-a);
+  margin-bottom: 3px;
+}
+
+.mq-camp-bar-b {
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mq-camp-b);
+  margin-bottom: 3px;
+}
+
+.mq-creator-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.mq-creator-sub {
+  font-size: 12px;
+  color: rgba(245, 247, 250, 0.8);
+}
+
+.mq-vs-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--mq-bg);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--mq-gold);
+  z-index: 6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* Video playback stage controls inside duel */
+.mq-video-overlay-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.mq-video-overlay-bar > * {
+  pointer-events: auto;
+}
+
+.mq-play-toggle {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(1, 7, 15, 0.68);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mq-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.mq-eq-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mq-gold);
+  animation: mqEq 0.75s ease-in-out infinite alternate;
+}
+
+.mq-eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.mq-eq-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes mqEq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 12px;
+  }
+}
+
+.mq-progress-track {
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mq-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mq-camp-a), var(--mq-gold));
+  transition: width 250ms linear;
+}
+
+.mq-duel-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-vote-cta {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-raised);
+  color: var(--mq-text);
+  font-size: 15px;
+  font-weight: 800;
+  transition: background 180ms ease, transform 120ms ease;
+}
+
+.mq-vote-cta.is-camp-a {
+  border-color: transparent;
+  background: var(--mq-camp-a);
+  color: #ffffff;
+}
+
+.mq-vote-cta.is-camp-b {
+  border-color: transparent;
+  background: var(--mq-camp-b);
+  color: #ffffff;
+}
+
+.mq-vote-cta.is-locked {
+  background: rgba(63, 191, 143, 0.16);
+  border-color: var(--mq-success);
+  color: var(--mq-success);
+}
+
+/* Trend bar revealed ONLY after voting (D-023) */
+.mq-trend-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.mq-trend-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mq-trend-track {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: var(--mq-deep);
+}
+
+.mq-trend-a {
+  background: var(--mq-camp-a);
+}
+
+.mq-trend-b {
+  background: var(--mq-camp-b);
+}
+
+/* Tournament Bracket */
+.mq-bracket-round {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mq-match-card {
+  border-radius: 16px;
+  background: var(--mq-surface);
+  border: 1px solid var(--mq-line);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.mq-match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mq-match-row.is-winner {
+  color: var(--mq-gold);
+  font-weight: 800;
+}
+
+.mq-match-meta {
+  font-size: 12px;
+  color: var(--mq-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Live Direct Stage */
+.mq-live-stage {
+  position: relative;
+  min-height: 540px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--mq-line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--mq-deep);
+}
+
+.mq-live-top {
+  position: relative;
+  z-index: 4;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(1, 7, 15, 0.85), transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mq-sealed-meter {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mq-live-bottom {
+  position: relative;
+  z-index: 4;
+  padding: 14px;
+  background: linear-gradient(0deg, rgba(1, 7, 15, 0.96) 55%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-gift-toast {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(7, 26, 44, 0.88);
+  border: 1px solid var(--mq-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  animation: mqPop 260ms ease-out;
+}
+
+@keyframes mqPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mq-gifts-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.mq-gifts-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mq-gift-btn {
+  min-width: 78px;
+  padding: 8px 8px 7px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 26, 44, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mq-gift-btn:active {
+  transform: scale(0.96);
+}
+
+.mq-gift-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.mq-gift-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.mq-gift-price {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mq-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Verdict Ceremony */
+.mq-verdict-stage {
+  border-radius: 22px;
+  padding: 20px 16px;
+  background: radial-gradient(circle at 50% 18%, rgba(255, 194, 61, 0.18), transparent 62%),
+    var(--mq-surface);
+  border: 1px solid rgba(255, 194, 61, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.mq-trophy-frame {
+  width: 148px;
+  height: 148px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--mq-gold);
+  box-shadow: 0 0 40px -8px var(--mq-gold);
+}
+
+/* Wallet & Mobile Money */
+.mq-balance-card {
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--mq-raised), var(--mq-surface));
+  border: 1px solid var(--mq-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mq-balance-figure {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mq-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.mq-amount-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mq-amount-btn {
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-surface);
+  color: var(--mq-text);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mq-amount-btn.is-active {
+  border-color: var(--mq-action);
+  background: rgba(242, 95, 20, 0.15);
+}
+
+.mq-provider-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mq-provider-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-surface);
+  color: var(--mq-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mq-provider-btn.is-active {
+  border-color: var(--mq-gold);
+  background: rgba(255, 194, 61, 0.14);
+  color: var(--mq-gold);
+}
+
+/* Inputs */
+.mq-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-deep);
+  color: var(--mq-text);
+  font-size: 15px;
+}
+
+/* Modal / Bottom Sheet Inside Phone */
+.mq-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: rgba(1, 7, 15, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mq-sheet-card {
+  background: var(--mq-surface);
+  border-top: 1px solid var(--mq-line);
+  border-radius: 22px 22px 0 0;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-sheet-option {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--mq-line);
+  background: var(--mq-raised);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mq-toast-floating {
+  position: absolute;
+  top: 64px;
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--mq-raised);
+  border: 1px solid var(--mq-success);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Mobile Responsive Override */
+@media (max-width: 960px) {
+  .mq-workspace {
+    grid-template-columns: 1fr;
+    padding: 14px 12px 28px;
+  }
+
+  .mq-controls-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 540px) {
+  .mq-topbar {
+    padding: 0 12px;
+  }
+
+  .mq-brand-title {
+    display: none;
+  }
+
+  .mq-workspace {
+    padding: 0;
+  }
+
+  .mq-controls-panel {
+    padding: 12px;
+  }
+
+  .mq-phone-frame {
+    width: 100%;
+    height: calc(100dvh - 58px);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+}

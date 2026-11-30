@@ -1,6 +1,7 @@
 "use client";
 
 import type { Moment, Side } from "@arene/contracts";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   callApi,
@@ -535,6 +536,13 @@ export function RegieDashboard() {
         </div>
 
         <div className="regie-sidebar-footer">
+          <Link
+            href="/maquette"
+            className="btn-secondary"
+            style={{ textAlign: "center", textDecoration: "none" }}
+          >
+            Maquette Mobile UI
+          </Link>
           <div className="regie-mode-meta">
             Source :{" "}
             <strong style={{ color: apiMode === "connected" ? "var(--success)" : "var(--gold)" }}>
